@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALAXY GAME — Tienda Digital PS4 & PS5</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #18181f;
+      --text: #ffffff;
+      --muted: #b4b4c0;
+      --gold: #d4af37;
+      --gold-bright: #e5c158;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(9, 9, 11, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 900; letter-spacing: 0.14em; color: var(--gold-bright); }
+    .sub { font-size: 11px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex: 1; max-width: 520px; }
+    input, select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 14px;
+      width: 100%;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      padding: 9px 14px;
+      font-size: 13px;
+    }
+    .btn-gold { background: var(--gold); color: #09090b; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    main { max-width: 1140px; margin: 0 auto; padding: 24px 18px 80px; }
+    .section-title { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 12px; }
+    .section-title h2 { margin: 0; font-size: 18px; }
+    .carousel {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+    }
+    .card {
+      min-width: 265px;
+      max-width: 265px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .meta { display: flex; justify-content: space-between; font-size: 11px; }
+    .pill { background: rgba(255,255,255,0.1); padding: 3px 8px; border-radius: 999px; }
+    .pill-gold { background: var(--gold); color: #09090b; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .variants { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; }
+    .variants button { padding: 7px; font-size: 12px; background: transparent; color: var(--muted); }
+    .variants button.active { background: var(--gold); color: #09090b; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; }
+    .price { font-size: 20px; font-weight: 900; color: var(--gold-bright); }
+    .old { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .cart-item { background: var(--bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; font-size: 13px; }
+    .admin-box {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+    }
+    .admin-box.open { display: block; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg);
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">GALAXY GAME</div>
+      <div class="sub">@galaxygame.ar · WhatsApp +54 9 261 544-0725</div>
+    </div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Buscar juego o PS4 / PS5..." />
+      <select id="platformFilter">
+        <option value="ALL">Todas</option>
+        <option value="PS4">PS4</option>
+        <option value="PS5">PS5</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-ghost" id="toggleAdminBtn">Admin</button>
+      <button class="btn-gold" id="openCartBtn">Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">
+      <h2>Ofertas y destacados</h2>
+      <span class="sub">Deslizá →</span>
+    </div>
+    <div class="carousel" id="featuredCarousel"></div>
+
+    <div class="section-title">
+      <h2>Catálogo completo</h2>
+      <span class="sub">Primaria / Secundaria</span>
+    </div>
+    <div class="carousel" id="allCarousel"></div>
+
+    <section class="admin-box" id="adminBox">
+      <h3 style="margin-top:0;color:var(--gold-bright)">Panel Admin (localStorage)</h3>
+      <div class="admin-grid">
+        <input id="gTitle" placeholder="Título (ej. FIFA 27)" />
+        <select id="gPlatform">
+          <option value="PS4">PS4</option>
+          <option value="PS5">PS5</option>
+        </select>
+        <input id="gBadge" placeholder="Badge (ej. -40%)" />
+        <input id="gPrim" type="number" placeholder="Primaria ARS" />
+        <input id="gPrimOld" type="number" placeholder="Primaria tachado" />
+        <input id="gSec" type="number" placeholder="Secundaria ARS" />
+      </div>
+      <button class="btn-gold" id="addGameBtn">Agregar juego</button>
+      <div id="adminList" style="margin-top:14px;display:grid;gap:8px;"></div>
+    </section>
+  </main>
+
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;color:var(--gold-bright)">Tu carrito</h3>
+        <button class="btn-ghost" id="closeCartBtn">Cerrar</button>
+      </div>
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;margin-top:auto;">
+        <span>Total</span>
+        <span id="cartTotal" style="color:var(--gold-bright)">$0</span>
+      </div>
+      <textarea id="orderText" readonly></textarea>
+      <button class="btn-gold" id="copyOrderBtn">Copiar pedido para WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "galaxy_game_catalog_v1";
+    const DEFAULT_GAMES = [
+      { id: "fc27", title: "EA SPORTS FC 27", edition: "Standard Edition", platform: "PS4", badge: "-50%", featured: true, prim: 55990, primOld: 111800, sec: 37990, secOld: 90990 },
+      { id: "fc26", title: "EA SPORTS FC 26", edition: "Standard Edition", platform: "PS4", badge: "-35%", featured: true, prim: 35990, primOld: 55990, sec: 21490, secOld: 33990 },
+      { id: "gta6", title: "Grand Theft Auto VI", edition: "Ultimate Edition", platform: "PS5", badge: "PREVENTA", featured: true, prim: 124900, primOld: 129900, sec: 69900, secOld: 74900 },
+      { id: "sm2", title: "Marvel's Spider-Man 2", edition: "Digital Edition", platform: "PS5", badge: "-25%", featured: false, prim: 49900, primOld: 66900, sec: 31900, secOld: 42900 }
+    ];
+
+    let games = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_GAMES;
+    const selectedVariant = {};
+    const cart = [];
+
+    const fmt = (n) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
+
+    function saveGames() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(games));
+    }
+
+    function cardHTML(g) {
+      const v = selectedVariant[g.id] || "prim";
+      const price = v === "prim" ? g.prim : g.sec;
+      const old = v === "prim" ? g.primOld : g.secOld;
+      return `
+        <article class="card">
+          <div class="meta">
+            <span class="pill">${g.platform}</span>
+            ${g.badge ? `<span class="pill-gold">${g.badge}</span>` : ""}
+          </div>
+          <strong>${g.title}</strong>
+          <span class="sub">${g.edition || "Edición Digital"}</span>
+          <div class="variants">
+            <button class="${v === "prim" ? "active" : ""}" onclick="setVar('${g.id}','prim')">Primaria</button>
+            <button class="${v === "sec" ? "active" : ""}" onclick="setVar('${g.id}','sec')">Secundaria</button>
+          </div>
+          <div class="price-row">
+            <span class="price">${fmt(price)}</span>
+            ${old ? `<span class="old">${fmt(old)}</span>` : ""}
+          </div>
+          <button class="btn-gold" onclick="addToCart('${g.id}')">Agregar al carrito</button>
+        </article>`;
+    }
+
+    window.setVar = (id, v) => { selectedVariant[id] = v; render(); };
+
+    window.addToCart = (id) => {
+      const g = games.find((x) => x.id === id);
+      if (!g) return;
+      const v = selectedVariant[id] || "prim";
+      const label = v === "prim" ? "Cuenta Primaria" : "Cuenta Secundaria";
+      const price = v === "prim" ? g.prim : g.sec;
+      const found = cart.find((c) => c.id === id && c.v === v);
+      if (found) found.qty += 1;
+      else cart.push({ id, title: g.title, platform: g.platform, v, label, price, qty: 1 });
+      renderCart();
+      document.getElementById("cartDrawer").classList.add("open");
+    };
+
+    window.deleteGame = (id) => {
+      games = games.filter((g) => g.id !== id);
+      saveGames();
+      render();
+    };
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.reduce((a, b) => a + b.qty, 0);
+      const wrap = document.getElementById("cartItems");
+      wrap.innerHTML = cart.length
+        ? cart.map((c) => `<div class="cart-item"><strong>${c.title}</strong><br><span class="sub">${c.platform} · ${c.label} · x${c.qty}</span><br><span style="color:var(--gold-bright)">${fmt(c.price * c.qty)}</span></div>`).join("")
+        : `<p class="sub">Todavía no agregaste juegos.</p>`;
+      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+      document.getElementById("cartTotal").textContent = fmt(total);
+      document.getElementById("orderText").value = cart.length
+        ? ["Hola Galaxy Game (@galaxygame.ar), quiero este pedido:", ...cart.map((c) => `- ${c.title} (${c.platform} - ${c.label}) x${c.qty} = ${fmt(c.price * c.qty)}`), `Total: ${fmt(total)}`].join("\n")
+        : "";
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const pf = document.getElementById("platformFilter").value;
+      const filtered = games.filter((g) => (!q || g.title.toLowerCase().includes(q)) && (pf === "ALL" || g.platform === pf));
+      document.getElementById("featuredCarousel").innerHTML = filtered.filter((g) => g.featured).map(cardHTML).join("") || `<p class="sub">Sin ofertas con ese filtro.</p>`;
+      document.getElementById("allCarousel").innerHTML = filtered.map(cardHTML).join("") || `<p class="sub">Sin resultados.</p>`;
+      document.getElementById("adminList").innerHTML = games.map((g) => `<div class="cart-item" style="display:flex;justify-content:space-between;align-items:center;"><span>${g.title} (${g.platform}) — ${fmt(g.prim)} / ${fmt(g.sec)}</span><button class="btn-ghost" onclick="deleteGame('${g.id}')">Eliminar</button></div>`).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("platformFilter").addEventListener("change", render);
+    document.getElementById("openCartBtn").addEventListener("click", () => document.getElementById("cartDrawer").classList.add("open"));
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartDrawer").classList.remove("open"));
+    document.getElementById("toggleAdminBtn").addEventListener("click", () => document.getElementById("adminBox").classList.toggle("open"));
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("orderText").value;
+      if (!txt) return;
+      await navigator.clipboard.writeText(txt);
+      alert("Pedido copiado. Pegalo en WhatsApp (+54 9 261 544-0725).");
+    });
+    document.getElementById("addGameBtn").addEventListener("click", () => {
+      const title = document.getElementById("gTitle").value.trim();
+      const prim = Number(document.getElementById("gPrim").value);
+      const sec = Number(document.getElementById("gSec").value);
+      if (!title || !prim || !sec) return;
+      games.unshift({
+        id: String(Date.now()),
+        title,
+        edition: "Edición Digital",
+        platform: document.getElementById("gPlatform").value,
+        badge: document.getElementById("gBadge").value.trim() || null,
+        featured: true,
+        prim,
+        primOld: Number(document.getElementById("gPrimOld").value) || null,
+        sec,
+        secOld: null
+      });
+      saveGames();
+      render();
+    });
+
+    render();
+    renderCart();
+  </script>
+</body>
+</html>
