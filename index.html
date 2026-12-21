@@ -207,55 +207,72 @@
       });
     }
 
-    function openModal(g) {
-      activeGame = g; activeMode = null;
+    function renderModalContent(g) {
       const plats = Object.keys(g.variants || {});
-      activePlatform = plats.includes("PS5") ? "PS5" : plats[0];
-      document.getElementById("pdp-cover").src = g.cover;
-      document.getElementById("pdp-cover").alt = g.title;
-      document.getElementById("modal-title").textContent = g.title;
-      document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
-      const pWrap = document.getElementById("modal-platforms"); pWrap.innerHTML = "";
-      ["PS4","PS5"].forEach((pl) => {
-        const b = document.createElement("button"); b.type = "button";
+      const pWrap = document.getElementById("modal-platforms");
+      pWrap.innerHTML = "";
+
+      ["PS4", "PS5"].forEach((pl) => {
+        const hasExactPlatform = plats.includes(pl);
+        const canFallbackToPs4 = pl === "PS5" && plats.includes("PS4");
+        const b = document.createElement("button");
+        b.type = "button";
         b.className = `console-btn ${pl === activePlatform ? "active" : ""}`;
         b.textContent = pl === "PS4" ? "PlayStation 4" : "PlayStation 5";
-        b.disabled = !plats.includes(pl) && !(pl === "PS5" && plats.includes("PS4"));
-        b.onclick = () => { activePlatform = plats.includes(pl) ? pl : plats[0]; activeMode = null; openModal(g); };
+        b.disabled = !hasExactPlatform && !canFallbackToPs4;
+
+        b.onclick = () => {
+          if (b.disabled) return;
+          activePlatform = hasExactPlatform ? pl : "PS4";
+          activeMode = null;
+          renderModalContent(g);
+        };
         pWrap.appendChild(b);
       });
+
       const v = g.variants[activePlatform] || g.variants.PS4 || {};
       const compatEl = document.getElementById("compat-note");
-      compatEl.textContent = "Este juego no tiene versión nativa para PS5: en tu PS5 se juega por retrocompatibilidad con versión PS4.";
-      compatEl.classList.toggle("hidden", !(activePlatform === "PS5" && (!g.variants.PS5 || g.ps5Native === false)));
-      const pCard = document.querySelector('[data-mode="primaria"]'), sCard = document.querySelector('[data-mode="secundaria"]');
-      const pr = v.primaria ? calc(v.primaria, g) : null, se = v.secundaria ? calc(v.secundaria, g) : null;
-      pCard.disabled = !pr; sCard.disabled = !se;
+      const showCompat =
+        activePlatform === "PS5" && (!g.variants.PS5 || g.ps5Native === false);
+      compatEl.textContent =
+        "Este juego no tiene versión nativa para PS5: en tu PS5 se juega por retrocompatibilidad con versión PS4.";
+      compatEl.classList.toggle("hidden", !showCompat);
+
+      const pCard = document.querySelector('[data-mode="primaria"]');
+      const sCard = document.querySelector('[data-mode="secundaria"]');
+      const pr = v.primaria ? calc(v.primaria, g) : null;
+      const se = v.secundaria ? calc(v.secundaria, g) : null;
+
+      pCard.disabled = !pr;
+      sCard.disabled = !se;
       document.getElementById("card-p-before").textContent = pr && pr.hasPromo ? fmt(pr.before) : "";
       document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
       document.getElementById("card-s-before").textContent = se && se.hasPromo ? fmt(se.before) : "";
       document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
-      pCard.classList.remove("selected"); sCard.classList.remove("selected");
-      const btn = document.getElementById("add-to-cart-btn"); btn.disabled = true; btn.textContent = "Elegí cuenta";
-      document.getElementById("product-modal").showModal();
+
+      pCard.classList.remove("selected");
+      sCard.classList.remove("selected");
+      const btn = document.getElementById("add-to-cart-btn");
+      btn.disabled = true;
+      btn.textContent = "Elegí cuenta";
     }
 
-    document.querySelectorAll(".account-card").forEach((card) => {
-      card.onclick = () => {
-        if (card.disabled) return;
-        activeMode = card.dataset.mode;
-        document.querySelectorAll(".account-card").forEach((c) => c.classList.toggle("selected", c === card));
-        const btn = document.getElementById("add-to-cart-btn"); btn.disabled = false; btn.textContent = "Agregar al carrito";
-      };
-    });
+    function openModal(g) {
+      activeGame = g;
+      activeMode = null;
+      const plats = Object.keys(g.variants || {});
+      activePlatform = plats.includes("PS5") ? "PS5" : plats[0];
 
-    document.getElementById("add-to-cart-btn").onclick = () => {
-      const v = activeGame.variants[activePlatform] || activeGame.variants.PS4;
-      const cost = v?.[activeMode]; if (!cost) return;
-      const price = roundUpTo90(calc(cost, activeGame).now);
-      cart.push({ title: activeGame.title, platform: activePlatform, mode: activeMode, price });
-      document.getElementById("product-modal").close(); renderCart();
-    };
+      document.getElementById("pdp-cover").src = g.cover;
+      document.getElementById("pdp-cover").alt = g.title;
+      document.getElementById("modal-title").textContent = g.title;
+      document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
+
+      renderModalContent(g);
+
+      const modal = document.getElementById("product-modal");
+      if (!modal.open) modal.showModal();
+    }
 
     function renderCart() {
       localStorage.setItem("galaxy_cart", JSON.stringify(cart));
