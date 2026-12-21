@@ -5,70 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GALAXY GAME — Tienda Digital PlayStation</title>
   <style>
-    :root {
-      --bg: #0b0b0d;
-      --surface: #141418;
-      --surface-2: #1d1d24;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.16);
-      --text: #ffffff;
-      --muted: #b5b5c0;
-      --border: rgba(212, 175, 55, 0.28);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
-    .topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(11, 11, 13, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-    .brand { font-weight: 800; letter-spacing: 1.5px; }
-    .brand span { color: var(--gold); }
-    .cart-btn, .filter { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 13px; }
-    .filter.active { background: var(--gold); color: #0b0b0d; font-weight: 700; }
-    .hero { padding: 24px 16px 16px; border-bottom: 1px solid var(--border); }
-    .hero h1 { margin: 10px 0 6px; font-size: 24px; }
-    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
-    .badge { display: inline-block; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .controls { padding: 14px 16px; display: grid; gap: 10px; }
-    #search-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    main { padding: 0 16px 64px; }
-    h2 { font-size: 18px; color: var(--gold); margin: 22px 0 12px; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    .card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
-    .promo-badge { position: absolute; top: 8px; left: 8px; background: var(--gold); color: #0b0b0d; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; z-index: 2; }
-    .card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
-    .card-body { padding: 10px; display: grid; gap: 4px; }
-    .card-title { font-weight: 700; font-size: 14px; }
-    .card-meta, .card-strike { color: var(--muted); font-size: 12px; }
-    .card-strike { text-decoration: line-through; }
-    .card-price { color: var(--gold); font-weight: 800; font-size: 14px; }
-    .primary-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--gold); color: #0b0b0d; font-weight: 800; padding: 12px 16px; border: none; border-radius: 12px; cursor: pointer; font-size: 14px; }
-    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    dialog.modal { border: none; background: transparent; width: min(460px, 95vw); padding: 0; }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
-    .modal-card { position: relative; background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; color: var(--text); display: grid; gap: 12px; max-height: 90vh; overflow: auto; }
-    .close-btn { position: absolute; top: 10px; right: 10px; background: transparent; color: var(--text); border: none; font-size: 18px; cursor: pointer; }
-    .pdp-header { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
-    .pdp-cover { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
-    .step-title { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 6px; letter-spacing: 0.6px; }
-    .console-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .console-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer; }
-    .console-btn.active { border-color: var(--gold); background: var(--gold-soft); }
-    .console-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .compat-note { font-size: 12px; line-height: 1.35; padding: 10px; border-radius: 10px; background: var(--gold-soft); border: 1px solid var(--border); color: #f3e5ab; margin-top: 8px; }
-    .account-cards { display: grid; gap: 8px; }
-    .account-card { width: 100%; text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); display: grid; gap: 6px; cursor: pointer; }
-    .account-card.selected { border-color: var(--gold); background: var(--gold-soft); }
-    .account-card:disabled { opacity: 0.45; cursor: not-allowed; }
-    .account-top, .drawer-header, .total-row { display: flex; justify-content: space-between; align-items: center; }
-    .tag { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #0b0b0d; }
-    .account-perks { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
-    .price-line s { color: var(--muted); margin-right: 8px; font-size: 13px; }
-    .price-line strong { color: var(--gold); font-size: 17px; }
-    .drawer { position: fixed; inset: 0 0 0 auto; width: min(380px, 100vw); background: var(--surface); border-left: 1px solid var(--gold); z-index: 30; display: flex; flex-direction: column; padding: 16px; }
-    .hidden { display: none !important; }
-    .cart-items { flex: 1; overflow: auto; display: grid; gap: 8px; margin: 12px 0; }
-    .cart-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .cart-item button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    :root { --bg:#0b0b0d; --surface:#141418; --surface-2:#1d1d24; --gold:#d4af37; --gold-soft:rgba(212,175,55,.16); --text:#fff; --muted:#b5b5c0; --border:rgba(212,175,55,.28); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; }
+    .topbar { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:rgba(11,11,13,.94); border-bottom:1px solid var(--border); }
+    .brand { font-weight:800; letter-spacing:1.5px; }
+    .brand span { color:var(--gold); }
+    .cart-btn,.filter { background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:8px 14px; cursor:pointer; font-size:13px; }
+    .filter.active { background:var(--gold); color:#0b0b0d; font-weight:700; }
+    .hero { padding:24px 16px 16px; border-bottom:1px solid var(--border); }
+    .hero h1 { margin:10px 0 6px; font-size:24px; }
+    .hero p { margin:0; color:var(--muted); font-size:14px; }
+    .badge { display:inline-block; background:var(--gold-soft); color:var(--gold); border:1px solid var(--border); padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; }
+    .controls { padding:14px 16px; display:grid; gap:10px; }
+    #search-input { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:14px; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    main { padding:0 16px 64px; }
+    h2 { font-size:18px; color:var(--gold); margin:22px 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    @media (min-width:768px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; }
+    .promo-badge { position:absolute; top:8px; left:8px; background:var(--gold); color:#0b0b0d; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; z-index:2; }
+    .card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+    .card-body { padding:10px; display:grid; gap:4px; }
+    .card-title { font-weight:700; font-size:14px; }
+    .card-meta,.card-strike { color:var(--muted); font-size:12px; }
+    .card-strike { text-decoration:line-through; }
+    .card-price { color:var(--gold); font-weight:800; font-size:14px; }
+    .primary-btn { display:block; width:100%; text-align:center; text-decoration:none; background:var(--gold); color:#0b0b0d; font-weight:800; padding:12px 16px; border:none; border-radius:12px; cursor:pointer; font-size:14px; }
+    .primary-btn:disabled { opacity:.5; cursor:not-allowed; }
+    dialog.modal { border:none; background:transparent; width:min(460px,95vw); padding:0; }
+    dialog::backdrop { background:rgba(0,0,0,.78); }
+    .modal-card { position:relative; background:var(--surface); border:1px solid var(--gold); border-radius:16px; padding:18px; color:var(--text); display:grid; gap:12px; max-height:90vh; overflow:auto; }
+    .close-btn { position:absolute; top:10px; right:10px; background:transparent; color:var(--text); border:none; font-size:18px; cursor:pointer; }
+    .pdp-header { display:grid; grid-template-columns:96px 1fr; gap:12px; align-items:start; }
+    .pdp-cover { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid var(--border); }
+    .step-title { font-size:12px; font-weight:800; color:var(--gold); margin-bottom:6px; letter-spacing:.6px; }
+    .console-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .console-btn { padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-weight:700; cursor:pointer; }
+    .console-btn.active { border-color:var(--gold); background:var(--gold-soft); }
+    .console-btn:disabled { opacity:.4; cursor:not-allowed; }
+    .compat-note { font-size:12px; line-height:1.35; padding:10px; border-radius:10px; background:var(--gold-soft); border:1px solid var(--border); color:#f3e5ab; margin-top:8px; }
+    .account-cards { display:grid; gap:8px; }
+    .account-card { width:100%; text-align:left; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); display:grid; gap:6px; cursor:pointer; }
+    .account-card.selected { border-color:var(--gold); background:var(--gold-soft); }
+    .account-card:disabled { opacity:.45; cursor:not-allowed; }
+    .account-top,.drawer-header,.total-row { display:flex; justify-content:space-between; align-items:center; }
+    .tag { font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--gold); color:#0b0b0d; }
+    .account-perks { margin:0; padding-left:16px; font-size:12px; color:var(--muted); display:grid; gap:2px; }
+    .price-line s { color:var(--muted); margin-right:8px; font-size:13px; }
+    .price-line strong { color:var(--gold); font-size:17px; }
+    .drawer { position:fixed; inset:0 0 0 auto; width:min(380px,100vw); background:var(--surface); border-left:1px solid var(--gold); z-index:30; display:flex; flex-direction:column; padding:16px; }
+    .hidden { display:none !important; }
+    .cart-items { flex:1; overflow:auto; display:grid; gap:8px; margin:12px 0; }
+    .cart-item { border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .cart-item button { background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; cursor:pointer; }
   </style>
 </head>
 <body>
@@ -94,7 +85,7 @@
   </section>
 
   <main>
-    <h2>Catálogo</h2>
+    <h2>Catálogo (<span id="catalog-count">0</span>)</h2>
     <div id="catalog-grid" class="grid"></div>
   </main>
 
@@ -150,9 +141,8 @@
     </div>
     <a id="whatsapp-checkout" class="primary-btn" target="_blank" rel="noopener">Finalizar por WhatsApp</a>
   </aside>
-
   <script>
-    const WHATSAPP_NUMBER = "5493640000000"; // Reemplazar por tu número con código de país
+    const WHATSAPP_NUMBER = "5493640000000";
     const NET_MARGIN_FACTOR = 0.70;
     const DISCOUNT_FACTOR = 0.70;
 
@@ -179,7 +169,6 @@
       { id:"re-7", title:"Resident Evil 7", ps5Native:true, promoActive:false, promoPercent:0, synopsis:"Terror en primera persona en la finca Baker.", cover:"https://placehold.co/600x800/111111/d4af37?text=RE+7", variants:{ PS4:{primaria:7920,secundaria:5920}, PS5:{primaria:7120,secundaria:4720} } },
       { id:"spider-man-2", title:"Spider-Man 2", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Peter Parker y Miles Morales en una Nueva York ampliada.", cover:"https://placehold.co/600x800/111111/d4af37?text=Spider-Man+2", variants:{ PS5:{primaria:26320,secundaria:19920} } }
     ];
-
     let platformFilter = "ALL", search = "", activeGame = null, activePlatform = null, activeMode = null;
     let cart = JSON.parse(localStorage.getItem("galaxy_cart") || "[]");
 
@@ -189,77 +178,108 @@
       const candidate = Math.floor(val / 100) * 100 + 90;
       return candidate >= val ? candidate : candidate + 100;
     };
-
-    const fmt = (n) =>
-      new Intl.NumberFormat("es-AR", {
-        style: "currency",
-        currency: "ARS",
-        maximumFractionDigits: 0
-      }).format(roundUpTo90(n));
-
+    const fmt = (n) => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(roundUpTo90(n));
     const calc = (cost, g) => {
       const baseTransfer = cost / NET_MARGIN_FACTOR;
       const before = baseTransfer / DISCOUNT_FACTOR;
       const hasPromo = Boolean(g.promoActive) && Number(g.promoPercent) > 0;
       const pct = hasPromo ? Math.min(Number(g.promoPercent), 90) : 0;
-      return {
-        hasPromo,
-        pct,
-        before,
-        now: hasPromo ? before * (1 - pct / 100) : baseTransfer
-      };
+      return { hasPromo, pct, before, now: hasPromo ? before * (1 - pct / 100) : baseTransfer };
     };
 
     function renderCatalog() {
       const grid = document.getElementById("catalog-grid");
       grid.innerHTML = "";
-      GAMES.filter((g) => {
+      const filtered = GAMES.filter((g) => {
         const plats = Object.keys(g.variants || {});
-        const matchPlatform = platformFilter === "ALL" || plats.includes(platformFilter);
-        const matchSearch = g.title.toLowerCase().includes(search.toLowerCase());
-        return matchPlatform && matchSearch;
-      }).forEach((g) => {
+        return (platformFilter === "ALL" || plats.includes(platformFilter)) && g.title.toLowerCase().includes(search.toLowerCase());
+      });
+      document.getElementById("catalog-count").textContent = filtered.length;
+      filtered.forEach((g) => {
         const plats = Object.keys(g.variants || {});
         const costs = plats.flatMap((p) => Object.values(g.variants[p] || {}));
         const p = calc(Math.min(...costs), g);
         const card = document.createElement("article");
         card.className = "card";
-        card.innerHTML = `
-          ${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}
-          <img src="${g.cover}" alt="${g.title}" loading="lazy">
-          <div class="card-body">
-            <div class="card-title">${g.title}</div>
-            <div class="card-meta">${plats.join(" · ")}</div>
-            ${p.hasPromo ? `<div class="card-strike">Antes ${fmt(p.before)}</div>` : ""}
-            <div class="card-price">Desde ${fmt(p.now)}</div>
-          </div>
-        `;
+        card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${g.cover}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">Antes ${fmt(p.before)}</div>` : ""}<div class="card-price">Desde ${fmt(p.now)}</div></div>`;
         card.onclick = () => openModal(g);
         grid.appendChild(card);
       });
     }
 
     function openModal(g) {
-      activeGame = g;
-      activeMode = null;
+      activeGame = g; activeMode = null;
       const plats = Object.keys(g.variants || {});
       activePlatform = plats.includes("PS5") ? "PS5" : plats[0];
-
       document.getElementById("pdp-cover").src = g.cover;
       document.getElementById("pdp-cover").alt = g.title;
       document.getElementById("modal-title").textContent = g.title;
       document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
-
-      const pWrap = document.getElementById("modal-platforms");
-      pWrap.innerHTML = "";
-      ["PS4", "PS5"].forEach((pl) => {
-        const b = document.createElement("button");
-        b.type = "button";
+      const pWrap = document.getElementById("modal-platforms"); pWrap.innerHTML = "";
+      ["PS4","PS5"].forEach((pl) => {
+        const b = document.createElement("button"); b.type = "button";
         b.className = `console-btn ${pl === activePlatform ? "active" : ""}`;
         b.textContent = pl === "PS4" ? "PlayStation 4" : "PlayStation 5";
         b.disabled = !plats.includes(pl) && !(pl === "PS5" && plats.includes("PS4"));
-        b.onclick = () => {
-          activePlatform = plats.includes(pl) ? pl : plats[0];
-          activeMode = null;
-          openModal(g);
-  
+        b.onclick = () => { activePlatform = plats.includes(pl) ? pl : plats[0]; activeMode = null; openModal(g); };
+        pWrap.appendChild(b);
+      });
+      const v = g.variants[activePlatform] || g.variants.PS4 || {};
+      const compatEl = document.getElementById("compat-note");
+      compatEl.textContent = "Este juego no tiene versión nativa para PS5: en tu PS5 se juega por retrocompatibilidad con versión PS4.";
+      compatEl.classList.toggle("hidden", !(activePlatform === "PS5" && (!g.variants.PS5 || g.ps5Native === false)));
+      const pCard = document.querySelector('[data-mode="primaria"]'), sCard = document.querySelector('[data-mode="secundaria"]');
+      const pr = v.primaria ? calc(v.primaria, g) : null, se = v.secundaria ? calc(v.secundaria, g) : null;
+      pCard.disabled = !pr; sCard.disabled = !se;
+      document.getElementById("card-p-before").textContent = pr && pr.hasPromo ? fmt(pr.before) : "";
+      document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
+      document.getElementById("card-s-before").textContent = se && se.hasPromo ? fmt(se.before) : "";
+      document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
+      pCard.classList.remove("selected"); sCard.classList.remove("selected");
+      const btn = document.getElementById("add-to-cart-btn"); btn.disabled = true; btn.textContent = "Elegí cuenta";
+      document.getElementById("product-modal").showModal();
+    }
+
+    document.querySelectorAll(".account-card").forEach((card) => {
+      card.onclick = () => {
+        if (card.disabled) return;
+        activeMode = card.dataset.mode;
+        document.querySelectorAll(".account-card").forEach((c) => c.classList.toggle("selected", c === card));
+        const btn = document.getElementById("add-to-cart-btn"); btn.disabled = false; btn.textContent = "Agregar al carrito";
+      };
+    });
+
+    document.getElementById("add-to-cart-btn").onclick = () => {
+      const v = activeGame.variants[activePlatform] || activeGame.variants.PS4;
+      const cost = v?.[activeMode]; if (!cost) return;
+      const price = roundUpTo90(calc(cost, activeGame).now);
+      cart.push({ title: activeGame.title, platform: activePlatform, mode: activeMode, price });
+      document.getElementById("product-modal").close(); renderCart();
+    };
+
+    function renderCart() {
+      localStorage.setItem("galaxy_cart", JSON.stringify(cart));
+      document.getElementById("cart-count").textContent = cart.length;
+      const box = document.getElementById("cart-items"); box.innerHTML = "";
+      let total = 0;
+      cart.forEach((it, i) => {
+        total += it.price;
+        const row = document.createElement("div"); row.className = "cart-item";
+        row.innerHTML = `<div><strong>${it.title}</strong><br><small>${it.platform} · ${it.mode} · ${fmt(it.price)}</small></div><button type="button" onclick="removeItem(${i})">✕</button>`;
+        box.appendChild(row);
+      });
+      document.getElementById("cart-total").textContent = fmt(total);
+      const lines = cart.map((i) => `- ${i.title} (${i.platform}, ${i.mode}): ${fmt(i.price)}`);
+      const txt = encodeURIComponent(`Hola Galaxy Game! Quiero pedir:\n${lines.join("\n")}\nTotal: ${fmt(total)}`);
+      document.getElementById("whatsapp-checkout").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
+    }
+    window.removeItem = (i) => { cart.splice(i, 1); renderCart(); };
+    document.querySelectorAll("#platform-filters .filter").forEach((b) => { b.onclick = () => { document.querySelectorAll("#platform-filters .filter").forEach((x) => x.classList.remove("active")); b.classList.add("active"); platformFilter = b.dataset.platform; renderCatalog(); }; });
+    document.getElementById("search-input").oninput = (e) => { search = e.target.value; renderCatalog(); };
+    document.getElementById("close-modal").onclick = () => document.getElementById("product-modal").close();
+    document.getElementById("open-cart").onclick = () => document.getElementById("cart-drawer").classList.remove("hidden");
+    document.getElementById("close-cart").onclick = () => document.getElementById("cart-drawer").classList.add("hidden");
+    renderCatalog(); renderCart();
+  </script>
+</body>
+</html>
