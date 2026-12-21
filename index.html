@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Game | Tienda Gamer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{background:#080808;padding:20px 6%;display:flex;
+justify-content:space-between;align-items:center;border-bottom:1px solid #34302a}
+.logo{font-size:25px;font-weight:900;color:#d6b45d}
+nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
+.search{padding:20px 6%;display:flex;gap:10px}
+input{width:100%;padding:13px;background:#222;color:white;
+border:1px solid #444;border-radius:7px}
+.hero{margin:10px 6% 30px;padding:45px 30px;
+background:linear-gradient(120deg,#29251b,#111);
+border:1px solid #66532e;border-radius:12px}
+.hero h1{font-size:clamp(28px,5vw,48px);margin-bottom:12px}
+.gold{color:#d6b45d}
+.hero p{color:#ddd;margin-bottom:20px}
+button{background:#d6b45d;color:#111;border:0;padding:12px 20px;
+border-radius:6px;font-weight:bold;cursor:pointer}
+main{padding:0 6% 50px}
+h2{margin:25px 0 20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{background:#292929;color:white}
+.filters button.active{background:#d6b45d;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:18px}
+.card{background:#1c1c1c;border:1px solid #333;border-radius:10px;overflow:hidden}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#292929}
+.info{padding:13px}
+.info h3{font-size:15px;margin-bottom:9px}
+.info p{font-size:12px;color:#bbb;margin-bottom:8px}
+.price{color:#d6b45d;font-size:18px;font-weight:bold;margin:10px 0}
+select{width:100%;padding:9px;background:#292929;color:white;border:1px solid #555;border-radius:5px;margin-bottom:10px}
+.card button{width:100%}
+footer{text-align:center;padding:30px;background:#080808;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ GALAXY GAME</div>
+<nav>
+<a href="#">Inicio</a><a href="#catalogo">Juegos</a><a href="#catalogo">Ofertas</a>
+</nav>
+</header>
+<div class="search">
+<input id="search" placeholder="Buscar tu juego favorito..." oninput="render()">
+</div>
+<section class="hero">
+<h1>TU MUNDO <span class="gold">GAMER</span></h1>
+<p>Encontrá tus juegos favoritos de PlayStation al mejor precio.</p>
+<p class="gold"><b>30% OFF</b> pagando por transferencia.</p>
+<button onclick="document.getElementById('catalogo').scrollIntoView()">VER JUEGOS</button>
+</section>
+<main id="catalogo">
+<h2>Explorá nuestro catálogo</h2>
+<div class="filters">
+<button class="active" onclick="filter('Todos',this)">Todos</button>
+<button onclick="filter('PS3',this)">PS3</button>
+<button onclick="filter('PS4',this)">PS4</button>
+<button onclick="filter('PS5',this)">PS5</button>
+</div>
+<div class="grid" id="games"></div>
+</main>
+<footer>
+<b class="gold">GALAXY GAME</b>
+<p>Tu tienda gamer digital · 3 cuotas sin interés</p>
+<p>© Galaxy Game</p>
+</footer>
+<script>
+const products=[
+{name:"EA SPORTS FC 26",console:"PS4",price:19920,secondary:11920,image:"https://placehold.co/400x520/171717/d6b45d?text=FC+26"},
+{name:"God of War Ragnarök",console:"PS4",price:24720,secondary:23120,image:"https://placehold.co/400x520/171717/d6b45d?text=GOD+OF+WAR"},
+{name:"FIFA 19",console:"PS3",price:5000,secondary:4000,image:"https://placehold.co/400x520/171717/d6b45d?text=FIFA+19"},
+{name:"EA SPORTS FC 26",console:"PS5",price:25000,secondary:20000,image:"https://placehold.co/400x520/171717/d6b45d?text=FC+26+PS5"}
+];
+let selected="Todos";
+function money(n){return "$"+n.toLocaleString("es-AR")}
+function filter(c,b){selected=c;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=products.filter(p=>(selected==="Todos"||p.console===selected)&&p.name.toLowerCase().includes(q));
+document.getElementById("games").innerHTML=list.map((p,i)=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<div class="info">
+<h3>${p.name}</h3><p>${p.console}</p>
+<select id="type${i}"><option value="primary">Cuenta primaria</option><option value="secondary">Cuenta secundaria</option></select>
+<div class="price" id="price${i}">${money(p.price)}</div>
+<p>Transferencia: ${money(Math.round(p.price*.7))}</p>
+<button onclick="buy('${p.name.replace(/'/g,"")}','${p.console}',${p.price},${p.secondary},'type${i}')">Comprar</button>
+</div></div>`).join("");
+list.forEach((p,i)=>{
+document.getElementById("type"+i).onchange=e=>{
+document.getElementById("price"+i).textContent=money(e.target.value==="primary"?p.price:p.secondary);
+};
+});
+}
+function buy(name,consoleName,primary,secondary,id){
+let type=document.getElementById(id).value;
+let price=type==="primary"?primary:secondary;
+let message=`Hola Galaxy Game! Quiero comprar ${name} (${consoleName}), cuenta ${type==="primary"?"primaria":"secundaria"}. Precio: ${money(price)}.`;
+window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+}
+render();
+</script>
+</body>
+</html>
