@@ -1,112 +1,246 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Galaxy Game | Tienda Gamer</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{background:#080808;padding:20px 6%;display:flex;
-justify-content:space-between;align-items:center;border-bottom:1px solid #34302a}
-.logo{font-size:25px;font-weight:900;color:#d6b45d}
-nav a{color:white;text-decoration:none;margin:0 12px;font-size:14px}
-.search{padding:20px 6%;display:flex;gap:10px}
-input{width:100%;padding:13px;background:#222;color:white;
-border:1px solid #444;border-radius:7px}
-.hero{margin:10px 6% 30px;padding:45px 30px;
-background:linear-gradient(120deg,#29251b,#111);
-border:1px solid #66532e;border-radius:12px}
-.hero h1{font-size:clamp(28px,5vw,48px);margin-bottom:12px}
-.gold{color:#d6b45d}
-.hero p{color:#ddd;margin-bottom:20px}
-button{background:#d6b45d;color:#111;border:0;padding:12px 20px;
-border-radius:6px;font-weight:bold;cursor:pointer}
-main{padding:0 6% 50px}
-h2{margin:25px 0 20px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.filters button{background:#292929;color:white}
-.filters button.active{background:#d6b45d;color:#111}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:18px}
-.card{background:#1c1c1c;border:1px solid #333;border-radius:10px;overflow:hidden}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#292929}
-.info{padding:13px}
-.info h3{font-size:15px;margin-bottom:9px}
-.info p{font-size:12px;color:#bbb;margin-bottom:8px}
-.price{color:#d6b45d;font-size:18px;font-weight:bold;margin:10px 0}
-select{width:100%;padding:9px;background:#292929;color:white;border:1px solid #555;border-radius:5px;margin-bottom:10px}
-.card button{width:100%}
-footer{text-align:center;padding:30px;background:#080808;color:#aaa}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALAXY GAME — Tienda Digital PlayStation</title>
+  <style>
+    :root {
+      --bg: #0b0b0d; --surface: #141418; --surface-2: #1d1d24;
+      --gold: #d4af37; --gold-soft: rgba(212,175,55,.16);
+      --text: #fff; --muted: #b5b5c0; --border: rgba(212,175,55,.28);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+    .topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: rgba(11,11,13,.94); border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 800; letter-spacing: 1.5px; }
+    .brand span { color: var(--gold); }
+    .cart-btn, .filter { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+    .filter.active { background: var(--gold); color: #0b0b0d; font-weight: 700; }
+    .hero { padding: 24px 16px 14px; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .controls { padding: 14px 16px; display: grid; gap: 10px; }
+    #search-input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    main { padding: 0 16px 64px; }
+    h2 { font-size: 18px; color: var(--gold); margin: 22px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+    .card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; }
+    .promo-badge { position: absolute; top: 8px; left: 8px; background: var(--gold); color: #0b0b0d; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+    .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+    .card-body { padding: 10px; display: grid; gap: 4px; }
+    .card-title { font-weight: 700; font-size: 14px; }
+    .card-meta, .card-strike { color: var(--muted); font-size: 12px; }
+    .card-strike { text-decoration: line-through; }
+    .card-price { color: var(--gold); font-weight: 800; }
+    .primary-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: var(--gold); color: #0b0b0d; font-weight: 800; padding: 12px; border: none; border-radius: 12px; cursor: pointer; }
+    .primary-btn:disabled { opacity: .5; cursor: not-allowed; }
+    dialog.modal { border: none; background: transparent; width: min(460px, 95vw); }
+    dialog::backdrop { background: rgba(0,0,0,.78); }
+    .modal-card { position: relative; background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; color: var(--text); display: grid; gap: 12px; }
+    .close-btn { position: absolute; top: 10px; right: 10px; background: transparent; color: var(--text); border: none; font-size: 18px; cursor: pointer; }
+    .pdp-header { display: grid; grid-template-columns: 96px 1fr; gap: 12px; }
+    .pdp-cover { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; }
+    .step-title { font-size: 12px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+    .console-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .console-btn { padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer; }
+    .console-btn.active { border-color: var(--gold); background: var(--gold-soft); }
+    .compat-note { font-size: 12px; padding: 10px; border-radius: 10px; background: var(--gold-soft); color: #f3e5ab; }
+    .account-cards { display: grid; gap: 8px; }
+    .account-card { width: 100%; text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); display: grid; gap: 6px; cursor: pointer; }
+    .account-card.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .account-card:disabled { opacity: .45; cursor: not-allowed; }
+    .account-top, .drawer-header, .total-row { display: flex; justify-content: space-between; align-items: center; }
+    .tag { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: #0b0b0d; }
+    .account-perks { margin: 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+    .price-line s { color: var(--muted); margin-right: 8px; }
+    .price-line strong { color: var(--gold); font-size: 17px; }
+    .drawer { position: fixed; inset: 0 0 0 auto; width: min(380px, 100vw); background: var(--surface); border-left: 1px solid var(--gold); z-index: 30; display: flex; flex-direction: column; padding: 16px; }
+    .hidden { display: none !important; }
+    .cart-items { flex: 1; overflow: auto; display: grid; gap: 8px; margin: 12px 0; }
+    .cart-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">✦ GALAXY GAME</div>
-<nav>
-<a href="#">Inicio</a><a href="#catalogo">Juegos</a><a href="#catalogo">Ofertas</a>
-</nav>
-</header>
-<div class="search">
-<input id="search" placeholder="Buscar tu juego favorito..." oninput="render()">
-</div>
-<section class="hero">
-<h1>TU MUNDO <span class="gold">GAMER</span></h1>
-<p>Encontrá tus juegos favoritos de PlayStation al mejor precio.</p>
-<p class="gold"><b>30% OFF</b> pagando por transferencia.</p>
-<button onclick="document.getElementById('catalogo').scrollIntoView()">VER JUEGOS</button>
-</section>
-<main id="catalogo">
-<h2>Explorá nuestro catálogo</h2>
-<div class="filters">
-<button class="active" onclick="filter('Todos',this)">Todos</button>
-<button onclick="filter('PS3',this)">PS3</button>
-<button onclick="filter('PS4',this)">PS4</button>
-<button onclick="filter('PS5',this)">PS5</button>
-</div>
-<div class="grid" id="games"></div>
-</main>
-<footer>
-<b class="gold">GALAXY GAME</b>
-<p>Tu tienda gamer digital · 3 cuotas sin interés</p>
-<p>© Galaxy Game</p>
-</footer>
-<script>
-const products=[
-{name:"EA SPORTS FC 26",console:"PS4",price:19920,secondary:11920,image:"https://placehold.co/400x520/171717/d6b45d?text=FC+26"},
-{name:"God of War Ragnarök",console:"PS4",price:24720,secondary:23120,image:"https://placehold.co/400x520/171717/d6b45d?text=GOD+OF+WAR"},
-{name:"FIFA 19",console:"PS3",price:5000,secondary:4000,image:"https://placehold.co/400x520/171717/d6b45d?text=FIFA+19"},
-{name:"EA SPORTS FC 26",console:"PS5",price:25000,secondary:20000,image:"https://placehold.co/400x520/171717/d6b45d?text=FC+26+PS5"}
-];
-let selected="Todos";
-function money(n){return "$"+n.toLocaleString("es-AR")}
-function filter(c,b){selected=c;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()}
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=products.filter(p=>(selected==="Todos"||p.console===selected)&&p.name.toLowerCase().includes(q));
-document.getElementById("games").innerHTML=list.map((p,i)=>`
-<div class="card">
-<img src="${p.image}" alt="${p.name}">
-<div class="info">
-<h3>${p.name}</h3><p>${p.console}</p>
-<select id="type${i}"><option value="primary">Cuenta primaria</option><option value="secondary">Cuenta secundaria</option></select>
-<div class="price" id="price${i}">${money(p.price)}</div>
-<p>Transferencia: ${money(Math.round(p.price*.7))}</p>
-<button onclick="buy('${p.name.replace(/'/g,"")}','${p.console}',${p.price},${p.secondary},'type${i}')">Comprar</button>
-</div></div>`).join("");
-list.forEach((p,i)=>{
-document.getElementById("type"+i).onchange=e=>{
-document.getElementById("price"+i).textContent=money(e.target.value==="primary"?p.price:p.secondary);
-};
-});
-}
-function buy(name,consoleName,primary,secondary,id){
-let type=document.getElementById(id).value;
-let price=type==="primary"?primary:secondary;
-let message=`Hola Galaxy Game! Quiero comprar ${name} (${consoleName}), cuenta ${type==="primary"?"primaria":"secundaria"}. Precio: ${money(price)}.`;
-window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
-}
-render();
-</script>
+  <header class="topbar">
+    <div class="brand">GALAXY <span>GAME</span></div>
+    <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <span class="badge">30% OFF TRANSFERENCIA</span>
+    <h1>Cuentas digitales PS4 y PS5</h1>
+  </section>
+
+  <section class="controls">
+    <input id="search-input" type="search" placeholder="Buscar juego..." />
+    <div class="filters" id="platform-filters">
+      <button class="filter active" data-platform="ALL">Todos</button>
+      <button class="filter" data-platform="PS5">PS5</button>
+      <button class="filter" data-platform="PS4">PS4</button>
+      <button class="filter" data-platform="PS3">PS3</button>
+    </div>
+  </section>
+
+  <main>
+    <h2>Catálogo</h2>
+    <div id="catalog-grid" class="grid"></div>
+  </main>
+
+  <dialog id="product-modal" class="modal">
+    <div class="modal-card">
+      <button class="close-btn" id="close-modal" type="button">✕</button>
+      <div class="pdp-header">
+        <img id="pdp-cover" class="pdp-cover" alt="" />
+        <div>
+          <h3 id="modal-title" style="margin:0 0 6px"></h3>
+          <div id="pdp-synopsis" style="font-size:12px;color:var(--muted)"></div>
+        </div>
+      </div>
+      <div>
+        <div class="step-title">01 ELEGÍ CONSOLA</div>
+        <div id="modal-platforms" class="console-grid"></div>
+        <div id="compat-note" class="compat-note hidden" style="margin-top:8px"></div>
+      </div>
+      <div>
+        <div class="step-title">02 ELEGÍ CUENTA</div>
+        <div class="account-cards">
+          <button type="button" class="account-card" data-mode="primaria">
+            <div class="account-top"><strong>👑 Primaria</strong><span class="tag">TU CUENTA</span></div>
+            <ul class="account-perks"><li>Jugás en tu perfil</li><li>Sin pedir internet al abrir</li></ul>
+            <div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div>
+          </button>
+          <button type="button" class="account-card" data-mode="secundaria">
+            <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag">ECONÓMICA</span></div>
+            <ul class="account-perks"><li>Requiere internet</li><li>Juego completo</li></ul>
+            <div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div>
+          </button>
+        </div>
+      </div>
+      <button id="add-to-cart-btn" class="primary-btn" type="button" disabled>Elegí cuenta</button>
+    </div>
+  </dialog>
+
+  <aside id="cart-drawer" class="drawer hidden">
+    <div class="drawer-header"><h3>Tu pedido</h3><button id="close-cart" type="button">✕</button></div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="total-row" style="margin-bottom:10px"><span>Total</span><strong id="cart-total">$0</strong></div>
+    <a id="whatsapp-checkout" class="primary-btn" target="_blank" rel="noopener">Finalizar por WhatsApp</a>
+  </aside>
+
+  <script>
+    const WHATSAPP_NUMBER = "5493640000000";
+    const GAMES = [
+      { id:"fifa-27", title:"FIFA 27", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Fútbol con plantillas y modos actualizados.", cover:"https://placehold.co/600x800/111111/d4af37?text=FIFA+27", variants:{ PS4:{primaria:22320,secundaria:18320}, PS5:{primaria:23920,secundaria:18320} } },
+      { id:"gta-6", title:"GTA 6", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Mundo abierto de nueva generación.", cover:"https://placehold.co/600x800/111111/d4af37?text=GTA+6", variants:{ PS5:{primaria:79920,secundaria:52000} } },
+      { id:"nfs-heat", title:"Need for Speed Heat", ps5Native:false, promoActive:true, promoPercent:30, synopsis:"Carreras callejeras en Palm City.", cover:"https://placehold.co/600x800/111111/d4af37?text=NFS+Heat", variants:{ PS4:{primaria:7120,secundaria:6420}, PS5:{primaria:4720,secundaria:2320} } },
+      { id:"fc-26", title:"EA SPORTS FC 26", ps5Native:true, promoActive:false, promoPercent:0, synopsis:"Temporada competitiva y Ultimate Team.", cover:"https://placehold.co/600x800/111111/d4af37?text=FC+26", variants:{ PS4:{primaria:19920,secundaria:11920}, PS5:{primaria:19920,secundaria:11920} } },
+      { id:"spider-man-2", title:"Spider-Man 2", ps5Native:true, promoActive:false, promoPercent:0, synopsis:"Acción y balanceo por Nueva York.", cover:"https://placehold.co/600x800/111111/d4af37?text=Spider-Man+2", variants:{ PS5:{primaria:26320,secundaria:19920} } }
+    ];
+
+    let platformFilter = "ALL", search = "", activeGame = null, activePlatform = null, activeMode = null;
+    let cart = JSON.parse(localStorage.getItem("galaxy_cart") || "[]");
+    const fmt = (n) => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Math.round(n));
+    const calc = (cost, g) => {
+      const baseTransfer = cost / 0.7;
+      const before = baseTransfer / 0.7;
+      const hasPromo = g.promoActive && g.promoPercent > 0;
+      return { hasPromo, pct: g.promoPercent || 0, before, now: hasPromo ? before * (1 - g.promoPercent/100) : baseTransfer };
+    };
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = "";
+      GAMES.filter(g => (platformFilter === "ALL" || Object.keys(g.variants).includes(platformFilter)) && g.title.toLowerCase().includes(search.toLowerCase()))
+        .forEach(g => {
+          const plats = Object.keys(g.variants);
+          const costs = plats.flatMap(p => Object.values(g.variants[p]));
+          const p = calc(Math.min(...costs), g);
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${g.cover}" alt="${g.title}"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">Antes ${fmt(p.before)}</div>` : ""}<div class="card-price">Desde ${fmt(p.now)}</div></div>`;
+          card.onclick = () => openModal(g);
+          grid.appendChild(card);
+        });
+    }
+
+    function openModal(g) {
+      activeGame = g; activeMode = null;
+      const plats = Object.keys(g.variants);
+      activePlatform = plats.includes("PS5") ? "PS5" : plats[0];
+      document.getElementById("pdp-cover").src = g.cover;
+      document.getElementById("modal-title").textContent = g.title;
+      document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
+      const pWrap = document.getElementById("modal-platforms");
+      pWrap.innerHTML = "";
+      ["PS4","PS5"].forEach(pl => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = `console-btn ${pl === activePlatform ? "active" : ""}`;
+        b.textContent = pl === "PS4" ? "PlayStation 4" : "PlayStation 5";
+        b.disabled = !plats.includes(pl) && !(pl === "PS5" && plats.includes("PS4"));
+        b.onclick = () => { activePlatform = plats.includes(pl) ? pl : plats[0]; activeMode = null; openModal(g); };
+        pWrap.appendChild(b);
+      });
+      const v = g.variants[activePlatform] || g.variants.PS4;
+      document.getElementById("compat-note").textContent = "Este juego no tiene versión nativa para PS5: en tu PS5 se juega por retrocompatibilidad con versión PS4.";
+      document.getElementById("compat-note").classList.toggle("hidden", !(activePlatform === "PS5" && (!g.variants.PS5 || g.ps5Native === false)));
+      const pCard = document.querySelector('[data-mode="primaria"]'), sCard = document.querySelector('[data-mode="secundaria"]');
+      const pr = v.primaria ? calc(v.primaria, g) : null, se = v.secundaria ? calc(v.secundaria, g) : null;
+      pCard.disabled = !pr; sCard.disabled = !se;
+      document.getElementById("card-p-before").textContent = pr ? fmt(pr.before) : "";
+      document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
+      document.getElementById("card-s-before").textContent = se ? fmt(se.before) : "";
+      document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
+      pCard.classList.remove("selected"); sCard.classList.remove("selected");
+      const btn = document.getElementById("add-to-cart-btn");
+      btn.disabled = true; btn.textContent = "Elegí cuenta";
+      document.getElementById("product-modal").showModal();
+    }
+
+    document.querySelectorAll(".account-card").forEach(card => {
+      card.onclick = () => {
+        if (card.disabled) return;
+        activeMode = card.dataset.mode;
+        document.querySelectorAll(".account-card").forEach(c => c.classList.toggle("selected", c === card));
+        const btn = document.getElementById("add-to-cart-btn");
+        btn.disabled = false; btn.textContent = "Agregar al carrito";
+      };
+    });
+
+    document.getElementById("add-to-cart-btn").onclick = () => {
+      const v = activeGame.variants[activePlatform] || activeGame.variants.PS4;
+      const price = calc(v[activeMode], activeGame).now;
+      cart.push({ title: activeGame.title, platform: activePlatform, mode: activeMode, price });
+      document.getElementById("product-modal").close();
+      renderCart();
+    };
+
+    function renderCart() {
+      localStorage.setItem("galaxy_cart", JSON.stringify(cart));
+      document.getElementById("cart-count").textContent = cart.length;
+      const box = document.getElementById("cart-items"); box.innerHTML = "";
+      let total = 0;
+      cart.forEach((it, i) => {
+        total += it.price;
+        const row = document.createElement("div"); row.className = "cart-item";
+        row.innerHTML = `<div><strong>${it.title}</strong><br><small>${it.platform} · ${it.mode} · ${fmt(it.price)}</small></div><button onclick="removeItem(${i})">✕</button>`;
+        box.appendChild(row);
+      });
+      document.getElementById("cart-total").textContent = fmt(total);
+      const txt = encodeURIComponent(`Hola Galaxy Game! Quiero pedir:\n${cart.map(i=>`- ${i.title} (${i.platform}, ${i.mode}): ${fmt(i.price)}`).join("\n")}\nTotal: ${fmt(total)}`);
+      document.getElementById("whatsapp-checkout").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
+    }
+    window.removeItem = (i) => { cart.splice(i,1); renderCart(); };
+    document.querySelectorAll("#platform-filters .filter").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#platform-filters .filter").forEach(x=>x.classList.remove("active"));
+      b.classList.add("active"); platformFilter = b.dataset.platform; renderCatalog();
+    });
+    document.getElementById("search-input").oninput = (e) => { search = e.target.value; renderCatalog(); };
+    document.getElementById("close-modal").onclick = () => document.getElementById("product-modal").close();
+    document.getElementById("open-cart").onclick = () => document.getElementById("cart-drawer").classList.remove("hidden");
+    document.getElementById("close-cart").onclick = () => document.getElementById("cart-drawer").classList.add("hidden");
+    renderCatalog(); renderCart();
+  </script>
 </body>
 </html>
