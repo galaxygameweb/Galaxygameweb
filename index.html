@@ -355,29 +355,7 @@
     renderCatalog();
     renderCart();
 
-    function renderCart() {
-      localStorage.setItem("galaxy_cart", JSON.stringify(cart));
-      document.getElementById("cart-count").textContent = cart.length;
-      const box = document.getElementById("cart-items"); box.innerHTML = "";
-      let total = 0;
-      cart.forEach((it, i) => {
-        total += it.price;
-        const row = document.createElement("div"); row.className = "cart-item";
-        row.innerHTML = `<div><strong>${it.title}</strong><br><small>${it.platform} · ${it.mode} · ${fmt(it.price)}</small></div><button type="button" onclick="removeItem(${i})">✕</button>`;
-        box.appendChild(row);
-      });
-      document.getElementById("cart-total").textContent = fmt(total);
-      const lines = cart.map((i) => `- ${i.title} (${i.platform}, ${i.mode}): ${fmt(i.price)}`);
-      const txt = encodeURIComponent(`Hola Galaxy Game! Quiero pedir:\n${lines.join("\n")}\nTotal: ${fmt(total)}`);
-      document.getElementById("whatsapp-checkout").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
-    }
-    window.removeItem = (i) => { cart.splice(i, 1); renderCart(); };
-    document.querySelectorAll("#platform-filters .filter").forEach((b) => { b.onclick = () => { document.querySelectorAll("#platform-filters .filter").forEach((x) => x.classList.remove("active")); b.classList.add("active"); platformFilter = b.dataset.platform; renderCatalog(); }; });
-    document.getElementById("search-input").oninput = (e) => { search = e.target.value; renderCatalog(); };
-    document.getElementById("close-modal").onclick = () => document.getElementById("product-modal").close();
-    document.getElementById("open-cart").onclick = () => document.getElementById("cart-drawer").classList.remove("hidden");
-    document.getElementById("close-cart").onclick = () => document.getElementById("cart-drawer").classList.add("hidden");
-    renderCatalog(); renderCart();
+  
   </script>
 </body>
 </html>
