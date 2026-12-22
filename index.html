@@ -233,6 +233,10 @@
       return { hasPromo: true, pct: 30, before: list, now: transfer };
     };
 
+    function getGameCover(g, platform) {
+      return (g.covers && g.covers[platform]) || g.cover;
+    }
+
     function renderCatalog() {
       const grid = document.getElementById("catalog-grid");
       grid.innerHTML = "";
@@ -247,7 +251,7 @@
         const p = calc(Math.min(...costs));
         const card = document.createElement("article");
         card.className = "card";
-        card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${g.cover}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">3 cuotas ${fmt(p.before)}</div>` : ""}<div class="card-price">Transferencia ${fmt(p.now)}</div></div>`;
+        card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${getGameCover(g, platformFilter === "ALL" ? (plats.includes("PS5") ? "PS5" : "PS4") : platformFilter)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">3 cuotas ${fmt(p.before)}</div>` : ""}<div class="card-price">Transferencia ${fmt(p.now)}</div></div>`;
         card.onclick = () => openModal(g);
         grid.appendChild(card);
       });
@@ -277,6 +281,9 @@
       });
 
       const v = g.variants[activePlatform] || g.variants.PS4 || {};
+      const coverEl = document.getElementById("pdp-cover");
+      coverEl.src = getGameCover(g, activePlatform);
+      coverEl.alt = g.title + " " + activePlatform;
       const compatEl = document.getElementById("compat-note");
       const showCompat =
         activePlatform === "PS5" && (!g.variants.PS5 || g.ps5Native === false);
@@ -309,8 +316,8 @@
       const plats = Object.keys(g.variants || {});
       activePlatform = plats.includes("PS5") ? "PS5" : plats[0];
 
-      document.getElementById("pdp-cover").src = g.cover;
-      document.getElementById("pdp-cover").alt = g.title;
+      document.getElementById("pdp-cover").src = getGameCover(g, activePlatform);
+      document.getElementById("pdp-cover").alt = g.title + " " + activePlatform;
       document.getElementById("modal-title").textContent = g.title;
       document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
 
