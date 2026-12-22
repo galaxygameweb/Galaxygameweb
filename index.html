@@ -34,27 +34,58 @@
     .card-price { color:var(--gold); font-weight:800; font-size:14px; }
     .primary-btn { display:block; width:100%; text-align:center; text-decoration:none; background:var(--gold); color:#0b0b0d; font-weight:800; padding:12px 16px; border:none; border-radius:12px; cursor:pointer; font-size:14px; }
     .primary-btn:disabled { opacity:.5; cursor:not-allowed; }
-    dialog.modal { border:none; background:transparent; width:min(460px,95vw); padding:0; }
-    dialog::backdrop { background:rgba(0,0,0,.78); }
-    .modal-card { position:relative; background:var(--surface); border:1px solid var(--gold); border-radius:16px; padding:18px; color:var(--text); display:grid; gap:12px; max-height:90vh; overflow:auto; }
-    .close-btn { position:absolute; top:10px; right:10px; background:transparent; color:var(--text); border:none; font-size:18px; cursor:pointer; }
-    .pdp-header { display:grid; grid-template-columns:96px 1fr; gap:12px; align-items:start; }
-    .pdp-cover { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid var(--border); }
-    .step-title { font-size:12px; font-weight:800; color:var(--gold); margin-bottom:6px; letter-spacing:.6px; }
-    .console-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .console-btn { padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); font-weight:700; cursor:pointer; }
-    .console-btn.active { border-color:var(--gold); background:var(--gold-soft); }
-    .console-btn:disabled { opacity:.4; cursor:not-allowed; }
-    .compat-note { font-size:12px; line-height:1.35; padding:10px; border-radius:10px; background:var(--gold-soft); border:1px solid var(--border); color:#f3e5ab; margin-top:8px; }
-    .account-cards { display:grid; gap:8px; }
-    .account-card { width:100%; text-align:left; padding:12px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); display:grid; gap:6px; cursor:pointer; }
-    .account-card.selected { border-color:var(--gold); background:var(--gold-soft); }
-    .account-card:disabled { opacity:.45; cursor:not-allowed; }
-    .account-top,.drawer-header,.total-row { display:flex; justify-content:space-between; align-items:center; }
-    .tag { font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--gold); color:#0b0b0d; }
-    .account-perks { margin:0; padding-left:16px; font-size:12px; color:var(--muted); display:grid; gap:2px; }
-    .price-line s { color:var(--muted); margin-right:8px; font-size:13px; }
-    .price-line strong { color:var(--gold); font-size:17px; }
+    dialog.modal { border:none; background:transparent; width:min(900px,96vw); max-width:900px; padding:0; }
+    dialog::backdrop { background:rgba(0,0,0,.86); backdrop-filter:blur(5px); }
+    .modal-card { position:relative; background:#101014; border:1px solid rgba(212,175,55,.45); border-radius:22px; padding:clamp(16px,3vw,28px); color:var(--text); display:grid; gap:22px; max-height:94vh; overflow:auto; box-shadow:0 24px 90px rgba(0,0,0,.6); }
+    .close-btn { position:absolute; top:14px; right:14px; z-index:3; width:38px; height:38px; border-radius:50%; background:#24242b; color:var(--text); border:1px solid #41414b; font-size:20px; cursor:pointer; }
+    .pdp-header { display:grid; grid-template-columns:minmax(220px,42%) 1fr; gap:clamp(18px,3vw,34px); align-items:center; padding-right:28px; }
+    .pdp-cover { width:100%; max-height:440px; aspect-ratio:3/4; object-fit:contain; background:#08080a; border-radius:16px; border:1px solid rgba(212,175,55,.3); }
+    .pdp-kicker { display:inline-flex; align-items:center; gap:7px; width:max-content; max-width:100%; padding:7px 11px; border:1px solid rgba(212,175,55,.35); border-radius:7px; background:rgba(212,175,55,.1); color:var(--gold); font-size:12px; font-weight:800; letter-spacing:.7px; }
+    #modal-title { font-size:clamp(25px,4vw,38px); line-height:1.08; margin:18px 0 12px !important; }
+    #pdp-synopsis { font-size:15px !important; line-height:1.55 !important; color:#c2c2c9 !important; }
+    .pdp-price-list { display:grid; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid #34343b; }
+    .pdp-price-row { display:flex; justify-content:space-between; align-items:center; gap:10px; color:#bdbdc5; font-size:13px; letter-spacing:1px; }
+    .pdp-price-row strong { color:var(--gold); font-size:clamp(18px,3vw,24px); letter-spacing:0; white-space:nowrap; }
+    .step-block { padding-top:4px; }
+    .step-title { font-size:13px; font-weight:800; color:var(--gold); margin-bottom:12px; letter-spacing:1.4px; }
+    .console-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:5px; border:1px solid #34343d; border-radius:16px; background:#1a1a20; }
+    .console-btn { min-height:62px; padding:14px 10px; border-radius:12px; border:1px solid transparent; background:transparent; color:#c9c9cf; font-weight:800; font-size:16px; cursor:pointer; }
+    .console-btn.active { border:2px solid var(--gold); background:#111114; color:#fff; box-shadow:0 0 0 3px rgba(212,175,55,.13); }
+    .console-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .compat-note { font-size:13px; line-height:1.45; padding:12px 14px; border-radius:10px; background:var(--gold-soft); border:1px solid var(--border); color:#f3e5ab; margin-top:10px; }
+    .account-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .account-card { width:100%; min-width:0; text-align:left; padding:18px; border-radius:16px; border:1px solid #3a3a43; background:#1b1b22; color:var(--text); display:grid; gap:13px; cursor:pointer; transition:border-color .15s,background .15s; }
+    .account-card.selected { border-color:var(--gold); background:rgba(212,175,55,.09); box-shadow:0 0 0 2px rgba(212,175,55,.12); }
+    .account-card:disabled { opacity:.4; cursor:not-allowed; }
+    .account-top,.drawer-header,.total-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .account-top strong { font-size:20px; }
+    .tag { font-size:10px; font-weight:800; padding:5px 9px; border-radius:999px; background:var(--gold); color:#0b0b0d; white-space:nowrap; }
+    .account-perks { margin:0; padding-left:18px; font-size:14px; color:#dedee3; display:grid; gap:9px; line-height:1.4; }
+    .account-perks li::marker { color:#25c875; }
+    .account-price-footer { margin:0 -18px -18px; padding:14px 18px; background:#25252d; border-radius:0 0 15px 15px; text-align:center; }
+    .account-price-footer .price-line { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; }
+    .price-line s { color:#8b8b94; font-size:13px; }
+    .price-line strong { color:var(--gold); font-size:21px; }
+    .transfer-label { color:#28c879; font-size:12px; font-weight:900; letter-spacing:1px; }
+    .primary-btn { font-size:16px; padding:16px; border-radius:13px; }
+    @media(max-width:620px) {
+      dialog.modal { width:96vw; }
+      .modal-card { gap:18px; padding:15px; border-radius:18px; }
+      .pdp-header { grid-template-columns:minmax(0,46%) 1fr; gap:13px; padding-right:22px; align-items:start; }
+      .pdp-cover { max-height:320px; border-radius:12px; }
+      #modal-title { font-size:24px; margin:16px 0 9px !important; }
+      #pdp-synopsis { font-size:13px !important; }
+      .pdp-price-list { margin-top:14px; padding-top:12px; gap:8px; }
+      .pdp-price-row { font-size:10px; letter-spacing:.5px; }
+      .pdp-price-row strong { font-size:16px; }
+      .step-title { font-size:12px; margin-bottom:9px; }
+      .console-grid { gap:6px; }
+      .console-btn { min-height:56px; font-size:14px; padding:10px 5px; }
+      .account-cards { grid-template-columns:1fr; }
+      .account-card { padding:15px; gap:11px; }
+      .account-top strong { font-size:18px; }
+      .account-price-footer { margin:0 -15px -15px; padding:12px 15px; }
+    }
     .drawer { position:fixed; inset:0 0 0 auto; width:min(380px,100vw); background:var(--surface); border-left:1px solid var(--gold); z-index:30; display:flex; flex-direction:column; padding:16px; }
     .hidden { display:none !important; }
     .cart-items { flex:1; overflow:auto; display:grid; gap:8px; margin:12px 0; }
@@ -93,18 +124,23 @@
       <button class="close-btn" id="close-modal" type="button" aria-label="Cerrar">✕</button>
       <div class="pdp-header">
         <img id="pdp-cover" class="pdp-cover" alt="" />
-        <div>
+        <div class="pdp-info">
+          <span class="pdp-kicker">✦ JUEGO DIGITAL · ENTREGA INMEDIATA</span>
           <h3 id="modal-title" style="margin:0 0 6px"></h3>
           <div id="pdp-synopsis" style="font-size:12px;color:var(--muted);line-height:1.35"></div>
+          <div class="pdp-price-list">
+            <div class="pdp-price-row"><span>PRIMARIA</span><strong id="pdp-primary-price">—</strong></div>
+            <div class="pdp-price-row"><span>SECUNDARIA</span><strong id="pdp-secondary-price">—</strong></div>
+          </div>
         </div>
       </div>
-      <div>
-        <div class="step-title">01 ELEGÍ CONSOLA</div>
+      <div class="step-block">
+        <div class="step-title">01 · ELEGÍ CONSOLA</div>
         <div id="modal-platforms" class="console-grid"></div>
         <div id="compat-note" class="compat-note hidden"></div>
       </div>
-      <div>
-        <div class="step-title">02 ELEGÍ CUENTA</div>
+      <div class="step-block">
+        <div class="step-title">02 · ELEGÍ TIPO DE CUENTA</div>
         <div class="account-cards">
           <button type="button" class="account-card" data-mode="primaria">
             <div class="account-top"><strong>👑 Primaria</strong><span class="tag">TU CUENTA</span></div>
@@ -112,7 +148,7 @@
               <li>Jugás en tu perfil personal</li>
               <li>No necesitás internet para abrir el juego</li>
             </ul>
-            <div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div>
+            <div class="account-price-footer"><div class="transfer-label">▣ PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div></div>
           </button>
           <button type="button" class="account-card" data-mode="secundaria">
             <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag">MÁS ECONÓMICA</span></div>
@@ -120,7 +156,7 @@
               <li>Requiere conexión a internet</li>
               <li>Juego completo igual que Primaria</li>
             </ul>
-            <div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div>
+            <div class="account-price-footer"><div class="transfer-label">▣ PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div></div>
           </button>
         </div>
       </div>
@@ -302,6 +338,8 @@
       document.getElementById("card-p-now").textContent = pr ? `Transferencia ${fmt(pr.now)}` : "No disp.";
       document.getElementById("card-s-before").textContent = se ? `3 cuotas ${fmt(se.before)}` : "";
       document.getElementById("card-s-now").textContent = se ? `Transferencia ${fmt(se.now)}` : "No disp.";
+      document.getElementById("pdp-primary-price").textContent = pr ? fmt(pr.now) : "No disponible";
+      document.getElementById("pdp-secondary-price").textContent = se ? fmt(se.now) : "No disponible";
 
       pCard.classList.remove("selected");
       sCard.classList.remove("selected");
