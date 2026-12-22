@@ -142,8 +142,10 @@
   </aside>
   <script>
     const WHATSAPP_NUMBER = "5492615440725";
-    const NET_MARGIN_FACTOR = 0.70;
-    const DISCOUNT_FACTOR = 0.70;
+    const TARGET_PROFIT_FACTOR = 1.30;
+    const TRANSFER_DISCOUNT_FACTOR = 0.70;
+    const MP_INSTANT_FEE = 0.0619 * 1.21;
+    const MP_INSTALLMENTS_FEE = 0.1049 * 1.21;
 
     const GAMES = [
       { id:"fifa-27", title:"FIFA 27", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Fútbol con plantillas, modos actualizados y competencia online.", cover:"https://placehold.co/600x800/111111/d4af37?text=FIFA+27", variants:{ PS4:{primaria:22320,secundaria:18320}, PS5:{primaria:23920,secundaria:18320} } },
@@ -178,12 +180,13 @@
       return candidate >= val ? candidate : candidate + 100;
     };
     const fmt = (n) => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(roundUpTo90(n));
-    const calc = (cost, g) => {
-      const baseTransfer = cost / NET_MARGIN_FACTOR;
-      const before = baseTransfer / DISCOUNT_FACTOR;
-      const hasPromo = Boolean(g.promoActive) && Number(g.promoPercent) > 0;
-      const pct = hasPromo ? Math.min(Number(g.promoPercent), 90) : 0;
-      return { hasPromo, pct, before, now: hasPromo ? before * (1 - pct / 100) : baseTransfer };
+    const calc = (cost) => {
+      const transfer = roundUpTo90(cost * TARGET_PROFIT_FACTOR);
+      const listForTransferDiscount = transfer / TRANSFER_DISCOUNT_FACTOR;
+      const listForInstant = cost * TARGET_PROFIT_FACTOR / (1 - MP_INSTANT_FEE);
+      const listForInstallments = cost * TARGET_PROFIT_FACTOR / (1 - MP_INSTALLMENTS_FEE);
+      const list = roundUpTo90(Math.max(listForTransferDiscount, listForInstant, listForInstallments));
+      return { hasPromo: true, pct: 30, before: list, now: transfer };
     };
 
     function renderCatalog() {
@@ -197,10 +200,10 @@
       filtered.forEach((g) => {
         const plats = Object.keys(g.variants || {});
         const costs = plats.flatMap((p) => Object.values(g.variants[p] || {}));
-        const p = calc(Math.min(...costs), g);
+        const p = calc(Math.min(...costs));
         const card = document.createElement("article");
         card.className = "card";
-        card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${g.cover}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">Antes ${fmt(p.before)}</div>` : ""}<div class="card-price">Desde ${fmt(p.now)}</div></div>`;
+        card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${g.cover}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">3 cuotas ${fmt(p.before)}</div>` : ""}<div class="card-price">Transferencia ${fmt(p.now)}</div></div>`;
         card.onclick = () => openModal(g);
         grid.appendChild(card);
       });
@@ -239,15 +242,15 @@
 
       const pCard = document.querySelector('[data-mode="primaria"]');
       const sCard = document.querySelector('[data-mode="secundaria"]');
-      const pr = v.primaria ? calc(v.primaria, g) : null;
-      const se = v.secundaria ? calc(v.secundaria, g) : null;
+      const pr = v.primaria ? calc(v.primaria) : null;
+      const se = v.secundaria ? calc(v.secundaria) : null;
 
       pCard.disabled = !pr;
       sCard.disabled = !se;
       document.getElementById("card-p-before").textContent = pr && pr.hasPromo ? fmt(pr.before) : "";
-      document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
-      document.getElementById("card-s-before").textContent = se && se.hasPromo ? fmt(se.before) : "";
-      document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
+      document.getElementById("card-p-now").textContent = pr ? `Transferencia ${fmt(pr.now)}` : "No disp.";
+      document.getElementById("card-s-before").textContent = se ? `3 cuotas ${fmt(se.before)}` : "";
+      document.getElementById("card-s-now").textContent = se ? `Transferencia ${fmt(se.now)}` : "No disp.";
 
       pCard.classList.remove("selected");
       sCard.classList.remove("selected");
