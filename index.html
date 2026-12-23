@@ -174,6 +174,10 @@
       <span>Total transferencia</span>
       <strong id="cart-total">$0</strong>
     </div>
+    <div class="total-row" style="margin-bottom:10px">
+      <span>Total con tarjeta</span>
+      <strong id="cart-card-total">$0</strong>
+    </div>
     <section style="border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:14px;margin:14px 0">
       <button id="show-transfer-details" type="button" class="primary-btn" style="width:100%">Pagar por transferencia</button>
       <div id="transfer-details" class="hidden" style="margin-top:14px">
@@ -192,6 +196,7 @@
         <p style="font-size:12px;color:#aaa;margin:10px 0 0">Una vez realizada la transferencia, enviá el comprobante por WhatsApp para confirmar tu pedido.</p>
       </div>
     </section>
+    <button id="mercadopago-checkout" class="primary-btn" type="button" style="width:100%;margin-bottom:10px">Pagar con tarjeta · Mercado Pago</button>
     <a id="whatsapp-checkout" class="primary-btn" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
   </aside>
   <script>
@@ -389,13 +394,38 @@
     // setCardEnabled(pCard, Boolean(pr));
     // setCardEnabled(sCard, Boolean(se));
 
+    document.getElementById("mercadopago-checkout").onclick = async () => {
+      const button = document.getElementById("mercadopago-checkout");
+      if (!cart.length) { alert("Agregá al menos un juego al carrito."); return; }
+      if (cart.some(item => !item.id || !item.platform || !item.mode)) {
+        alert("Quitá los artículos antiguos del carrito y volvé a agregarlos para pagar con tarjeta.");
+        return;
+      }
+      button.disabled = true;
+      button.textContent = "Conectando con Mercado Pago...";
+      try {
+        const response = await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/create-mp-preference", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: cart.map(({ id, platform, mode }) => ({ id, platform, mode })) })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.checkout_url) throw new Error(result.error || "No se pudo iniciar el pago.");
+        window.location.href = result.checkout_url;
+      } catch (error) {
+        alert(error.message || "No se pudo conectar con Mercado Pago. Intentá nuevamente.");
+        button.disabled = false;
+        button.textContent = "Pagar con tarjeta · Mercado Pago";
+      }
+    };
+
     document.getElementById("add-to-cart-btn").onclick = () => {
       if (!activeGame || !activePlatform || !activeMode) return;
       const v = activeGame.variants[activePlatform] || activeGame.variants.PS4;
       const cost = v?.[activeMode];
       if (!cost) return;
       const price = roundUpTo90(calc(cost, activeGame).now);
-      cart.push({ title: activeGame.title, platform: activePlatform, mode: activeMode, price });
+      cart.push({ id: activeGame.id, title: activeGame.title, platform: activePlatform, mode: activeMode, price, regularPrice: calc(cost).before });
       document.getElementById("product-modal").close();
       renderCart();
     };
@@ -414,6 +444,9 @@
         box.appendChild(row);
       });
       document.getElementById("cart-total").textContent = fmt(total);
+      const cardTotal = cart.reduce((sum, item) => sum + (Number(item.regularPrice) || 0), 0);
+      const cardTotalEl = document.getElementById("cart-card-total");
+      if (cardTotalEl) cardTotalEl.textContent = fmt(cardTotal);
       const lines = cart.map((i) => `- ${i.title} (${i.platform}, ${i.mode}): ${fmt(i.price)}`);
       const txt = encodeURIComponent(`Hola Galaxy Game! Quiero pedir:\n${lines.join("\n")}\nTotal: ${fmt(total)}`);
       document.getElementById("whatsapp-checkout").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
