@@ -1306,6 +1306,7 @@
         currentCustomer = result.data.user;
         updateCustomerUI();
         await loadCustomerReviews();
+        await loadCustomerOrders();
       }
     });
     document.getElementById("auth-logout").onclick = async () => {
@@ -1314,11 +1315,12 @@
       updateCustomerUI();
       authDialogEl.close();
       await loadCustomerReviews();
+      await loadCustomerOrders();
     };
     reviewsSupabase.auth.onAuthStateChange((_event, session) => {
       currentCustomer = session?.user || null;
       updateCustomerUI();
-      setTimeout(loadCustomerReviews, 0);
+      setTimeout(() => { loadCustomerReviews(); loadCustomerOrders(); }, 0);
     });
     async function loadCustomerReviews() {
       const list = document.getElementById("reviews-list");
@@ -1381,6 +1383,7 @@
       currentCustomer = data.user || null;
       updateCustomerUI();
       await loadCustomerReviews();
+      await loadCustomerOrders();
     }
     initCustomerReviews();
 
