@@ -1404,7 +1404,7 @@
       document.querySelector(".catalog-controls").style.display = isCatalog ? "" : "none";
       document.getElementById("catalog-grid").style.display = isCatalog ? "grid" : "none";
       document.getElementById("info-page").classList.toggle("hidden", !isInfo);
-      document.getElementById("ps3-packs").classList.toggle("hidden", !isPs3);
+      document.getElementById("ps3-packs").classList.toggle("hidden", !(isPs3 || isHome));
       document.getElementById("info-page").innerHTML = "";
       catalogFilter = route === "offers" ? "OFFERS" : "ALL";
       platformFilter = route === "ps4" ? "PS4" : route === "ps5" ? "PS5" : "ALL";
