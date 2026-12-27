@@ -23,6 +23,16 @@
     main { padding:0 16px 64px; }
     h2 { font-size:18px; color:var(--gold); margin:22px 0 12px; }
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .shelf { margin:22px 0 28px; }
+    .shelf h2 { margin:0 0 12px; }
+    .shelf-track { display:flex; gap:12px; overflow-x:auto; padding:2px 2px 12px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--gold) var(--surface); }
+    .shelf-card { flex:0 0 148px; width:148px; scroll-snap-align:start; position:relative; background:var(--surface); border:1px solid var(--border); border-radius:13px; overflow:hidden; cursor:pointer; }
+    .shelf-card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+    .shelf-card-body { padding:9px; display:grid; gap:5px; }
+    .shelf-card-title { font-size:13px; font-weight:750; line-height:1.25; min-height:32px; }
+    .shelf-card-price { color:var(--gold); font-weight:800; font-size:13px; }
+    .shelf-kicker { color:var(--muted); font-size:10px; }
+    @media(min-width:768px) { .shelf-card { flex-basis:170px; width:170px; } }
     @media (min-width:768px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
     .card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; }
     .promo-badge { position:absolute; top:8px; left:8px; background:var(--gold); color:#0b0b0d; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; z-index:2; }
@@ -115,6 +125,14 @@
   </section>
 
   <main>
+    <section class="shelf" aria-label="Juegos más pedidos">
+      <h2>🔥 Los más pedidos</h2>
+      <div id="most-requested-carousel" class="shelf-track"></div>
+    </section>
+    <section class="shelf" aria-label="Juegos por menos de 15 mil pesos">
+      <h2>💸 Juegos por menos de $15.000</h2>
+      <div id="under-15k-carousel" class="shelf-track"></div>
+    </section>
     <h2>Catálogo (<span id="catalog-count">0</span>)</h2>
     <div id="catalog-grid" class="grid"></div>
     <p style="margin:22px 0 0;color:#888;font-size:11px;text-align:center">Información y carátulas de videojuegos: IGDB.com</p>
@@ -388,6 +406,46 @@
       });
     }
 
+    const MOST_REQUESTED_IDS = [
+      "fc-26", "gta-5", "rdr-2", "mk-11-ultimate", "minecraft",
+      "god-of-war", "spider-man-2", "gow-ragnarok", "hogwarts-legacy",
+      "it-takes-two", "dragon-ball-sparking-zero", "ghost-of-tsushima-directors-cut"
+    ];
+
+    function getCheapestOffer(game) {
+      const offers = Object.entries(game.variants || {}).flatMap(([platform, modes]) =>
+        Object.entries(modes || {}).filter(([, cost]) => Number(cost) > 0)
+          .map(([mode, cost]) => ({ platform, mode, price: roundUpTo90(Number(cost) * TARGET_PROFIT_FACTOR) }))
+      );
+      return offers.sort((a, b) => a.price - b.price)[0] || null;
+    }
+
+    function renderShelf(containerId, games, label) {
+      const track = document.getElementById(containerId);
+      if (!track) return;
+      track.innerHTML = "";
+      games.forEach(game => {
+        const offer = getCheapestOffer(game);
+        if (!offer) return;
+        const card = document.createElement("article");
+        card.className = "shelf-card";
+        card.innerHTML = `<img src="${getGameCover(game, offer.platform)}" alt="${game.title}" loading="lazy"><div class="shelf-card-body"><div class="shelf-card-title">${game.title}</div><div class="shelf-kicker">${label || "Desde"} · ${offer.platform}</div><div class="shelf-card-price">${fmt(offer.price)}</div></div>`;
+        card.addEventListener("click", () => openModal(game));
+        track.appendChild(card);
+      });
+    }
+
+    function renderFeaturedCarousels() {
+      const popular = MOST_REQUESTED_IDS.map(id => GAMES.find(game => game.id === id)).filter(Boolean);
+      const under15k = GAMES
+        .map(game => ({ game, offer: getCheapestOffer(game) }))
+        .filter(item => item.offer && item.offer.price < 15000)
+        .sort((a, b) => a.offer.price - b.offer.price)
+        .map(item => item.game);
+      renderShelf("most-requested-carousel", popular, "Más pedido");
+      renderShelf("under-15k-carousel", under15k, "Oferta desde");
+    }
+
     function renderModalContent(g) {
       const plats = Object.keys(g.variants || {});
       const pWrap = document.getElementById("modal-platforms");
@@ -597,6 +655,7 @@
     document.getElementById("close-cart").onclick = () => document.getElementById("cart-drawer").classList.add("hidden");
 
     bindAccountCards();
+    renderFeaturedCarousels();
     renderCatalog();
     renderCart();
 
