@@ -1174,6 +1174,9 @@
     }
 
     function openModal(g) {
+      // Al abrir un juego, plegamos el menú para dejar más espacio al producto.
+      document.getElementById("main-nav").classList.add("hidden");
+      document.getElementById("menu-toggle").setAttribute("aria-expanded","false");
       activeGame = g;
       activeMode = null;
       const plats = Object.keys(g.variants || {});
