@@ -597,6 +597,21 @@
       .drawer { width:min(440px,42vw); }
     }
 
+    .ps3-packs { max-width:1180px; margin:0 auto; padding:42px 18px 64px; }
+    .ps3-heading { text-align:center; max-width:720px; margin:0 auto 28px; }
+    .ps3-heading h1 { margin:10px 0; font-size:clamp(28px,5vw,42px); }
+    .ps3-heading p,.ps3-pack-card p { color:#bdb5ca; line-height:1.55; }
+    .ps3-pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .ps3-pack-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 20px 22px; border:1px solid rgba(170,125,255,.3); border-radius:20px; background:linear-gradient(160deg,#21162f,#111018 70%); box-shadow:0 16px 38px rgba(0,0,0,.24); }
+    .ps3-pack-featured { border-color:#a879ff; box-shadow:0 0 0 1px rgba(168,121,255,.24),0 18px 45px rgba(91,48,150,.2); }
+    .ps3-pack-tag { color:#c6a4ff; font-size:11px; font-weight:900; letter-spacing:1.5px; }
+    .ps3-pack-count { margin:16px 0 4px; font-size:58px; font-weight:900; line-height:1; }
+    .ps3-pack-count small { display:block; margin-top:8px; color:#b99aff; font-size:12px; letter-spacing:2px; }
+    .ps3-pack-price { color:#d4b4ff; font-size:30px; font-weight:900; margin:10px 0; }
+    .ps3-pack-card p { min-height:44px; font-size:13px; }
+    .ps3-pack-cta { display:block; width:100%; margin-top:auto; padding:13px 16px; border-radius:12px; background:#a879ff; color:#120d1b; text-decoration:none; font-weight:900; }
+    .ps3-transfer-note { margin:22px auto 0; text-align:center; color:#d4c5ee; font-size:13px; }
+    @media(max-width:680px) { .ps3-pack-grid { grid-template-columns:1fr; gap:12px; } .ps3-pack-card { padding:22px 18px; } .ps3-pack-count { font-size:48px; } .ps3-pack-card p { min-height:0; } }
   </style>
 </head>
 <body>
@@ -612,6 +627,7 @@
       <a href="#inicio" data-route="home">Inicio</a>
       <a href="#ps4" data-route="ps4">Juegos PS4</a>
       <a href="#ps5" data-route="ps5">Juegos PS5</a>
+      <a href="#ps3" data-route="ps3">Packs PS3</a>
       <a href="#ofertas" data-route="offers">Ofertas</a>
       <a href="#ps-plus" data-route="plus">PS Plus</a>
       <a href="#ayuda" data-route="help">Ayuda</a>
@@ -619,7 +635,7 @@
   </header>
 
   <div class="quick-links" aria-label="Accesos rápidos">
-    <a href="#ps4">PS4</a><a href="#ps5">PS5</a><a href="#ofertas">Ofertas</a><a href="#ps-plus">PS Plus</a><a href="#ayuda">Ayuda</a>
+    <a href="#ps4">PS4</a><a href="#ps5">PS5</a><a href="#ps3">PS3 Packs</a><a href="#ofertas">Ofertas</a><a href="#ps-plus">PS Plus</a><a href="#ayuda">Ayuda</a>
   </div>
   <section class="hero">
     <span class="badge">✦ GALAXY GAME · TIENDA DIGITAL</span>
@@ -643,6 +659,15 @@
   </div>
 
   <section id="info-page" class="info-page hidden" aria-live="polite"></section>
+  <section id="ps3-packs" class="ps3-packs hidden" aria-labelledby="ps3-title">
+    <div class="ps3-heading"><span class="catalog-eyebrow">PROMOCIONES PLAYSTATION 3</span><h1 id="ps3-title">Packs de juegos PS3</h1><p>Elegí tu pack y disfrutá de más juegos por menos. Precios exclusivos abonando por transferencia.</p></div>
+    <div class="ps3-pack-grid">
+      <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK INICIAL</span><div class="ps3-pack-count">15 <small>JUEGOS</small></div><div class="ps3-pack-price">$15.000</div><p>Ideal para empezar tu colección.</p><a class="ps3-pack-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20el%20pack%20de%2015%20juegos%20PS3%20por%20%2415.000%20por%20transferencia." target="_blank" rel="noopener">Elegir pack</a></article>
+      <article class="ps3-pack-card ps3-pack-featured"><span class="ps3-pack-tag">MÁS ELEGIDO</span><div class="ps3-pack-count">30 <small>JUEGOS</small></div><div class="ps3-pack-price">$25.000</div><p>El equilibrio perfecto para ampliar tu colección.</p><a class="ps3-pack-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20el%20pack%20de%2030%20juegos%20PS3%20por%20%2425.000%20por%20transferencia." target="_blank" rel="noopener">Elegir pack</a></article>
+      <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK COMPLETO</span><div class="ps3-pack-count">50 <small>JUEGOS</small></div><div class="ps3-pack-price">$30.000</div><p>La mejor opción para llevarte muchos más.</p><a class="ps3-pack-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20el%20pack%20de%2050%20juegos%20PS3%20por%20%2430.000%20por%20transferencia." target="_blank" rel="noopener">Elegir pack</a></article>
+    </div>
+    <p class="ps3-transfer-note">💸 Los tres packs se abonan exclusivamente por transferencia bancaria. Consultanos para elegir los juegos disponibles.</p>
+  </section>
   <section class="catalog-heading" id="catalog-heading">
     <div class="catalog-heading-copy"><span class="catalog-eyebrow">JUEGOS DIGITALES</span><h1 id="catalog-platform-title">Todos los juegos</h1><p id="catalog-platform-subtitle">Cuentas originales · Elegí tu consola</p></div>
     <div class="catalog-console-icon" aria-hidden="true">🎮</div>
@@ -1362,6 +1387,7 @@
     function setRoute(route) {
       const isHome = route === "home";
       const isCatalog = ["ps4","ps5","offers"].includes(route);
+      const isPs3 = route === "ps3";
       const isInfo = ["plus","help"].includes(route);
       routeSections.forEach(key => {
         const el = key === "most-requested-carousel" || key === "under-15k-carousel" ? document.getElementById(key) : document.querySelector(key.startsWith("hero") || key==="feature-banner" || key==="trust-strip" ? "."+key : "."+key);
@@ -1378,6 +1404,7 @@
       document.querySelector(".catalog-controls").style.display = isCatalog ? "" : "none";
       document.getElementById("catalog-grid").style.display = isCatalog ? "grid" : "none";
       document.getElementById("info-page").classList.toggle("hidden", !isInfo);
+      document.getElementById("ps3-packs").classList.toggle("hidden", !isPs3);
       document.getElementById("info-page").innerHTML = "";
       catalogFilter = route === "offers" ? "OFFERS" : "ALL";
       platformFilter = route === "ps4" ? "PS4" : route === "ps5" ? "PS5" : "ALL";
@@ -1407,7 +1434,7 @@
     }
     function routeFromHash() {
       const key = (location.hash || "#inicio").replace("#","");
-      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ofertas:"offers","ps-plus":"plus",ayuda:"help"};
+      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ps3:"ps3",ofertas:"offers","ps-plus":"plus",ayuda:"help"};
       setRoute(map[key] || "home");
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
