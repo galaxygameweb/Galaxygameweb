@@ -557,13 +557,18 @@
           <strong id="transfer-cbu" style="word-break:break-all">0000003100077027724851</strong>
           <button class="copy-transfer-data" data-copy="0000003100077027724851" type="button" style="margin-left:8px">Copiar CBU</button>
         </div>
-        <div>
+        <div style="margin-bottom:12px">
           <small style="display:block;color:#aaa">Alias</small>
           <strong id="transfer-alias">galaxygame</strong>
           <button class="copy-transfer-data" data-copy="galaxygame" type="button" style="margin-left:8px">Copiar alias</button>
         </div>
+        <div>
+          <small style="display:block;color:#aaa">Titular</small>
+          <strong id="transfer-holder">Brian Gabriel Pinela Piña</strong>
+          <button class="copy-transfer-data" data-copy="Brian Gabriel Pinela Piña" type="button" style="margin-left:8px">Copiar titular</button>
+        </div>
         <p id="copy-feedback" aria-live="polite" style="font-size:12px;color:#d6b85a;margin:12px 0 0"></p>
-        <p style="font-size:12px;color:#aaa;margin:10px 0 0">Una vez realizada la transferencia, enviá el comprobante por WhatsApp para confirmar tu pedido.</p>
+        <p style="font-size:12px;color:#aaa;margin:10px 0 0">Transferí el importe exacto indicado en tu pedido. Después, enviá el pedido y el comprobante por WhatsApp. La entrega se coordina una vez validado el pago. Atención: todos los días de 10:00 a 22:00.</p>
       </div>
     </section>
     <button id="mercadopago-checkout" class="primary-btn" type="button" style="width:100%;margin-bottom:10px">Pagar con tarjeta · Mercado Pago</button>
@@ -1030,7 +1035,7 @@
       const cardTotalEl = document.getElementById("cart-card-total");
       if (cardTotalEl) cardTotalEl.textContent = fmt(cardTotal);
       const lines = cart.map((i) => `- ${i.title} (${i.platform}, ${i.mode}): ${fmt(i.price)}`);
-      const txt = encodeURIComponent(`Hola Galaxy Game! Quiero pedir:\n${lines.join("\n")}\nTotal: ${fmt(total)}`);
+      const txt = encodeURIComponent(`Hola Galaxy Game! Quiero confirmar mi pedido por transferencia:\n${lines.join("\n")}\nTotal exacto a transferir: ${fmt(total)}\n\nDatos bancarios:\nTitular: Brian Gabriel Pinela Piña\nCBU: 0000003100077027724851\nAlias: galaxygame\n\nVoy a adjuntar el comprobante en este chat. Por favor, confirmen la recepción y coordinen la entrega. Mi nombre y email para la compra: `);
       document.getElementById("whatsapp-checkout").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
     }
 
@@ -1058,7 +1063,7 @@
             document.execCommand("copy");
             field.remove();
           }
-          feedback.textContent = button.dataset.copy === "galaxygame" ? "Alias copiado." : "CBU copiado.";
+          feedback.textContent = button.dataset.copy === "galaxygame" ? "Alias copiado." : button.dataset.copy === "Brian Gabriel Pinela Piña" ? "Titular copiado." : "CBU copiado.";
         } catch (error) {
           feedback.textContent = "No se pudo copiar automáticamente. Mantené presionado el dato para copiarlo.";
         }
