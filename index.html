@@ -645,7 +645,7 @@
       <section id="customer-orders-panel" class="customer-orders-panel hidden"><h3>Mis pedidos</h3><div id="customer-orders-list"></div></section>
       <section id="admin-panel" class="customer-orders-panel hidden">
         <h3>Administración Galaxy Game</h3>
-        <p class="checkout-muted">Panel privado para revisar transferencias y preparar entregas.</p>
+        <p class="checkout-muted">Panel privado para administrar pedidos, entregas y precios del catálogo.</p>
         <button type="button" id="admin-refresh" class="cart-btn">Actualizar pedidos</button>
         <div id="admin-orders-list"></div>
         <hr style="border-color:rgba(212,175,55,.25);width:100%;margin:18px 0">
@@ -813,7 +813,7 @@
       const candidate = Math.floor(val / 100) * 100 + 90;
       return candidate >= val ? candidate : candidate + 100;
     };
-    const fmt = (n) => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(roundUpTo90(n));
+    const fmt = (n) => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Math.round(Number(n) || 0));
     const fmtExact = (n) => new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Math.round(Number(n) || 0));
     const installmentLabel = (total) => `3 cuotas de ${fmtExact(total / 3)} <small>(total ${fmtExact(total)})</small>`;
     const calc = (cost) => {
