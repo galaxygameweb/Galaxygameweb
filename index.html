@@ -554,7 +554,7 @@
               <li>No necesitás internet para abrir el juego</li>
             </ul>
             <div class="delivery-strip"><strong>✉ ENTREGA ASISTIDA</strong><span>Recibís los datos después de validar el pago</span></div>
-            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-p-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
           </button>
           <button type="button" class="account-card" data-mode="secundaria">
             <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag economy-tag">MÁS ECONÓMICA</span></div>
@@ -563,7 +563,7 @@
               <li>Más económica, jugás desde nuestra cuenta</li>
             </ul>
             <div class="delivery-strip"><strong>✉ ENTREGA ASISTIDA</strong><span>Recibís los datos después de validar el pago</span></div>
-            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-s-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
           </button>
         </div>
       </div>
@@ -648,6 +648,12 @@
         <p class="checkout-muted">Panel privado para revisar transferencias y preparar entregas.</p>
         <button type="button" id="admin-refresh" class="cart-btn">Actualizar pedidos</button>
         <div id="admin-orders-list"></div>
+        <hr style="border-color:rgba(212,175,55,.25);width:100%;margin:18px 0">
+        <h3>Editar precios del catálogo</h3>
+        <p class="checkout-muted">Modificá cada variante. El precio anterior debe ser igual o mayor al nuevo, y el de transferencia igual o menor al nuevo.</p>
+        <input id="admin-price-search" type="search" placeholder="Buscar juego por nombre..." style="width:100%;padding:12px;margin:8px 0;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px">
+        <div id="admin-prices-list"></div>
+        <p id="admin-prices-message" class="checkout-message" aria-live="polite"></p>
         <p id="admin-message" class="checkout-message" aria-live="polite"></p>
       </section>
       <p id="auth-message" class="auth-message"></p>
@@ -818,6 +824,14 @@
       const list = roundUpTo90(Math.max(listForTransferDiscount, listForInstant, listForInstallments));
       return { hasPromo: true, pct: 30, before: list, now: transfer };
     };
+    let PRICE_OVERRIDES = {};
+    function pricingFor(game, platform, mode, cost) {
+      const key = game.id + "|" + platform + "|" + mode;
+      const saved = PRICE_OVERRIDES[key];
+      if (saved) return {before:Number(saved.previous_price), sale:Number(saved.new_price), now:Number(saved.transfer_price)};
+      const base = calc(Number(cost));
+      return {before:base.before, sale:base.before, now:base.now};
+    }
 
     function getGameCover(g, platform) {
       return (g.covers && g.covers[platform]) || g.cover;
@@ -833,13 +847,13 @@
         const plats = Object.keys(g.variants || {});
         const hasPlatform = platformFilter === "ALL" || plats.includes(platformFilter);
         const matchesSearch = g.title.toLowerCase().includes(search.toLowerCase());
-        const lowest = plats.flatMap(platform => Object.values(g.variants[platform] || {}).map(cost => calc(Number(cost), g).now)).filter(Number.isFinite);
+        const lowest = plats.flatMap(platform => Object.entries(g.variants[platform] || {}).map(([mode,cost]) => pricingFor(g,platform,mode,cost).now)).filter(Number.isFinite);
         const hasOffer = lowest.length && Math.min(...lowest) < 15000;
         return hasPlatform && matchesSearch && (catalogFilter !== "OFFERS" || hasOffer);
       });
       const cheapest = (g) => {
         const platform = platformFilter === "ALL" ? null : platformFilter;
-        const costs = Object.entries(g.variants || {}).filter(([p]) => !platform || p === platform).flatMap(([,m]) => Object.values(m || {}).map(Number));
+        const costs = Object.entries(g.variants || {}).filter(([p]) => !platform || p === platform).flatMap(([pl,m]) => Object.entries(m || {}).map(([mode,cost]) => pricingFor(g,pl,mode,cost).now));
         return costs.length ? Math.min(...costs) : Infinity;
       };
       if (catalogSort === "price-asc") filtered.sort((a,b) => cheapest(a)-cheapest(b));
@@ -858,15 +872,15 @@
         const modes = g.variants[selectedPlatform] || {};
         const entries = Object.entries(modes).filter(([,cost]) => Number(cost) > 0);
         if (!entries.length) return;
-        const cheapestCost = Math.min(...entries.map(([,cost]) => Number(cost)));
-        const promo = calc(cheapestCost);
+        const cheapestPrice = Math.min(...entries.map(([mode,cost]) => pricingFor(g,selectedPlatform,mode,cost).now));
+        const promo = {now:cheapestPrice,before:Math.max(...entries.map(([mode,cost])=>pricingFor(g,selectedPlatform,mode,cost).before))};
         const pct = Math.max(0, Math.round((1 - promo.now / promo.before) * 100));
         const card = document.createElement("article");
         card.className = "card";
         const rows = entries.map(([mode,cost]) => {
-          const price = calc(Number(cost));
-          const discount = Math.max(0, Math.round((1 - price.now / price.before) * 100));
-          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><strong>${fmt(price.now)}</strong></div>`;
+          const price = pricingFor(g,selectedPlatform,mode,cost);
+          const discount = Math.max(0, Math.round((1 - price.sale / price.before) * 100));
+          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><strong>${fmt(price.sale)}</strong><small>Transferencia: ${fmt(price.now)}</small></div>`;
         }).join("");
         card.innerHTML = `${pct ? `<span class="promo-badge">-${pct}%</span>` : ""}<img src="${getGameCover(g, selectedPlatform)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${selectedPlatform} · JUEGO DIGITAL</div><div class="card-price-lines">${rows}</div></div>`;
         card.onclick = () => openModal(g);
@@ -897,7 +911,7 @@
         const card = document.createElement("article");
         card.className = "shelf-card";
         const variants = game.variants[offer.platform] || {};
-        const priceRows = label === "Más pedido" ? ["primaria","secundaria"].filter(mode => variants[mode]).map(mode => `<span><em>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</em><strong>${fmt(calc(variants[mode]).now)}</strong></span>`).join("") : "";
+        const priceRows = label === "Más pedido" ? ["primaria","secundaria"].filter(mode => variants[mode]).map(mode => `<span><em>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</em><strong>${fmt(pricingFor(game,offer.platform,mode,variants[mode]).now)}</strong></span>`).join("") : "";
         card.innerHTML = `<img src="${getGameCover(game, offer.platform)}" alt="${game.title}" loading="lazy"><div class="shelf-card-body"><div class="shelf-card-title">${game.title}</div><div class="shelf-kicker">${label || "Desde"} · ${offer.platform}</div>${priceRows ? `<div class="shelf-price-lines">${priceRows}</div>` : `<div class="shelf-card-price">${fmt(offer.price)}</div>`}</div>`;
         card.addEventListener("click", () => openModal(game));
         track.appendChild(card);
@@ -982,18 +996,20 @@
 
       const pCard = document.querySelector('[data-mode="primaria"]');
       const sCard = document.querySelector('[data-mode="secundaria"]');
-      const pr = v.primaria ? calc(v.primaria) : null;
-      const se = v.secundaria ? calc(v.secundaria) : null;
+      const pr = v.primaria ? pricingFor(g,activePlatform,"primaria",v.primaria) : null;
+      const se = v.secundaria ? pricingFor(g,activePlatform,"secundaria",v.secundaria) : null;
 
       pCard.disabled = !pr;
       sCard.disabled = !se;
-      document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
-      document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
-      document.getElementById("card-p-before").textContent = pr && pr.before > pr.now ? fmt(pr.before) : "";
-      document.getElementById("card-s-before").textContent = se && se.before > se.now ? fmt(se.before) : "";
+      document.getElementById("card-p-now").textContent = pr ? fmt(pr.sale) : "No disp.";
+      document.getElementById("card-s-now").textContent = se ? fmt(se.sale) : "No disp.";
+      document.getElementById("card-p-transfer").textContent = pr ? fmt(pr.now) : "No disp.";
+      document.getElementById("card-s-transfer").textContent = se ? fmt(se.now) : "No disp.";
+      document.getElementById("card-p-before").textContent = pr && pr.before > pr.sale ? fmt(pr.before) : "";
+      document.getElementById("card-s-before").textContent = se && se.before > se.sale ? fmt(se.before) : "";
       updateStickyPrice();
-      document.getElementById("card-p-installments").innerHTML = pr ? installmentLabel(pr.before) : "No disponible";
-      document.getElementById("card-s-installments").innerHTML = se ? installmentLabel(se.before) : "No disponible";
+      document.getElementById("card-p-installments").innerHTML = pr ? installmentLabel(pr.sale) : "No disponible";
+      document.getElementById("card-s-installments").innerHTML = se ? installmentLabel(se.sale) : "No disponible";
       document.getElementById("pdp-primary-price").textContent = pr ? fmt(pr.now) : "No disponible";
       document.getElementById("pdp-secondary-price").textContent = se ? fmt(se.now) : "No disponible";
 
@@ -1075,7 +1091,7 @@
     function updateStickyPrice() {
       const el=document.getElementById("product-sticky-price"),add=document.getElementById("add-to-cart-btn"),buy=document.getElementById("buy-now-btn");
       const cost=activeGame?.variants?.[activePlatform]?.[activeMode];
-      el.textContent=cost?fmt(calc(cost,activeGame).now):"Elegí tu cuenta";
+      el.textContent=cost?fmt(pricingFor(activeGame,activePlatform,activeMode,cost).now):"Elegí tu cuenta";
       add.disabled=!cost;buy.disabled=!cost;
     }
     function renderRelatedGames(game) {
@@ -1089,8 +1105,9 @@
     function addActiveGameToCart() {
       if(!activeGame||!activePlatform||!activeMode)return false;
       const cost=activeGame.variants[activePlatform]?.[activeMode];if(!cost)return false;
-      const price=roundUpTo90(calc(cost,activeGame).now);
-      cart.push({id:activeGame.id,title:activeGame.title,platform:activePlatform,mode:activeMode,price,regularPrice:calc(cost).before,quantity:1});
+      const pricing=pricingFor(activeGame,activePlatform,activeMode,cost);
+      const price=roundUpTo90(pricing.now);
+      cart.push({id:activeGame.id,title:activeGame.title,platform:activePlatform,mode:activeMode,price,regularPrice:pricing.sale,quantity:1});
       document.getElementById("product-modal").close();renderCart();return true;
     }
     document.getElementById("add-to-cart-btn").onclick=()=>{addActiveGameToCart();};
@@ -1239,7 +1256,13 @@
     const reviewsSupabase = window.supabase.createClient(
       "https://iiktfxxqnfszozckskot.supabase.co",
       "sb_publishable_VscTEGiBOYjCc_XCcAp20w_QCJ30_X-"
-    );
+    );    async function loadPublicPriceOverrides() {
+      const {data,error} = await reviewsSupabase.from("game_price_overrides").select("variant_key,previous_price,new_price,transfer_price");
+      if (error) { console.warn("No se pudieron cargar precios personalizados",error); return; }
+      PRICE_OVERRIDES = Object.fromEntries((data||[]).map(p=>[p.variant_key,p]));
+      renderCatalog(); renderFeaturedCarousels(); if (activeGame) renderModalContent(activeGame); renderCart();
+    }
+    loadPublicPriceOverrides();
     let currentCustomer = null;
     let authMode = "signup";
     const authDialogEl = document.getElementById("auth-dialog");
@@ -1404,7 +1427,7 @@
     function fillCheckoutCustomer(){if(!currentCustomer)return;const names=String(currentCustomer.user_metadata?.full_name||"").trim().split(/\s+/);document.getElementById("checkout-firstname").value=names.shift()||"";document.getElementById("checkout-lastname").value=names.join(" ");document.getElementById("checkout-email").value=currentCustomer.email||"";document.getElementById("checkout-email").disabled=true;document.getElementById("checkout-password-wrap").classList.add("hidden");document.getElementById("checkout-password").required=false;document.getElementById("checkout-auth-switch").classList.add("hidden");}
     function openCheckout(){if(!cart.length){alert("Agregá al menos un juego al carrito.");return;}couponQuote=null;document.getElementById("checkout-coupon").value="";document.getElementById("checkout-coupon-message").textContent="";document.getElementById("checkout-auth-message").textContent="";document.getElementById("checkout-receipt-message").textContent="";document.getElementById("checkout-receipt").value="";document.getElementById("checkout-whatsapp").classList.add("hidden");document.getElementById("checkout-step1-next").disabled=false;document.getElementById("checkout-step2-next").disabled=false;document.getElementById("checkout-upload-btn").disabled=false;document.getElementById("checkout-email").disabled=false;document.getElementById("checkout-auth-switch").classList.remove("hidden");document.getElementById("checkout-password-wrap").classList.remove("hidden");setCheckoutAuthMode("signup");if(currentCustomer)fillCheckoutCustomer();renderCheckoutReview();showCheckoutStep(1);checkoutDialog.showModal();}
     document.querySelectorAll("#checkout-auth-switch button").forEach(b=>b.addEventListener("click",()=>setCheckoutAuthMode(b.dataset.authmode)));
-    function refreshCartItemPrice(item,game){const cost=game?.variants?.[item.platform]?.[item.mode];if(!cost)return;const p=calc(cost,game);item.price=p.now;item.regularPrice=p.before;item.title=game.title;}
+    function refreshCartItemPrice(item,game){const cost=game?.variants?.[item.platform]?.[item.mode];if(!cost)return;const p=pricingFor(game,item.platform,item.mode,cost);item.price=p.now;item.regularPrice=p.sale;item.title=game.title;}
     function renderCheckoutReview(){const host=document.getElementById("checkout-review-items");host.replaceChildren();let total=0;cart.forEach((item,index)=>{const game=GAMES.find(g=>g.id===item.id),variants=game?.variants||{},platforms=Object.keys(variants);const row=document.createElement("div");row.className="checkout-review-row";const title=document.createElement("div"),strong=document.createElement("strong"),meta=document.createElement("small");strong.textContent=item.title;meta.textContent="Subtotal: "+fmt(item.price*(Number(item.quantity)||1));title.append(strong,document.createElement("br"),meta);const platform=document.createElement("select");platforms.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;o.selected=p===item.platform;platform.append(o);});platform.setAttribute("aria-label","Consola");const mode=document.createElement("select");["primaria","secundaria"].forEach(m=>{if(variants[item.platform]?.[m]){const o=document.createElement("option");o.value=m;o.textContent=m==="primaria"?"Primaria":"Secundaria";o.selected=m===item.mode;mode.append(o);}});mode.setAttribute("aria-label","Tipo de cuenta");const qty=document.createElement("div");qty.className="checkout-qty";const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.onclick=()=>{couponQuote=null;document.getElementById("checkout-coupon-message").textContent="Volvé a aplicar el cupón porque cambió el carrito.";changeCartQuantity(index,-1);renderCheckoutReview();};const count=document.createElement("span");count.textContent=String(Number(item.quantity)||1);const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.onclick=()=>{couponQuote=null;document.getElementById("checkout-coupon-message").textContent="Volvé a aplicar el cupón porque cambió el carrito.";changeCartQuantity(index,1);renderCheckoutReview();};qty.append(minus,count,plus);platform.onchange=()=>{couponQuote=null;document.getElementById("checkout-coupon-message").textContent="Volvé a aplicar el cupón porque cambió el carrito.";item.platform=platform.value;const opts=Object.keys(variants[item.platform]||{});if(!opts.includes(item.mode))item.mode=opts[0];refreshCartItemPrice(item,game);renderCart();renderCheckoutReview();};mode.onchange=()=>{couponQuote=null;document.getElementById("checkout-coupon-message").textContent="Volvé a aplicar el cupón porque cambió el carrito.";item.mode=mode.value;refreshCartItemPrice(item,game);renderCart();renderCheckoutReview();};row.append(title,platform,qty,mode);host.append(row);total+=item.price*(Number(item.quantity)||1);});document.getElementById("checkout-review-total").textContent=fmt(couponQuote?couponQuote.total_ars:total);if(couponQuote){document.getElementById("checkout-coupon-message").textContent="Cupón "+couponQuote.code+" aplicado: −"+fmt(couponQuote.discount_ars)+" ("+couponQuote.discount_percent+"%).";}document.getElementById("checkout-destination-email").textContent=document.getElementById("checkout-email").value||currentCustomer?.email||"";}
     document.getElementById("checkout-step1-next").addEventListener("click",async()=>{const first=document.getElementById("checkout-firstname").value.trim(),last=document.getElementById("checkout-lastname").value.trim(),email=document.getElementById("checkout-email").value.trim().toLowerCase(),phone=document.getElementById("checkout-phone").value.trim(),password=document.getElementById("checkout-password").value,msg=document.getElementById("checkout-auth-message");if(first.length<2||last.length<2||!/^\S+@\S+\.\S+$/.test(email)||phone.length<6){msg.textContent="Completá nombre, apellido, email y WhatsApp.";return;}const button=document.getElementById("checkout-step1-next");button.disabled=true;msg.textContent="Verificando tu cuenta...";try{if(!currentCustomer){let result;if(checkoutAuthMode==="signup"){if(password.length<8)throw new Error("La contraseña debe tener al menos 8 caracteres.");result=await reviewsSupabase.auth.signUp({email,password,options:{data:{full_name:first+" "+last},emailRedirectTo:window.location.origin+window.location.pathname}});if(result.error)throw result.error;if(!result.data.session){msg.textContent="Te enviamos un email para verificar tu cuenta. Confirmalo y volvé al checkout; elegí «Ya tengo cuenta» para iniciar sesión.";return;}currentCustomer=result.data.user;}else{if(!password)throw new Error("Ingresá la contraseña de tu cuenta.");result=await reviewsSupabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;currentCustomer=result.data.user;}}else if(email!==String(currentCustomer.email||"").toLowerCase())throw new Error("El email debe coincidir con tu cuenta.");await reviewsSupabase.auth.updateUser({data:{full_name:first+" "+last}});currentCustomer=(await reviewsSupabase.auth.getUser()).data.user||currentCustomer;updateCustomerUI();document.getElementById("checkout-email").disabled=true;document.getElementById("checkout-password-wrap").classList.add("hidden");document.getElementById("checkout-auth-switch").classList.add("hidden");renderCheckoutReview();showCheckoutStep(2);}catch(error){msg.textContent=error.message||"No pudimos validar la cuenta.";}finally{button.disabled=false;}});
     document.getElementById("checkout-apply-coupon").onclick=async()=>{const code=document.getElementById("checkout-coupon").value.trim().toUpperCase(),msg=document.getElementById("checkout-coupon-message"),button=document.getElementById("checkout-apply-coupon");if(!code){couponQuote=null;msg.textContent="Ingresá un código de cupón.";renderCheckoutReview();return;}if(!currentCustomer){msg.textContent="Primero iniciá sesión.";return;}button.disabled=true;msg.textContent="Validando cupón...";try{const {data:s}=await reviewsSupabase.auth.getSession();const response=await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/validate-transfer-coupon",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.session.access_token},body:JSON.stringify({code,items:cart.map(i=>({id:i.id,platform:i.platform,mode:i.mode,quantity:Number(i.quantity)||1}))})});const result=await response.json();if(!response.ok||!result.valid)throw new Error(result.error||"Cupón no válido.");couponQuote=result;renderCheckoutReview();}catch(error){couponQuote=null;msg.textContent=error.message||"No se pudo validar el cupón.";}finally{button.disabled=false;}};
@@ -1470,9 +1493,24 @@
         });
       } catch(e){msg.textContent=e.message||"No se pudieron cargar los pedidos.";}
     }
+    async function refreshAdminPrices() {
+      const host=document.getElementById("admin-prices-list"),msg=document.getElementById("admin-prices-message");if(!host||!msg)return;msg.textContent="Cargando precios...";
+      try {
+        const result=await callGalaxyAdmin({action:"prices_list"});PRICE_OVERRIDES=Object.fromEntries((result.prices||[]).map(p=>[p.variant_key,p]));
+        const query=(document.getElementById("admin-price-search").value||"").trim().toLowerCase(),rows=[];
+        GAMES.forEach(game=>Object.entries(game.variants||{}).forEach(([platform,modes])=>Object.entries(modes||{}).forEach(([mode,cost])=>{const key=game.id+"|"+platform+"|"+mode;if(query&&!(game.title+" "+platform+" "+mode).toLowerCase().includes(query))return;const saved=PRICE_OVERRIDES[key],base=calc(Number(cost));rows.push({game,platform,mode,key,previous:saved?.previous_price??base.before,sale:saved?.new_price??base.before,transfer:saved?.transfer_price??base.now});})));
+        host.replaceChildren();const shown=rows.slice(0,30);if(!shown.length){msg.textContent="No encontramos variantes con esa búsqueda.";return;}
+        shown.forEach(row=>{const card=document.createElement("article");card.className="customer-order-card";card.style.margin="10px 0";const title=document.createElement("strong");title.textContent=row.game.title+" · "+row.platform+" · "+row.mode.toUpperCase();const fields=document.createElement("div");fields.style.cssText="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0";
+          const makeField=(label,value)=>{const wrap=document.createElement("label");wrap.style.cssText="font-size:11px;color:#c9c4d2;min-width:0";wrap.textContent=label;const input=document.createElement("input");input.type="number";input.min="1";input.step="1";input.value=String(value);input.style.cssText="display:block;width:100%;min-width:0;padding:9px 5px;margin-top:5px;background:#211f29;color:white;border:1px solid #51475f;border-radius:7px";wrap.append(input);fields.append(wrap);return input;};
+          const previous=makeField("Anterior (tachado)",row.previous),sale=makeField("Precio nuevo",row.sale),transfer=makeField("Transferencia",row.transfer),save=document.createElement("button");save.type="button";save.className="primary-btn";save.textContent="Guardar precios";
+          save.onclick=async()=>{const price={variant_key:row.key,game_id:row.game.id,game_title:row.game.title,platform:row.platform,account_mode:row.mode,previous_price:Number(previous.value),new_price:Number(sale.value),transfer_price:Number(transfer.value)};save.disabled=true;msg.textContent="Guardando "+row.game.title+"...";try{await callGalaxyAdmin({action:"prices_save",price});PRICE_OVERRIDES[row.key]=price;msg.textContent="Precios guardados. Ya se muestran en la tienda.";renderCatalog();renderFeaturedCarousels();if(activeGame)renderModalContent(activeGame);renderCart();}catch(e){msg.textContent=e.message||"No se pudieron guardar los precios.";}finally{save.disabled=false;}};
+          card.append(title,fields,save);host.append(card);});msg.textContent=rows.length>30?"Mostrando 30 de "+rows.length+" variantes. Buscá el juego para encontrar las demás.":"Se muestran "+rows.length+" variantes.";
+      }catch(e){msg.textContent=e.message||"No se pudieron cargar los precios.";}
+    }
+    document.getElementById("admin-price-search").addEventListener("input",refreshAdminPrices);
     document.getElementById("admin-refresh").addEventListener("click",refreshAdminOrders);
     document.getElementById("admin-panel").addEventListener("toggle",()=>{});
-    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at)refreshAdminOrders();});
+    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();}});
     adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
 
     // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
