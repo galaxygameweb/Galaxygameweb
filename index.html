@@ -113,6 +113,9 @@
     .product-sticky-actions { position:sticky; bottom:-16px; z-index:4; display:flex; align-items:center; gap:8px; padding:12px 0 0; background:linear-gradient(180deg,rgba(16,16,20,0),#101014 22%); }
     .product-sticky-actions>div { display:grid; gap:3px; margin-right:auto; min-width:0; } .product-sticky-actions small { color:#aaa; font-size:9px; letter-spacing:.7px; } .product-sticky-actions strong { color:var(--gold); font-size:18px; white-space:nowrap; }
     .product-sticky-actions button { width:auto; padding:11px 13px; font-size:12px; white-space:nowrap; }
+    .pdp-delivery-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:12px; border:1px solid var(--border); border-radius:12px; background:#1a1820; }
+    .pdp-delivery-steps>div { display:grid; gap:3px; } .pdp-delivery-steps b { color:var(--gold); font-size:11px; } .pdp-delivery-steps strong { font-size:12px; } .pdp-delivery-steps small { color:#aaa; font-size:10px; line-height:1.35; }
+    .pdp-guide-link { color:#c9a7ff; font-size:13px; text-decoration:underline; } .pdp-trust-note { color:#aaa; font-size:11px; margin:0; }
     .pdp-related { border-top:1px solid #34343b; padding-top:16px; } .pdp-related h3 { color:var(--gold); margin:0 0 10px; font-size:15px; }
     .pdp-related-list { display:flex; gap:10px; overflow:auto; padding-bottom:8px; } .pdp-related-card { flex:0 0 112px; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:#1b1b22; color:#fff; cursor:pointer; }
     .pdp-related-card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; } .pdp-related-card strong { display:block; padding:7px; font-size:11px; line-height:1.3; }
@@ -126,7 +129,7 @@
     .checkout-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .checkout-fields label,.checkout-coupon,.checkout-upload { display:grid; gap:6px; color:#ddd; font-size:13px; }
     .checkout-fields input,.checkout-coupon input { width:100%; padding:12px; border:1px solid #494452; border-radius:10px; background:#1b1a22; color:#fff; } .checkout-fields input:disabled { opacity:.65; }
     .checkout-message { color:#e7c96b; font-size:13px; min-height:18px; } .checkout-review-items { display:grid; gap:10px; margin:14px 0; }
-    .checkout-review-row { display:grid; grid-template-columns:1fr 80px 70px; gap:8px; align-items:center; padding:12px; border:1px solid #393641; border-radius:12px; }
+    .checkout-review-row { display:grid; grid-template-columns:minmax(0,1fr) 80px 90px 90px; gap:8px; align-items:center; padding:12px; border:1px solid #393641; border-radius:12px; }
     .checkout-review-row select { min-width:0; width:100%; padding:8px; background:#211f29; color:#fff; border:1px solid #51475f; border-radius:8px; }
     .checkout-qty { display:flex; gap:6px; align-items:center; justify-content:end; } .checkout-qty button { width:28px; height:28px; border:1px solid #655b71; background:#26232e; color:#fff; border-radius:7px; }
     .checkout-destination,.checkout-total,.checkout-bank { border:1px solid rgba(212,175,55,.35); border-radius:12px; padding:14px; margin:12px 0; background:#1b1922; }
@@ -139,7 +142,7 @@
     .customer-orders-panel { margin-top:16px; padding-top:14px; border-top:1px solid var(--border); } .customer-orders-panel h3 { color:var(--gold); }
     .customer-order-card { padding:12px; border:1px solid var(--border); border-radius:12px; margin:10px 0; font-size:13px; }
     .customer-order-card pre { white-space:pre-wrap; overflow-wrap:anywhere; color:#e5d7aa; font:inherit; background:#1c1a22; padding:10px; border-radius:8px; }
-    @media(max-width:560px) { .checkout-card { padding:18px 14px; } .checkout-fields { grid-template-columns:1fr; } .checkout-review-row { grid-template-columns:1fr 70px; } .checkout-review-row .checkout-qty { grid-column:1/-1; justify-content:start; } }
+    @media(max-width:560px) { .checkout-card { padding:18px 14px; } .checkout-fields { grid-template-columns:1fr; } .checkout-review-row { grid-template-columns:1fr 70px; } .checkout-review-row .checkout-qty { grid-column:1/-1; justify-content:start; } .pdp-delivery-steps { gap:5px; padding:9px; } .pdp-delivery-steps strong { font-size:11px; } .pdp-delivery-steps small { font-size:9px; } }
     .drawer { position:fixed; inset:0 0 0 auto; width:min(380px,100vw); background:var(--surface); border-left:1px solid var(--gold); z-index:30; display:flex; flex-direction:column; padding:16px; }
     .hidden { display:none !important; }
     .cart-items { flex:1; overflow:auto; display:grid; gap:8px; margin:12px 0; }
@@ -563,6 +566,9 @@
           </button>
         </div>
       </div>
+      <div class="pdp-delivery-steps"><div><b>01</b><strong>Elegís</strong><small>Juego, consola y cuenta</small></div><div><b>02</b><strong>Pagás</strong><small>Transferís y subís el comprobante</small></div><div><b>03</b><strong>Recibís</strong><small>Validamos y cargamos tu acceso</small></div></div>
+      <a class="pdp-guide-link" href="#ayuda">Ver guía de instalación y ayuda</a>
+      <p class="pdp-trust-note">Garantía incluida · Soporte de Galaxy Game · Seguimiento desde Mi Cuenta</p>
       <section id="pdp-related" class="pdp-related"><h3>Juegos relacionados</h3><div id="pdp-related-list" class="pdp-related-list"></div></section>
       <div class="product-sticky-actions"><div><small>PRECIO TRANSFERENCIA</small><strong id="product-sticky-price">Elegí tu cuenta</strong></div><button id="add-to-cart-btn" class="cart-btn" type="button" disabled>Agregar</button><button id="buy-now-btn" class="primary-btn" type="button" disabled>Comprar ahora</button></div>
     </div>
