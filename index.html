@@ -880,7 +880,7 @@
         const rows = entries.map(([mode,cost]) => {
           const price = pricingFor(g,selectedPlatform,mode,cost);
           const discount = Math.max(0, Math.round((1 - price.sale / price.before) * 100));
-          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><strong>${fmt(price.sale)}</strong><small>Transferencia: ${fmt(price.now)}</small></div>`;
+          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><s>${price.before > price.sale ? fmt(price.before) : ""}</s><strong>${fmt(price.sale)}</strong><small>Transferencia: ${fmt(price.now)}</small></div>`;
         }).join("");
         card.innerHTML = `${pct ? `<span class="promo-badge">-${pct}%</span>` : ""}<img src="${getGameCover(g, selectedPlatform)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${selectedPlatform} · JUEGO DIGITAL</div><div class="card-price-lines">${rows}</div></div>`;
         card.onclick = () => openModal(g);
