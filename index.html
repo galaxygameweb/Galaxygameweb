@@ -110,6 +110,13 @@
       .delivery-strip { margin:0 -15px; padding:12px 15px; }
       .account-price-footer { margin:0 -15px; padding:12px 15px 14px; }
     }
+    .product-sticky-actions { position:sticky; bottom:-16px; z-index:4; display:flex; align-items:center; gap:8px; padding:12px 0 0; background:linear-gradient(180deg,rgba(16,16,20,0),#101014 22%); }
+    .product-sticky-actions>div { display:grid; gap:3px; margin-right:auto; min-width:0; } .product-sticky-actions small { color:#aaa; font-size:9px; letter-spacing:.7px; } .product-sticky-actions strong { color:var(--gold); font-size:18px; white-space:nowrap; }
+    .product-sticky-actions button { width:auto; padding:11px 13px; font-size:12px; white-space:nowrap; }
+    .pdp-related { border-top:1px solid #34343b; padding-top:16px; } .pdp-related h3 { color:var(--gold); margin:0 0 10px; font-size:15px; }
+    .pdp-related-list { display:flex; gap:10px; overflow:auto; padding-bottom:8px; } .pdp-related-card { flex:0 0 112px; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:#1b1b22; color:#fff; cursor:pointer; }
+    .pdp-related-card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; } .pdp-related-card strong { display:block; padding:7px; font-size:11px; line-height:1.3; }
+    @media(max-width:560px) { .product-sticky-actions { flex-wrap:wrap; } .product-sticky-actions>div { flex:1 0 100%; } .product-sticky-actions button { flex:1; } }
     .checkout-dialog { border:0; padding:0; background:transparent; width:min(620px,96vw); max-width:620px; }
     .checkout-card { position:relative; max-height:94vh; overflow:auto; padding:24px; border:1px solid rgba(212,175,55,.5); border-radius:20px; background:#111117; color:#fff; box-shadow:0 24px 90px #000a; }
     .checkout-head h2 { margin:12px 0 4px; color:#fff; font-size:25px; } .checkout-head p,.checkout-muted { color:#aaa; font-size:13px; line-height:1.5; }
@@ -529,6 +536,7 @@
       </div>
       <div class="step-block">
         <div class="step-title">01 · ELEGÍ CONSOLA</div>
+        <p class="checkout-muted">Seleccioná la consola donde vas a usar la cuenta: PlayStation 4 o PlayStation 5.</p>
         <div id="modal-platforms" class="console-grid"></div>
         <div id="compat-note" class="compat-note hidden"></div>
       </div>
@@ -541,8 +549,8 @@
               <li>Jugás dentro de tu cuenta personal</li>
               <li>No necesitás internet para abrir el juego</li>
             </ul>
-            <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong><span>Lo comprás ahora y te llega al toque</span></div>
-            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><strong id="card-p-now"></strong></div><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
+            <div class="delivery-strip"><strong>✉ ENTREGA ASISTIDA</strong><span>Recibís los datos después de validar el pago</span></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
           </button>
           <button type="button" class="account-card" data-mode="secundaria">
             <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag economy-tag">MÁS ECONÓMICA</span></div>
@@ -550,12 +558,13 @@
               <li>Necesitás conexión a internet</li>
               <li>Más económica, jugás desde nuestra cuenta</li>
             </ul>
-            <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong><span>Recibís los datos después de confirmar el pago</span></div>
-            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><strong id="card-s-now"></strong></div><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
+            <div class="delivery-strip"><strong>✉ ENTREGA ASISTIDA</strong><span>Recibís los datos después de validar el pago</span></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
           </button>
         </div>
       </div>
-      <button id="add-to-cart-btn" class="primary-btn" type="button" disabled>Elegí cuenta</button>
+      <section id="pdp-related" class="pdp-related"><h3>Juegos relacionados</h3><div id="pdp-related-list" class="pdp-related-list"></div></section>
+      <div class="product-sticky-actions"><div><small>PRECIO TRANSFERENCIA</small><strong id="product-sticky-price">Elegí tu cuenta</strong></div><button id="add-to-cart-btn" class="cart-btn" type="button" disabled>Agregar</button><button id="buy-now-btn" class="primary-btn" type="button" disabled>Comprar ahora</button></div>
     </div>
   </dialog>
 
@@ -966,6 +975,9 @@
       sCard.disabled = !se;
       document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
       document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
+      document.getElementById("card-p-before").textContent = pr && pr.before > pr.now ? fmt(pr.before) : "";
+      document.getElementById("card-s-before").textContent = se && se.before > se.now ? fmt(se.before) : "";
+      updateStickyPrice();
       document.getElementById("card-p-installments").innerHTML = pr ? installmentLabel(pr.before) : "No disponible";
       document.getElementById("card-s-installments").innerHTML = se ? installmentLabel(se.before) : "No disponible";
       document.getElementById("pdp-primary-price").textContent = pr ? fmt(pr.now) : "No disponible";
@@ -990,6 +1002,7 @@
       document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
 
       renderModalContent(g);
+      renderRelatedGames(g);
 
       const modal = document.getElementById("product-modal");
       if (!modal.open) modal.showModal();
@@ -1005,6 +1018,7 @@
           const btn = document.getElementById("add-to-cart-btn");
           btn.disabled = false;
           btn.textContent = "Agregar al carrito";
+          updateStickyPrice();
         };
       });
     }
@@ -1044,16 +1058,29 @@
       }
     };
 
-    document.getElementById("add-to-cart-btn").onclick = () => {
-      if (!activeGame || !activePlatform || !activeMode) return;
-      const v = activeGame.variants[activePlatform] || activeGame.variants.PS4;
-      const cost = v?.[activeMode];
-      if (!cost) return;
-      const price = roundUpTo90(calc(cost, activeGame).now);
-      cart.push({ id: activeGame.id, title: activeGame.title, platform: activePlatform, mode: activeMode, price, regularPrice: calc(cost).before, quantity: 1 });
-      document.getElementById("product-modal").close();
-      renderCart();
-    };
+    function updateStickyPrice() {
+      const el=document.getElementById("product-sticky-price"),add=document.getElementById("add-to-cart-btn"),buy=document.getElementById("buy-now-btn");
+      const cost=activeGame?.variants?.[activePlatform]?.[activeMode];
+      el.textContent=cost?fmt(calc(cost,activeGame).now):"Elegí tu cuenta";
+      add.disabled=!cost;buy.disabled=!cost;
+    }
+    function renderRelatedGames(game) {
+      const host=document.getElementById("pdp-related-list");host.replaceChildren();
+      GAMES.filter(g=>g.id!==game.id).slice(0,8).forEach(g=>{
+        const card=document.createElement("button");card.type="button";card.className="pdp-related-card";
+        const img=document.createElement("img");img.src=getGameCover(g,Object.keys(g.variants||{})[0]);img.alt=g.title;img.loading="lazy";
+        const title=document.createElement("strong");title.textContent=g.title;card.append(img,title);card.onclick=()=>openModal(g);host.append(card);
+      });
+    }
+    function addActiveGameToCart() {
+      if(!activeGame||!activePlatform||!activeMode)return false;
+      const cost=activeGame.variants[activePlatform]?.[activeMode];if(!cost)return false;
+      const price=roundUpTo90(calc(cost,activeGame).now);
+      cart.push({id:activeGame.id,title:activeGame.title,platform:activePlatform,mode:activeMode,price,regularPrice:calc(cost).before,quantity:1});
+      document.getElementById("product-modal").close();renderCart();return true;
+    }
+    document.getElementById("add-to-cart-btn").onclick=()=>{addActiveGameToCart();};
+    document.getElementById("buy-now-btn").onclick=()=>{if(addActiveGameToCart())openCheckout();};
 
     function renderCart() {
       localStorage.setItem("galaxy_cart", JSON.stringify(cart));
