@@ -328,7 +328,33 @@
       .assurance-grid { grid-template-columns:repeat(3,1fr); }
     }
     @media(max-width:390px) { .plus-level { grid-template-columns:31% 1fr; } .plus-copy { padding:10px; } .plus-copy h3 { font-size:15px; } .plus-art { font-size:48px; } }
-  </style>
+
+    /* Cuenta de clientes y reseñas */
+    .reviews-section { max-width:1100px; margin:34px auto; padding:24px 16px; border:1px solid rgba(170,125,255,.24); border-radius:20px; background:rgba(17,16,24,.88); }
+    .reviews-section h2 { margin:0 0 8px; font-size:24px; }
+    .reviews-intro { color:#aaa1b8; font-size:13px; margin:0 0 18px; }
+    .review-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,.8fr); gap:20px; }
+    .review-list { display:grid; gap:10px; align-content:start; }
+    .review-card { padding:14px; border:1px solid #342b43; border-radius:13px; background:#14121b; }
+    .review-card strong { color:#fff; }
+    .review-stars { color:#f1c75b; letter-spacing:2px; margin:5px 0; }
+    .review-card p { color:#c9c2d2; font-size:13px; line-height:1.5; margin:4px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .review-form-card { padding:16px; border:1px solid #49365f; border-radius:14px; background:#1a1423; }
+    .review-form-card label { display:block; color:#d8c9ee; font-size:12px; margin:10px 0 5px; }
+    .review-form-card input,.review-form-card textarea,.review-form-card select,.auth-card input { width:100%; padding:12px; border-radius:10px; border:1px solid #443750; background:#100e16; color:#fff; font:inherit; }
+    .review-form-card textarea { min-height:100px; resize:vertical; }
+    .review-note { color:#b8a8ca; font-size:12px; line-height:1.5; margin:10px 0 0; }
+    .auth-dialog { width:min(440px,94vw); border:1px solid #9c67f2; border-radius:18px; padding:0; color:#fff; background:#15121c; }
+    .auth-dialog::backdrop { background:rgba(0,0,0,.82); backdrop-filter:blur(4px); }
+    .auth-card { padding:22px; display:grid; gap:12px; }
+    .auth-card h2 { color:#c09aff; margin:0; }
+    .auth-card label { color:#c9bfd6; font-size:12px; display:grid; gap:6px; }
+    .auth-tabs { display:flex; gap:8px; }
+    .auth-tabs button { flex:1; padding:10px; border:1px solid #49365f; border-radius:10px; background:#21192b; color:#d9c9ef; cursor:pointer; }
+    .auth-tabs button.active { background:#7442b8; color:#fff; }
+    .auth-message { color:#d8c9ee; font-size:12px; line-height:1.5; min-height:18px; }
+    @media(max-width:700px) { .review-layout { grid-template-columns:1fr; } .reviews-section { margin:24px 12px; padding:18px 13px; } }
+\n  </style>
 </head>
 <body>
   <header class="topbar">
@@ -336,6 +362,7 @@
     <div class="topbar-actions">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menú</span></button>
       <button id="open-search" class="icon-action" type="button" aria-label="Buscar juegos">⌕</button>
+      <button id="customer-account" class="icon-action" type="button">Mi cuenta</button>
       <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
     </div>
     <nav id="main-nav" class="main-nav hidden" aria-label="Navegación principal">
@@ -427,7 +454,31 @@
     <p style="margin:22px 0 0;color:#888;font-size:11px;text-align:center">Información y carátulas de videojuegos: IGDB.com</p>
   </main>
 
-  <footer class="site-footer">
+
+  <section class="reviews-section home-only" id="customer-reviews">
+    <h2>Opiniones de nuestra comunidad</h2>
+    <p class="reviews-intro">Comprá con confianza. Los clientes registrados pueden compartir su experiencia con Galaxy Game.</p>
+    <div class="review-layout">
+      <div>
+        <div id="reviews-list" class="review-list"><p class="review-note">Cargando opiniones...</p></div>
+      </div>
+      <div class="review-form-card">
+        <h3 style="margin:0;color:#c09aff">Dejá tu reseña</h3>
+        <div id="review-auth-prompt" class="review-note">Para publicar una reseña, primero iniciá sesión o creá tu cuenta con tu email.</div>
+        <form id="review-form" class="hidden">
+          <label for="review-name">Cómo querés aparecer</label>
+          <input id="review-name" maxlength="40" required placeholder="Tu nombre" />
+          <label for="review-rating">Tu puntuación</label>
+          <select id="review-rating" required><option value="5">★★★★★ — Excelente</option><option value="4">★★★★☆ — Muy bueno</option><option value="3">★★★☆☆ — Bueno</option><option value="2">★★☆☆☆ — Regular</option><option value="1">★☆☆☆☆ — Malo</option></select>
+          <label for="review-comment">Tu experiencia</label>
+          <textarea id="review-comment" minlength="10" maxlength="1000" required placeholder="Contanos cómo fue tu compra..."></textarea>
+          <button class="primary-btn" id="review-submit" type="submit">Publicar reseña</button>
+          <p id="review-message" class="review-note"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+\n  <footer class="site-footer">
     <div class="footer-brand">GALAXY <span>GAME</span></div>
     <p>Juegos digitales para PlayStation 4 y PlayStation 5.</p>
     <div class="footer-links"><a href="#inicio">Inicio</a><a href="#ps4">PS4</a><a href="#ps5">PS5</a><a href="#ofertas">Ofertas</a><a href="#ps-plus">PS Plus</a><a href="#ayuda">Ayuda</a></div>
@@ -1102,7 +1153,162 @@
     renderCart();
     routeFromHash();
 
-    // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
+
+    // Registro, inicio de sesión y reseñas con Supabase Auth.
+    const reviewsSupabase = window.supabase.createClient(
+      "https://iiktfxxqnfszozckskot.supabase.co",
+      "sb_publishable_VscTEGiBOYjCc_XCcAp20w_QCJ30_X-"
+    );
+    let currentCustomer = null;
+    let authMode = "signup";
+    const authDialogEl = document.getElementById("auth-dialog");
+    const authMessageEl = document.getElementById("auth-message");
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("auth-tab-signup").classList.toggle("active", mode === "signup");
+      document.getElementById("auth-tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("auth-name-wrap").classList.toggle("hidden", mode !== "signup");
+      document.getElementById("auth-name").required = mode === "signup";
+      document.getElementById("auth-password").autocomplete = mode === "signup" ? "new-password" : "current-password";
+      document.getElementById("auth-submit").textContent = mode === "signup" ? "Crear cuenta" : "Iniciar sesión";
+      authMessageEl.textContent = "";
+    }
+    function updateCustomerUI() {
+      const accountBtn = document.getElementById("customer-account");
+      accountBtn.textContent = currentCustomer ? "Mi cuenta · " + (currentCustomer.email || "").split("@")[0].slice(0,12) : "Mi cuenta";
+      document.getElementById("auth-logout").classList.toggle("hidden", !currentCustomer);
+      document.getElementById("auth-submit").classList.toggle("hidden", !!currentCustomer);
+      document.getElementById("auth-tab-signup").classList.toggle("hidden", !!currentCustomer);
+      document.getElementById("auth-tab-login").classList.toggle("hidden", !!currentCustomer);
+      document.getElementById("auth-name-wrap").classList.toggle("hidden", authMode !== "signup" || !!currentCustomer);
+      document.getElementById("auth-email").disabled = !!currentCustomer;
+      document.getElementById("auth-password").classList.toggle("hidden", !!currentCustomer);
+      document.getElementById("auth-password").required = !currentCustomer;
+      if (currentCustomer) {
+        authMessageEl.textContent = "Sesión iniciada: " + currentCustomer.email;
+        document.getElementById("review-auth-prompt").classList.add("hidden");
+        document.getElementById("review-form").classList.remove("hidden");
+        document.getElementById("auth-email").value = currentCustomer.email || "";
+        document.getElementById("review-name").value = currentCustomer.user_metadata?.full_name || currentCustomer.email?.split("@")[0] || "";
+      } else {
+        authMessageEl.textContent = "Iniciá sesión para publicar tu reseña.";
+        document.getElementById("review-auth-prompt").classList.remove("hidden");
+        document.getElementById("review-form").classList.add("hidden");
+      }
+    }
+    document.getElementById("customer-account").addEventListener("click", async () => {
+      const { data } = await reviewsSupabase.auth.getUser();
+      currentCustomer = data.user || null;
+      updateCustomerUI();
+      authDialogEl.showModal();
+    });
+    document.getElementById("close-auth").onclick = () => authDialogEl.close();
+    document.getElementById("auth-tab-signup").onclick = () => setAuthMode("signup");
+    document.getElementById("auth-tab-login").onclick = () => setAuthMode("login");
+    document.getElementById("auth-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submit = document.getElementById("auth-submit");
+      submit.disabled = true;
+      authMessageEl.textContent = "Un momento...";
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      let result;
+      if (authMode === "signup") {
+        const fullName = document.getElementById("auth-name").value.trim();
+        result = await reviewsSupabase.auth.signUp({
+          email, password,
+          options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (!result.error && !result.data.session) {
+          authMessageEl.textContent = "Te enviamos un email para confirmar tu cuenta. Abrí ese mensaje y después iniciá sesión.";
+        }
+      } else {
+        result = await reviewsSupabase.auth.signInWithPassword({ email, password });
+      }
+      submit.disabled = false;
+      if (result.error) { authMessageEl.textContent = result.error.message; return; }
+      if (result.data.user && result.data.session) {
+        currentCustomer = result.data.user;
+        updateCustomerUI();
+        await loadCustomerReviews();
+      }
+    });
+    document.getElementById("auth-logout").onclick = async () => {
+      await reviewsSupabase.auth.signOut();
+      currentCustomer = null;
+      updateCustomerUI();
+      authDialogEl.close();
+      await loadCustomerReviews();
+    };
+    reviewsSupabase.auth.onAuthStateChange((_event, session) => {
+      currentCustomer = session?.user || null;
+      updateCustomerUI();
+      setTimeout(loadCustomerReviews, 0);
+    });
+    async function loadCustomerReviews() {
+      const list = document.getElementById("reviews-list");
+      const { data, error } = await reviewsSupabase.from("customer_reviews")
+        .select("id,user_id,display_name,rating,comment,created_at")
+        .order("created_at", { ascending: false }).limit(30);
+      list.replaceChildren();
+      if (error) {
+        const p = document.createElement("p"); p.className = "review-note";
+        p.textContent = "No pudimos cargar las reseñas en este momento."; list.appendChild(p); return;
+      }
+      if (!data?.length) {
+        const p = document.createElement("p"); p.className = "review-note";
+        p.textContent = "Todavía no hay reseñas. ¡Podés ser el primero en compartir tu experiencia!"; list.appendChild(p);
+      }
+      data?.forEach(review => {
+        const card = document.createElement("article"); card.className = "review-card";
+        const name = document.createElement("strong"); name.textContent = review.display_name;
+        const stars = document.createElement("div"); stars.className = "review-stars"; stars.textContent = "★".repeat(review.rating) + "☆".repeat(5-review.rating);
+        const comment = document.createElement("p"); comment.textContent = review.comment;
+        const date = document.createElement("small"); date.className = "review-note"; date.textContent = new Date(review.created_at).toLocaleDateString("es-AR");
+        card.append(name, stars, comment, date); list.appendChild(card);
+      });
+      if (currentCustomer && data?.length) {
+        const mine = data.find(review => review.user_id === currentCustomer.id);
+        if (mine) {
+          document.getElementById("review-name").value = mine.display_name;
+          document.getElementById("review-rating").value = String(mine.rating);
+          document.getElementById("review-comment").value = mine.comment;
+          document.getElementById("review-submit").textContent = "Actualizar mi reseña";
+        }
+      }
+    }
+    document.getElementById("review-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!currentCustomer) return;
+      const button = document.getElementById("review-submit");
+      const message = document.getElementById("review-message");
+      button.disabled = true; message.textContent = "Publicando...";
+      const payload = {
+        user_id: currentCustomer.id,
+        display_name: document.getElementById("review-name").value.trim(),
+        rating: Number(document.getElementById("review-rating").value),
+        comment: document.getElementById("review-comment").value.trim()
+      };
+      const { data: existing } = await reviewsSupabase.from("customer_reviews").select("id").eq("user_id", currentCustomer.id).maybeSingle();
+      const result = existing?.id
+        ? await reviewsSupabase.from("customer_reviews").update(payload).eq("id", existing.id)
+        : await reviewsSupabase.from("customer_reviews").insert(payload);
+      button.disabled = false;
+      if (result.error) {
+        message.textContent = result.error.code === "23505" ? "Ya tenés una reseña. Actualizá la que publicaste." : "No se pudo guardar. Revisá los datos e intentá nuevamente.";
+      } else {
+        message.textContent = "¡Gracias! Tu reseña quedó publicada.";
+        await loadCustomerReviews();
+      }
+    });
+    async function initCustomerReviews() {
+      const { data } = await reviewsSupabase.auth.getUser();
+      currentCustomer = data.user || null;
+      updateCustomerUI();
+      await loadCustomerReviews();
+    }
+    initCustomerReviews();
+\n    // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
     async function loadIgdbCovers() {
       const pending = GAMES.filter(g => (g.cover || "").includes("placehold.co"));
       if (!pending.length) return;
