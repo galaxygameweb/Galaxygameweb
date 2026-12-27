@@ -1015,10 +1015,10 @@
       document.querySelectorAll(".shelf").forEach(el => el.style.display = isHome ? "" : "none");
       document.querySelector(".steps-section").style.display = isHome ? "" : "none";
       document.querySelectorAll(".home-only").forEach(el => el.style.display = isHome ? "" : "none");
-      document.getElementById("catalog-heading").style.display = isCatalog || isHome ? "" : "none";
-      document.getElementById("platform-filters").style.display = isCatalog || isHome ? "flex" : "none";
-      document.querySelector(".catalog-controls").style.display = isCatalog || isHome ? "" : "none";
-      document.getElementById("catalog-grid").style.display = isCatalog || isHome ? "grid" : "none";
+      document.getElementById("catalog-heading").style.display = isCatalog ? "" : "none";
+      document.getElementById("platform-filters").style.display = isCatalog ? "flex" : "none";
+      document.querySelector(".catalog-controls").style.display = isCatalog ? "" : "none";
+      document.getElementById("catalog-grid").style.display = isCatalog ? "grid" : "none";
       document.getElementById("info-page").classList.toggle("hidden", !isInfo);
       document.getElementById("info-page").innerHTML = "";
       catalogFilter = route === "offers" ? "OFFERS" : "ALL";
