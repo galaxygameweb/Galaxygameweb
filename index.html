@@ -173,6 +173,37 @@
       .step-mini strong { font-size:12px; }
     }
 
+
+    /* Catálogo por consola, inspirado en la referencia */
+    .catalog-heading { padding:26px 18px 18px; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(115deg,rgba(74,35,112,.55),rgba(24,13,39,.18)); }
+    .catalog-heading-copy { min-width:0; }
+    .catalog-eyebrow { color:#a987e8; font-size:10px; font-weight:900; letter-spacing:2px; }
+    .catalog-heading h1 { margin:4px 0 7px; font-size:clamp(34px,8vw,48px); line-height:1; color:#a56cff; }
+    .catalog-heading p { margin:0; color:#aaa1b8; font-size:13px; }
+    .catalog-console-icon { font-size:48px; opacity:.8; padding:0 8px; }
+    .catalog-controls { padding:20px 16px 18px; background:#09090d; gap:17px; }
+    #search-input { min-height:54px; border-radius:17px; background:#111116; border:1px solid #30283b; padding:0 18px; }
+    .catalog-toolbar { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .catalog-tabs { display:flex; gap:0; padding:4px; border:1px solid #30283b; background:#15141b; border-radius:999px; }
+    .catalog-tab { border:0; border-radius:999px; background:transparent; color:#aaa4b3; padding:12px 20px; min-width:94px; font-size:11px; font-weight:900; letter-spacing:1px; text-transform:uppercase; cursor:pointer; }
+    .catalog-tab.active { background:#24202d; color:#fff; }
+    #catalog-sort { max-width:145px; min-height:48px; padding:0 12px; border-radius:13px; background:#111116; color:#e5e0ed; border:1px solid #30283b; font-size:12px; }
+    .catalog-result-line { display:flex; justify-content:space-between; align-items:center; color:#77717f; font-size:11px; letter-spacing:.6px; }
+    .catalog-result-line strong { color:#a99bb9; font-weight:600; }
+    .catalog-grid { padding-top:8px; gap:14px; }
+    .catalog-grid .card { border-color:#30283b; background:#111018; border-radius:16px; }
+    .catalog-grid .card img { aspect-ratio:3/4; object-fit:cover; }
+    .catalog-grid .promo-badge { top:10px; right:8px; left:auto; border-radius:5px; background:#ff9c3d; color:#21140a; padding:6px 9px; font-size:13px; transform:rotate(-5deg); box-shadow:0 3px 10px #0008; }
+    .catalog-grid .card-body { padding:12px 10px 13px; gap:7px; }
+    .catalog-grid .card-title { font-size:14px; line-height:1.25; min-height:34px; }
+    .catalog-grid .card-meta { font-size:10px; color:#8c8497; text-transform:uppercase; letter-spacing:.7px; }
+    .catalog-grid .card-price-lines { display:grid; gap:7px; border-top:1px dashed #383142; padding-top:9px; margin-top:3px; }
+    .catalog-grid .card-price-row { display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:5px; }
+    .catalog-grid .card-price-row span { color:#b69af1; font-size:11px; font-weight:900; letter-spacing:.4px; }
+    .catalog-grid .card-price-row small { color:#e88b36; font-size:10px; font-weight:800; }
+    .catalog-grid .card-price-row strong { color:#fff; font-size:clamp(13px,3.5vw,17px); white-space:nowrap; }
+    @media(max-width:420px) { .catalog-tab { min-width:76px; padding:11px 13px; } #catalog-sort { max-width:122px; } .catalog-grid { gap:10px; } .catalog-grid .card-body { padding:10px 8px; } .catalog-console-icon { font-size:40px; } }
+
   </style>
 </head>
 <body>
@@ -202,13 +233,17 @@
     <div class="trust-item"><strong>Con garantía</strong>Soporte incluido</div>
   </div>
 
-  <section class="controls">
-    <input id="search-input" type="search" placeholder="Buscar juego (ej: GTA 6, FC 26, Spider-Man)..." />
-    <div class="filters" id="platform-filters">
-      <button class="filter active" data-platform="ALL" type="button">Todos</button>
-      <button class="filter" data-platform="PS5" type="button">PS5</button>
-      <button class="filter" data-platform="PS4" type="button">PS4</button>
+  <section class="catalog-heading" id="catalog-heading">
+    <div class="catalog-heading-copy"><span class="catalog-eyebrow">JUEGOS DIGITALES</span><h1 id="catalog-platform-title">Todos los juegos</h1><p id="catalog-platform-subtitle">Cuentas originales · Elegí tu consola</p></div>
+    <div class="catalog-console-icon" aria-hidden="true">🎮</div>
+  </section>
+  <section class="controls catalog-controls">
+    <input id="search-input" type="search" placeholder="⌕  Buscar tu próximo juego..." />
+    <div class="catalog-toolbar">
+      <div class="catalog-tabs" id="catalog-tabs"><button class="catalog-tab active" data-catalog-filter="ALL" type="button">Todos</button><button class="catalog-tab" data-catalog-filter="OFFERS" type="button">♢ Ofertas</button></div>
+      <select id="catalog-sort" aria-label="Ordenar catálogo"><option value="relevance">Relevancia</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option><option value="az">A a Z</option></select>
     </div>
+    <div class="catalog-result-line"><span><strong id="catalog-count">0</strong> resultados</span><span id="catalog-platform-label">Catálogo completo</span></div>
   </section>
 
   <main>
@@ -228,8 +263,7 @@
         <div class="step-mini"><b>03</b><strong>Recibís</strong>Te enviamos los datos de acceso.</div>
       </div>
     </section>
-    <h2>Explorá el catálogo (<span id="catalog-count">0</span>)</h2>
-    <div id="catalog-grid" class="grid"></div>
+    <div id="catalog-grid" class="grid catalog-grid"></div>
     <p style="margin:22px 0 0;color:#888;font-size:11px;text-align:center">Información y carátulas de videojuegos: IGDB.com</p>
   </main>
 
@@ -485,26 +519,55 @@
       return (g.covers && g.covers[platform]) || g.cover;
     }
 
+    let catalogFilter = "ALL";
+    let catalogSort = "relevance";
+
     function renderCatalog() {
       const grid = document.getElementById("catalog-grid");
       grid.innerHTML = "";
-      const filtered = GAMES.filter((g) => {
+      let filtered = GAMES.filter((g) => {
         const plats = Object.keys(g.variants || {});
-        return (platformFilter === "ALL" || plats.includes(platformFilter)) && g.title.toLowerCase().includes(search.toLowerCase());
+        const hasPlatform = platformFilter === "ALL" || plats.includes(platformFilter);
+        const matchesSearch = g.title.toLowerCase().includes(search.toLowerCase());
+        const hasOffer = plats.some(platform => Object.values(g.variants[platform] || {}).some(cost => Number(cost) > 0));
+        return hasPlatform && matchesSearch && (catalogFilter !== "OFFERS" || hasOffer);
       });
+      const cheapest = (g) => {
+        const platform = platformFilter === "ALL" ? null : platformFilter;
+        const costs = Object.entries(g.variants || {}).filter(([p]) => !platform || p === platform).flatMap(([,m]) => Object.values(m || {}).map(Number));
+        return costs.length ? Math.min(...costs) : Infinity;
+      };
+      if (catalogSort === "price-asc") filtered.sort((a,b) => cheapest(a)-cheapest(b));
+      if (catalogSort === "price-desc") filtered.sort((a,b) => cheapest(b)-cheapest(a));
+      if (catalogSort === "az") filtered.sort((a,b) => a.title.localeCompare(b.title,"es"));
       document.getElementById("catalog-count").textContent = filtered.length;
+      const title = document.getElementById("catalog-platform-title");
+      const subtitle = document.getElementById("catalog-platform-subtitle");
+      const label = document.getElementById("catalog-platform-label");
+      title.textContent = platformFilter === "ALL" ? "Todos los juegos" : platformFilter;
+      subtitle.textContent = platformFilter === "PS4" ? "Cuentas originales · La consola que no falla" : platformFilter === "PS5" ? "Cuentas originales · Juegos para PlayStation 5" : "Cuentas originales · Elegí tu consola";
+      label.textContent = platformFilter === "ALL" ? "PS4 + PS5" : "Catálogo " + platformFilter;
       filtered.forEach((g) => {
-        const plats = Object.keys(g.variants || {});
-        const costs = plats.flatMap((p) => Object.values(g.variants[p] || {}));
-        const p = calc(Math.min(...costs));
+        const plats = platformFilter === "ALL" ? Object.keys(g.variants || {}) : [platformFilter];
+        const selectedPlatform = plats.includes(platformFilter) ? platformFilter : (plats.includes("PS5") ? "PS5" : plats[0]);
+        const modes = g.variants[selectedPlatform] || {};
+        const entries = Object.entries(modes).filter(([,cost]) => Number(cost) > 0);
+        if (!entries.length) return;
+        const cheapestCost = Math.min(...entries.map(([,cost]) => Number(cost)));
+        const promo = calc(cheapestCost);
+        const pct = Math.max(0, Math.round((1 - promo.now / promo.before) * 100));
         const card = document.createElement("article");
         card.className = "card";
-        card.innerHTML = `${p.hasPromo ? `<span class="promo-badge">-${p.pct}%</span>` : ""}<img src="${getGameCover(g, platformFilter === "ALL" ? (plats.includes("PS5") ? "PS5" : "PS4") : platformFilter)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${plats.join(" · ")}</div>${p.hasPromo ? `<div class="card-strike">3 cuotas ${fmt(p.before)}</div>` : ""}<div class="card-price">Transferencia ${fmt(p.now)}</div></div>`;
+        const rows = entries.map(([mode,cost]) => {
+          const price = calc(Number(cost));
+          const discount = Math.max(0, Math.round((1 - price.now / price.before) * 100));
+          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><strong>${fmt(price.now)}</strong></div>`;
+        }).join("");
+        card.innerHTML = `${pct ? `<span class="promo-badge">-${pct}%</span>` : ""}<img src="${getGameCover(g, selectedPlatform)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${selectedPlatform} · JUEGO DIGITAL</div><div class="card-price-lines">${rows}</div></div>`;
         card.onclick = () => openModal(g);
         grid.appendChild(card);
       });
     }
-
     const MOST_REQUESTED_IDS = [
       "fc-26", "gta-5", "rdr-2", "mk-11-ultimate", "minecraft",
       "god-of-war", "spider-man-2", "gow-ragnarok", "hogwarts-legacy",
@@ -776,6 +839,18 @@
         renderCatalog();
       };
     });
+    document.querySelectorAll("#catalog-tabs .catalog-tab").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#catalog-tabs .catalog-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        catalogFilter = b.dataset.catalogFilter;
+        renderCatalog();
+      };
+    });
+    document.getElementById("catalog-sort").onchange = (e) => {
+      catalogSort = e.target.value;
+      renderCatalog();
+    };
 
     document.getElementById("search-input").oninput = (e) => {
       search = e.target.value;
