@@ -344,6 +344,8 @@
     .review-form-card input,.review-form-card textarea,.review-form-card select,.auth-card input { width:100%; padding:12px; border-radius:10px; border:1px solid #443750; background:#100e16; color:#fff; font:inherit; }
     .review-form-card textarea { min-height:100px; resize:vertical; }
     .review-note { color:#b8a8ca; font-size:12px; line-height:1.5; margin:10px 0 0; }
+    .account-icon { display:inline-flex; align-items:center; justify-content:center; }
+    .account-icon svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .auth-dialog { width:min(440px,94vw); border:1px solid #9c67f2; border-radius:18px; padding:0; color:#fff; background:#15121c; }
     .auth-dialog::backdrop { background:rgba(0,0,0,.82); backdrop-filter:blur(4px); }
     .auth-card { padding:22px; display:grid; gap:12px; }
@@ -363,7 +365,7 @@
     <div class="topbar-actions">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menú</span></button>
       <button id="open-search" class="icon-action" type="button" aria-label="Buscar juegos">⌕</button>
-      <button id="customer-account" class="icon-action" type="button">Mi cuenta</button>
+      <button id="customer-account" class="icon-action account-icon" type="button" aria-label="Mi cuenta" title="Mi cuenta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button>
       <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
     </div>
     <nav id="main-nav" class="main-nav hidden" aria-label="Navegación principal">
@@ -1200,7 +1202,7 @@
     }
     function updateCustomerUI() {
       const accountBtn = document.getElementById("customer-account");
-      accountBtn.textContent = currentCustomer ? "Mi cuenta · " + (currentCustomer.email || "").split("@")[0].slice(0,12) : "Mi cuenta";
+      accountBtn.setAttribute("aria-label", currentCustomer ? "Mi cuenta: " + (currentCustomer.email || "") : "Mi cuenta");
       document.getElementById("auth-logout").classList.toggle("hidden", !currentCustomer);
       document.getElementById("auth-submit").classList.toggle("hidden", !!currentCustomer);
       document.getElementById("auth-tab-signup").classList.toggle("hidden", !!currentCustomer);
