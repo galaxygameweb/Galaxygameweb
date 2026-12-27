@@ -354,7 +354,8 @@
     .auth-tabs button.active { background:#7442b8; color:#fff; }
     .auth-message { color:#d8c9ee; font-size:12px; line-height:1.5; min-height:18px; }
     @media(max-width:700px) { .review-layout { grid-template-columns:1fr; } .reviews-section { margin:24px 12px; padding:18px 13px; } }
-\n  </style>
+
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -478,7 +479,8 @@
       </div>
     </div>
   </section>
-\n  <footer class="site-footer">
+
+  <footer class="site-footer">
     <div class="footer-brand">GALAXY <span>GAME</span></div>
     <p>Juegos digitales para PlayStation 4 y PlayStation 5.</p>
     <div class="footer-links"><a href="#inicio">Inicio</a><a href="#ps4">PS4</a><a href="#ps5">PS5</a><a href="#ofertas">Ofertas</a><a href="#ps-plus">PS Plus</a><a href="#ayuda">Ayuda</a></div>
@@ -1326,7 +1328,8 @@
       await loadCustomerReviews();
     }
     initCustomerReviews();
-\n    // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
+
+    // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
     async function loadIgdbCovers() {
       const pending = GAMES.filter(g => (g.cover || "").includes("placehold.co"));
       if (!pending.length) return;
