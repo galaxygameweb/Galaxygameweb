@@ -508,6 +508,53 @@
       .review-layout { grid-template-columns:1fr 1fr; }
     }
 
+
+    /* Ficha de producto compacta: reducir el tamaño del panel y la portada. */
+    dialog#product-modal.modal {
+      width: min(760px, 90vw);
+      max-width: 760px;
+      max-height: 86dvh;
+      margin: auto;
+    }
+    #product-modal .modal-card {
+      max-height: 86dvh;
+      padding: 18px;
+      gap: 14px;
+      border-radius: 16px;
+    }
+    #product-modal .pdp-cover { max-height: 270px; }
+    @media (max-width: 600px) {
+      dialog#product-modal.modal {
+        width: 88vw;
+        max-width: 430px;
+        max-height: 80dvh;
+      }
+      #product-modal .modal-card {
+        max-height: 80dvh;
+        padding: 11px;
+        gap: 10px;
+        border-radius: 13px;
+      }
+      #product-modal .pdp-header {
+        grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+        gap: 8px;
+        padding-right: 20px;
+      }
+      #product-modal .pdp-cover { max-height: 165px; border-radius: 9px; }
+      #product-modal #modal-title { font-size: 18px; margin: 7px 0 !important; }
+      #product-modal .pdp-kicker { font-size: 9px; padding: 5px 7px; }
+      #product-modal #pdp-synopsis { font-size: 11px !important; }
+      #product-modal .pdp-price-list { margin-top: 8px; padding-top: 8px; gap: 5px; }
+      #product-modal .pdp-price-row { font-size: 8px; }
+      #product-modal .pdp-price-row strong { font-size: 12px; }
+      #product-modal .step-title { font-size: 10px; margin-bottom: 6px; }
+      #product-modal .console-btn { min-height: 42px; padding: 7px 4px; font-size: 12px; }
+      #product-modal .account-card { padding: 9px 9px 0; }
+      #product-modal .account-price-footer { margin: 0 -9px; padding: 8px; }
+      #product-modal .delivery-strip { margin: 0 -9px; padding: 7px 9px; }
+      #product-modal .close-btn { width: 30px; height: 30px; top: 8px; right: 8px; font-size: 16px; }
+    }
+
     /* Al abrir la ficha de un juego, ocultar la navegación completa para dar protagonismo al producto. */
     body:has(#product-modal[open]) .topbar,
     body:has(#product-modal[open]) .quick-links {
