@@ -643,6 +643,13 @@
       <button class="primary-btn" id="auth-submit" type="submit">Crear cuenta</button>
       <button type="button" id="auth-logout" class="cart-btn hidden">Cerrar sesión</button>
       <section id="customer-orders-panel" class="customer-orders-panel hidden"><h3>Mis pedidos</h3><div id="customer-orders-list"></div></section>
+      <section id="admin-panel" class="customer-orders-panel hidden">
+        <h3>Administración Galaxy Game</h3>
+        <p class="checkout-muted">Panel privado para revisar transferencias y preparar entregas.</p>
+        <button type="button" id="admin-refresh" class="cart-btn">Actualizar pedidos</button>
+        <div id="admin-orders-list"></div>
+        <p id="admin-message" class="checkout-message" aria-live="polite"></p>
+      </section>
       <p id="auth-message" class="auth-message"></p>
     </form>
   </dialog>
@@ -1251,6 +1258,9 @@
       const accountBtn = document.getElementById("customer-account");
       accountBtn.setAttribute("aria-label", currentCustomer ? "Mi cuenta: " + (currentCustomer.email || "") : "Mi cuenta");
       document.getElementById("auth-logout").classList.toggle("hidden", !currentCustomer);
+      const isGalaxyAdmin = (currentCustomer?.email || "").toLowerCase() === "galaxygame.soporte@gmail.com" && !!currentCustomer?.email_confirmed_at;
+      document.getElementById("admin-panel").classList.toggle("hidden", !isGalaxyAdmin);
+      if (!isGalaxyAdmin) document.getElementById("admin-orders-list").replaceChildren();
       document.getElementById("auth-submit").classList.toggle("hidden", !!currentCustomer);
       document.getElementById("auth-tab-signup").classList.toggle("hidden", !!currentCustomer);
       document.getElementById("auth-tab-login").classList.toggle("hidden", !!currentCustomer);
@@ -1421,6 +1431,50 @@
     });
     document.getElementById("checkout-close").onclick=()=>checkoutDialog.close();
     async function loadCustomerOrders(){const panel=document.getElementById("customer-orders-panel"),host=document.getElementById("customer-orders-list");if(!currentCustomer){panel.classList.add("hidden");return;}panel.classList.remove("hidden");host.replaceChildren();const {data:orders,error}=await reviewsSupabase.from("customer_orders").select("id,items,total_ars,discount_ars,coupon_code,status,created_at").order("created_at",{ascending:false}).limit(20);if(error){host.textContent="No pudimos cargar tus pedidos.";return;}if(!orders?.length){host.textContent="Todavía no tenés pedidos.";return;}const ids=orders.filter(o=>o.status==="delivered").map(o=>o.id);let deliveries=[];if(ids.length){const d=await reviewsSupabase.from("order_deliveries").select("order_id,credentials,instructions,guide_url,delivered_at").in("order_id",ids);deliveries=d.data||[];}orders.forEach(o=>{const card=document.createElement("article");card.className="customer-order-card";const title=document.createElement("strong");title.textContent="#"+o.id.slice(0,8).toUpperCase()+" · "+fmt(o.total_ars);const status=document.createElement("p");status.textContent="Estado: "+({pending_payment:"Esperando pago",receipt_submitted:"Comprobante recibido · En revisión",payment_confirmed:"Pago confirmado",preparing_delivery:"Preparando entrega",delivered:"Entregado",cancelled:"Cancelado"}[o.status]||o.status);const items=document.createElement("p");items.textContent=(o.items||[]).map(i=>i.title+" · "+i.platform+" · "+i.mode+" x"+i.quantity).join(" | ");card.append(title,status,items);if(o.coupon_code){const coupon=document.createElement("small");coupon.textContent="Cupón "+o.coupon_code+" · Descuento "+fmt(o.discount_ars||0);card.append(coupon);}if(o.status==="pending_payment"){const bank=document.createElement("p");bank.textContent="Transferí "+fmt(o.total_ars)+" · Alias galaxygame · CBU 0000003100077027724851";card.append(bank);const file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp,application/pdf";const msg=document.createElement("p");msg.className="checkout-message";const upload=document.createElement("button");upload.type="button";upload.className="primary-btn";upload.textContent="Subir comprobante";upload.onclick=()=>uploadReceiptForOrder(o.id,file.files[0],msg,upload);card.append(file,upload,msg);}const delivery=deliveries.find(d=>d.order_id===o.id);if(delivery){const label=document.createElement("strong"),pre=document.createElement("pre");label.textContent="Tus datos de acceso";pre.textContent=delivery.credentials+(delivery.instructions?"\n\nInstrucciones: "+delivery.instructions:"");card.append(label,pre);if(delivery.guide_url){const link=document.createElement("a");link.href=delivery.guide_url;link.target="_blank";link.rel="noopener";link.textContent="Abrir guía de instalación";card.append(link);}}host.append(card);});}
+
+    // Panel administrativo: la autorización real también se verifica en la Edge Function.
+    async function callGalaxyAdmin(payload) {
+      const {data:{session}} = await reviewsSupabase.auth.getSession();
+      if (!session?.access_token) throw new Error("Iniciá sesión nuevamente.");
+      const {data,error} = await reviewsSupabase.functions.invoke("galaxy-admin", {
+        body: payload,
+        headers: {Authorization:"Bearer "+session.access_token}
+      });
+      if (error || !data?.success) throw error || new Error(data?.error || "No se pudo completar la acción.");
+      return data;
+    }
+    async function refreshAdminOrders() {
+      const host=document.getElementById("admin-orders-list"),msg=document.getElementById("admin-message");
+      host.replaceChildren();msg.textContent="Cargando pedidos...";
+      try {
+        const result=await callGalaxyAdmin({action:"list"});
+        if(!result.orders?.length){msg.textContent="No hay pedidos todavía.";return;}
+        msg.textContent="";
+        result.orders.forEach(order=>{
+          const card=document.createElement("article");card.className="customer-order-card";
+          const heading=document.createElement("strong");heading.textContent="#"+order.id.slice(0,8).toUpperCase()+" · "+fmt(order.total_ars);
+          const details=document.createElement("p");
+          details.textContent=(order.customer_name||"Cliente")+" · "+(order.customer_email||"")+" · WhatsApp: "+(order.whatsapp||"—")+" · "+new Date(order.created_at).toLocaleString("es-AR");
+          const items=document.createElement("p");items.textContent=(order.items||[]).map(x=>x.title+" · "+x.platform+" · "+x.mode+" x"+x.quantity).join(" | ");
+          card.append(heading,details,items);
+          if(order.receipt_url){const link=document.createElement("a");link.href=order.receipt_url;link.target="_blank";link.rel="noopener";link.textContent="Ver comprobante (enlace privado, 30 min)";link.style.color="#c6a4ff";card.append(link);}
+          const statusLabel=document.createElement("label");statusLabel.textContent="Estado del pedido";
+          const status=document.createElement("select");status.style.cssText="width:100%;padding:10px;margin:6px 0;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px;";
+          [["pending_payment","Esperando pago"],["receipt_submitted","Comprobante recibido"],["payment_confirmed","Pago confirmado"],["preparing_delivery","Preparando entrega"],["delivered","Entregado"],["cancelled","Cancelado"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;status.append(o);});status.value=order.status;
+          const credentials=document.createElement("textarea");credentials.placeholder="Credenciales de acceso (solo visibles al cliente cuando marques Entregado)";credentials.value=order.delivery?.credentials||"";credentials.style.cssText="width:100%;min-height:90px;margin:8px 0;padding:10px;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px;";
+          const instructions=document.createElement("textarea");instructions.placeholder="Instrucciones de instalación (opcional)";instructions.value=order.delivery?.instructions||"";instructions.style.cssText=credentials.style.cssText;
+          const guide=document.createElement("input");guide.type="url";guide.placeholder="URL de guía (opcional)";guide.value=order.delivery?.guide_url||"";guide.style.cssText="width:100%;padding:10px;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px;";
+          const save=document.createElement("button");save.type="button";save.className="primary-btn";save.textContent="Guardar pedido";
+          save.onclick=async()=>{save.disabled=true;msg.textContent="Guardando pedido...";try{await callGalaxyAdmin({action:"update",order_id:order.id,status:status.value,credentials:credentials.value,instructions:instructions.value,guide_url:guide.value});msg.textContent="Pedido actualizado correctamente.";await refreshAdminOrders();}catch(e){msg.textContent=e.message||"No se pudo guardar.";}finally{save.disabled=false;}};
+          card.append(statusLabel,status,credentials,instructions,guide,save);host.append(card);
+        });
+      } catch(e){msg.textContent=e.message||"No se pudieron cargar los pedidos.";}
+    }
+    document.getElementById("admin-refresh").addEventListener("click",refreshAdminOrders);
+    document.getElementById("admin-panel").addEventListener("toggle",()=>{});
+    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at)refreshAdminOrders();});
+    adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
+
     // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
     async function loadIgdbCovers() {
       const pending = GAMES.filter(g => (g.cover || "").includes("placehold.co"));
