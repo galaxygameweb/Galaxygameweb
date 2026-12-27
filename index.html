@@ -567,6 +567,24 @@
     <button id="mercadopago-checkout" class="primary-btn" type="button" style="width:100%;margin-bottom:10px">Pagar con tarjeta · Mercado Pago</button>
     <a id="whatsapp-checkout" class="primary-btn" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
   </aside>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+  <dialog id="auth-dialog" class="auth-dialog">
+    <form id="auth-form" class="auth-card">
+      <button type="button" id="close-auth" class="close-btn" aria-label="Cerrar">✕</button>
+      <h2>Mi cuenta Galaxy Game</h2>
+      <p class="review-note" style="margin:0">Registrate con tu email para iniciar sesión y dejar tu opinión.</p>
+      <div class="auth-tabs">
+        <button type="button" id="auth-tab-signup" class="active">Crear cuenta</button>
+        <button type="button" id="auth-tab-login">Iniciar sesión</button>
+      </div>
+      <label id="auth-name-wrap">Nombre<input id="auth-name" maxlength="40" autocomplete="name" placeholder="Tu nombre" /></label>
+      <label>Email<input id="auth-email" type="email" autocomplete="email" required placeholder="tu@email.com" /></label>
+      <label>Contraseña<input id="auth-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo 8 caracteres" /></label>
+      <button class="primary-btn" id="auth-submit" type="submit">Crear cuenta</button>
+      <button type="button" id="auth-logout" class="cart-btn hidden">Cerrar sesión</button>
+      <p id="auth-message" class="auth-message"></p>
+    </form>
+  </dialog>
   <script>
     const WHATSAPP_NUMBER = "5492615440725";
     const TARGET_PROFIT_FACTOR = 1.30;
