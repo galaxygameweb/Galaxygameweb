@@ -241,6 +241,93 @@
     .footer-whatsapp { display:inline-block; padding:11px 16px; color:#fff; background:#168c54; border-radius:999px; text-decoration:none; font-weight:800; font-size:13px; }
     @media(min-width:700px) { .main-nav { grid-template-columns:repeat(6,minmax(0,1fr)); } .quick-links { justify-content:center; } .quick-links a { flex:0 1 130px; } .info-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 
+
+    /* Galaxy Game — rediseño visual inspirado en la referencia */
+    :root { --purple:#9657f6; --purple-light:#b58aff; --orange:#ff9b43; --bg:#0b0811; --surface:#15121c; }
+    body { background:radial-gradient(ellipse at 50% 14%,#28123d 0,#100b1a 38%,#09080d 78%); color:#f7f4fb; }
+    .topbar { position:sticky; top:0; z-index:50; min-height:72px; padding:12px 18px; background:rgba(8,7,11,.94); border-bottom:1px solid #282131; backdrop-filter:blur(14px); }
+    .brand { font-size:22px; letter-spacing:-.8px; font-weight:950; }
+    .brand span,.footer-brand span { color:#a66cff; }
+    .menu-toggle,.icon-action,.cart-btn { border:1px solid #33283f; background:#17131e; border-radius:999px; min-height:44px; }
+    .main-nav { background:#111016; border:1px solid #30263b; border-radius:22px; padding:12px; box-shadow:0 20px 55px #000b; }
+    .main-nav a { display:flex; justify-content:flex-start; text-align:left; align-items:center; min-height:54px; padding:12px 15px; border:0; border-radius:13px; background:#17141d; font-size:14px; }
+    .quick-links { background:transparent; padding:13px 16px 0; }
+    .quick-links a { background:#100e14; border-color:#30253c; min-height:46px; display:grid; place-items:center; font-size:12px; letter-spacing:1px; }
+    .hero { padding:36px 20px 25px; border:0; background:linear-gradient(145deg,rgba(63,25,84,.72),rgba(17,10,27,.12)); }
+    .hero .badge { background:rgba(150,87,246,.13); border-color:#5d3d83; color:#c7a5ff; letter-spacing:1.3px; }
+    .hero h1 { max-width:680px; margin:16px 0 10px; font-size:clamp(34px,8vw,54px); line-height:1.03; letter-spacing:-1.8px; }
+    .hero p { max-width:560px; color:#bcb4c8; font-size:15px; line-height:1.55; }
+    .feature-banner { margin:8px 16px 20px; min-height:280px; border:1px solid #4a345f; border-radius:24px; overflow:hidden; background:#130e1d; box-shadow:0 18px 50px #0005; }
+    .feature-banner-content { padding:20px; }
+    .feature-kicker,.section-kicker { color:#a77aff; font-size:10px; font-weight:900; letter-spacing:2.5px; }
+    .feature-banner h2 { color:#fff; font-size:clamp(25px,6vw,38px); line-height:1.05; margin:9px 0; }
+    .feature-banner p { color:#c2b8cf; }
+    .trust-strip { margin:12px 16px 25px; padding:18px 8px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:#121019; border:1px solid #30263b; border-radius:17px; }
+    .trust-item { color:#9b93a6; font-size:10px; text-align:center; }
+    .trust-item strong { display:block; color:#fff; font-size:13px; margin-bottom:5px; }
+    .catalog-heading { margin-top:10px; padding:28px 20px 20px; background:linear-gradient(115deg,rgba(76,38,117,.66),rgba(25,13,40,.25)); }
+    .catalog-heading h1 { font-size:clamp(38px,9vw,54px); color:#a56cff; letter-spacing:-1.5px; }
+    .catalog-heading p { font-size:14px; }
+    .console-pills { padding:10px 16px 0; background:transparent; gap:9px; }
+    .console-pill { min-height:52px; background:#111016; border:1px solid #33283f; border-radius:13px; font-size:12px; letter-spacing:1px; }
+    .console-pill.active { background:#21152f; border-color:#9c67f2; box-shadow:0 0 18px #8c4bea25; }
+    .catalog-controls { background:transparent; padding:18px 16px; gap:16px; }
+    #search-input { min-height:58px; font-size:16px; border-radius:18px; padding:0 20px; }
+    .catalog-tabs { background:#15121b; border-color:#33283f; }
+    .catalog-tab.active { background:#2a1c3c; color:#fff; }
+    #catalog-sort { border-radius:14px; }
+    .catalog-result-line { font-size:12px; }
+    main { padding:0 16px 55px; }
+    .shelf { margin:25px 0 34px; }
+    .shelf h2 { color:#fff; font-size:25px; letter-spacing:-.6px; }
+    .shelf-card { flex-basis: min(44vw,190px); width:min(44vw,190px); background:#111016; border-color:#33283f; border-radius:16px; }
+    .shelf-card-body { padding:11px; }
+    .shelf-card-title { font-size:14px; }
+    .catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    .catalog-grid .card { border-radius:16px; overflow:hidden; box-shadow:0 8px 25px #0004; }
+    .catalog-grid .card img { aspect-ratio:3/4; }
+    .steps-section { margin:34px 0; padding:22px 16px; background:#121019; border:1px solid #30263b; border-radius:20px; }
+    .steps-section h2 { color:#fff; font-size:24px; }
+    .step-mini { color:#a9a1b4; }
+    .step-mini b { color:#a77aff; }
+    .home-plus,.home-assurance { margin:34px 0; }
+    .home-plus h2,.home-assurance h2 { color:#fff; font-size:29px; letter-spacing:-.8px; margin:8px 0; }
+    .home-plus h2 span,.home-assurance h2 span { color:#a56cff; }
+    .section-subtitle { color:#aaa2b2; font-size:14px; margin:0 0 17px; }
+    .plus-levels { display:grid; gap:13px; }
+    .plus-level { display:grid; grid-template-columns:34% 1fr; overflow:hidden; border:1px solid #3a2b4a; border-radius:17px; background:#111016; }
+    .plus-level.featured { border-color:#a47a24; box-shadow:0 0 24px #a47a2418; }
+    .plus-art { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-height:150px; color:#f5bd27; font-size:60px; font-weight:900; background:linear-gradient(145deg,#fff,#dedbe4); text-shadow:0 3px 0 #a77b12; }
+    .plus-art.extra { background:linear-gradient(145deg,#ffe32d,#e4a900); color:#fff; }
+    .plus-art.deluxe { background:linear-gradient(145deg,#37333d,#17151b); color:#f3bd23; }
+    .plus-art small { color:#18131d; font-size:8px; letter-spacing:1.5px; text-shadow:none; }
+    .plus-art.deluxe small { color:#fff; }
+    .plus-copy { padding:14px 12px; align-self:center; }
+    .plus-copy>small { color:#a77aff; font-size:9px; letter-spacing:2px; font-weight:900; }
+    .plus-copy h3 { margin:6px 0 7px; font-size:17px; }
+    .plus-copy p { margin:0 0 13px; color:#a9a1b1; font-size:12px; line-height:1.4; }
+    .plus-copy a { color:#c8a7ff; font-size:11px; font-weight:900; text-decoration:none; }
+    .home-assurance { padding:22px 18px; background:#121019; border:1px solid #33283f; border-radius:20px; }
+    .assurance-grid { display:grid; gap:10px; margin:18px 0; }
+    .assurance-grid>div { padding:13px; border:1px solid #30263b; border-radius:13px; background:#17131e; }
+    .assurance-grid b { display:block; color:#a77aff; font-size:11px; margin-bottom:7px; }
+    .assurance-grid strong { color:#fff; font-size:14px; }
+    .assurance-grid p { margin:5px 0 0; color:#a9a1b1; font-size:12px; }
+    .assurance-cta { display:inline-block; background:#8e52e8; color:#fff; text-decoration:none; padding:13px 17px; border-radius:999px; font-size:13px; font-weight:900; }
+    .info-page { background:linear-gradient(150deg,#20112f,#0d0b12 70%); }
+    .info-grid { gap:13px; }
+    .info-tile { border-radius:17px; background:#15121c; }
+    .info-cta { background:#9256ed; color:#fff; border-radius:999px; }
+    .site-footer { background:#08070c; }
+    @media(min-width:700px) {
+      .hero,.catalog-heading,.catalog-controls,.console-pills { padding-left:max(24px,calc((100vw - 1100px)/2)); padding-right:max(24px,calc((100vw - 1100px)/2)); }
+      main { max-width:1160px; margin:auto; }
+      .plus-levels { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .plus-level { grid-template-columns:1fr; }
+      .plus-art { min-height:170px; }
+      .assurance-grid { grid-template-columns:repeat(3,1fr); }
+    }
+    @media(max-width:390px) { .plus-level { grid-template-columns:31% 1fr; } .plus-copy { padding:10px; } .plus-copy h3 { font-size:15px; } .plus-art { font-size:48px; } }
   </style>
 </head>
 <body>
@@ -312,6 +399,21 @@
     <section class="shelf" aria-label="Ofertas de juegos">
       <h2>Ofertas para aprovechar</h2>
       <div id="under-15k-carousel" class="shelf-track"></div>
+    </section>
+    <section class="home-plus home-only">
+      <div class="section-kicker">MEMBRESÍAS</div>
+      <h2>PS Plus <span>— 3 niveles</span></h2>
+      <p class="section-subtitle">Essential, Extra y Deluxe para PS4 y PS5.</p>
+      <div class="plus-levels">
+        <article class="plus-level"><div class="plus-art essential">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>PLAN BÁSICO</small><h3>PS Plus Essential</h3><p>Multijugador online y beneficios mensuales.</p><a href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20PS%20Plus%20Essential" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article>
+        <article class="plus-level featured"><div class="plus-art extra">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>MÁS CONTENIDO</small><h3>PS Plus Extra</h3><p>Todo lo de Essential y acceso al catálogo de juegos.</p><a href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20PS%20Plus%20Extra" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article>
+        <article class="plus-level"><div class="plus-art deluxe">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>PLAN COMPLETO</small><h3>PS Plus Deluxe</h3><p>Beneficios Extra y catálogo de clásicos seleccionados.</p><a href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20PS%20Plus%20Deluxe" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article>
+      </div>
+    </section>
+    <section class="home-assurance home-only">
+      <div class="section-kicker">GALAXY GAME</div><h2>Comprá tranquilo. <span>Te acompañamos.</span></h2>
+      <div class="assurance-grid"><div><b>01</b><strong>Garantía incluida</strong><p>Respaldo para tu compra digital.</p></div><div><b>02</b><strong>Ayuda en la instalación</strong><p>Te guiamos para empezar a jugar.</p></div><div><b>03</b><strong>Soporte posventa</strong><p>Estamos disponibles por WhatsApp.</p></div></div>
+      <a href="https://wa.me/5492615440725" target="_blank" rel="noopener" class="assurance-cta">Hablar con Galaxy Game ↗</a>
     </section>
     <section class="steps-section">
       <h2>De elegir a jugar en 3 pasos</h2>
@@ -912,6 +1014,7 @@
       });
       document.querySelectorAll(".shelf").forEach(el => el.style.display = isHome ? "" : "none");
       document.querySelector(".steps-section").style.display = isHome ? "" : "none";
+      document.querySelectorAll(".home-only").forEach(el => el.style.display = isHome ? "" : "none");
       document.getElementById("catalog-heading").style.display = isCatalog || isHome ? "" : "none";
       document.getElementById("platform-filters").style.display = isCatalog || isHome ? "flex" : "none";
       document.querySelector(".catalog-controls").style.display = isCatalog || isHome ? "" : "none";
@@ -933,7 +1036,7 @@
       if (isInfo) {
         const info = document.getElementById("info-page");
         if (route === "plus") {
-          info.innerHTML = `<span class="catalog-eyebrow">MEMBRESÍAS PLAYSTATION</span><h1>PlayStation Plus</h1><p>Consultá por membresías PS Plus para tu consola. Te confirmamos disponibilidad, duración y precio actualizado antes de pagar.</p><div class="info-grid"><div class="info-tile"><strong>Essential</strong><p>Multijugador online y beneficios esenciales de PlayStation Plus.</p></div><div class="info-tile"><strong>Extra</strong><p>Todo lo de Essential y acceso al catálogo de juegos.</p></div><div class="info-tile"><strong>Deluxe</strong><p>Beneficios ampliados y catálogo de clásicos según disponibilidad.</p></div></div><a class="info-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20por%20PS%20Plus" target="_blank" rel="noopener">Consultar PS Plus por WhatsApp</a>`;
+          info.innerHTML = `<span class="catalog-eyebrow">MEMBRESÍAS PLAYSTATION</span><h1>PS Plus <span style="color:#fff">— 3 niveles</span></h1><p>Elegí el plan que buscás. Consultanos por duración, disponibilidad y precio actualizado antes de pagar.</p><div class="plus-levels"><article class="plus-level"><div class="plus-art essential">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>PLAN BÁSICO</small><h3>PS Plus Essential</h3><p>Multijugador online y beneficios mensuales.</p><a href="https://wa.me/5492615440725?text=Quiero%20consultar%20PS%20Plus%20Essential" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article><article class="plus-level featured"><div class="plus-art extra">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>MÁS CONTENIDO</small><h3>PS Plus Extra</h3><p>Todo lo de Essential y acceso al catálogo de juegos.</p><a href="https://wa.me/5492615440725?text=Quiero%20consultar%20PS%20Plus%20Extra" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article><article class="plus-level"><div class="plus-art deluxe">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>PLAN COMPLETO</small><h3>PS Plus Deluxe</h3><p>Beneficios Extra y catálogo de clásicos seleccionados.</p><a href="https://wa.me/5492615440725?text=Quiero%20consultar%20PS%20Plus%20Deluxe" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article></div>`;
         } else {
           info.innerHTML = `<span class="catalog-eyebrow">ESTAMOS PARA AYUDARTE</span><h1>Ayuda y preguntas frecuentes</h1><div class="info-grid"><div class="info-tile"><strong>¿Cómo compro?</strong><p>Elegí un juego, seleccioná PS4 o PS5 y cuenta Primaria o Secundaria. Agregalo al carrito y elegí el medio de pago.</p></div><div class="info-tile"><strong>¿Cuál es la diferencia?</strong><p>Primaria: jugás desde tu usuario personal. Secundaria: jugás desde la cuenta entregada y necesitás conexión.</p></div><div class="info-tile"><strong>¿Cómo recibo?</strong><p>Después de confirmar el pago, coordinamos la entrega digital y te asistimos con la instalación.</p></div><div class="info-tile"><strong>¿Qué pagos aceptan?</strong><p>Transferencia y tarjeta mediante Mercado Pago, según las opciones habilitadas en el checkout.</p></div><div class="info-tile"><strong>¿Tengo garantía?</strong><p>Galaxy Game incluye garantía y soporte para ayudarte con la instalación y posventa.</p></div><div class="info-tile"><strong>¿Necesitás asistencia?</strong><p>Escribinos y te ayudamos a elegir el juego y la modalidad correcta.</p></div></div><a class="info-cta" href="https://wa.me/5492615440725" target="_blank" rel="noopener">Hablar con soporte</a>`;
         }
