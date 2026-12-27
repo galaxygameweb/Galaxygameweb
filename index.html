@@ -66,13 +66,23 @@
     .account-cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .account-card { width:100%; min-width:0; text-align:left; padding:18px; border-radius:16px; border:1px solid #3a3a43; background:#1b1b22; color:var(--text); display:grid; gap:13px; cursor:pointer; transition:border-color .15s,background .15s; }
     .account-card.selected { border-color:var(--gold); background:rgba(212,175,55,.09); box-shadow:0 0 0 2px rgba(212,175,55,.12); }
+    .account-card { padding:18px 18px 0; gap:13px; overflow:hidden; }
+    .account-top .tag { background:linear-gradient(110deg,#b58a24,#f0d77a); color:#17130a; }
+    .account-top .economy-tag { background:#29251a; color:#e5bd43; border:1px solid #9c7922; }
+    .account-perks { list-style:none; padding:0; }
+    .account-perks li { position:relative; padding-left:24px; }
+    .account-perks li::before { content:"✓"; position:absolute; left:0; color:#28c879; font-weight:900; }
+    .delivery-strip { margin:0 -18px; padding:13px 18px; display:grid; gap:5px; background:rgba(32,190,105,.13); border-top:1px solid rgba(40,200,121,.25); border-bottom:1px solid rgba(40,200,121,.2); }
+    .delivery-strip strong { color:#28c879; font-size:13px; letter-spacing:.7px; }
+    .delivery-strip span { color:#bfc9c3; font-size:13px; }
     .account-card:disabled { opacity:.4; cursor:not-allowed; }
     .account-top,.drawer-header,.total-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .account-top strong { font-size:20px; }
     .tag { font-size:10px; font-weight:800; padding:5px 9px; border-radius:999px; background:var(--gold); color:#0b0b0d; white-space:nowrap; }
     .account-perks { margin:0; padding-left:18px; font-size:14px; color:#dedee3; display:grid; gap:9px; line-height:1.4; }
     .account-perks li::marker { color:#25c875; }
-    .account-price-footer { margin:0 -18px -18px; padding:14px 18px; background:#25252d; border-radius:0 0 15px 15px; text-align:center; }
+    .account-price-footer { margin:0 -18px; padding:14px 18px 17px; background:#25252d; border-radius:0 0 15px 15px; text-align:center; }
+    .account-price-footer .transfer-label { margin-bottom:6px; }
     .account-price-footer .price-line { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; }
     .price-line s { color:#8b8b94; font-size:13px; }
     .price-line strong { color:var(--gold); font-size:21px; }
@@ -92,9 +102,10 @@
       .console-grid { gap:6px; }
       .console-btn { min-height:56px; font-size:14px; padding:10px 5px; }
       .account-cards { grid-template-columns:1fr; }
-      .account-card { padding:15px; gap:11px; }
+      .account-card { padding:15px 15px 0; gap:11px; }
       .account-top strong { font-size:18px; }
-      .account-price-footer { margin:0 -15px -15px; padding:12px 15px; }
+      .delivery-strip { margin:0 -15px; padding:12px 15px; }
+      .account-price-footer { margin:0 -15px; padding:12px 15px 14px; }
     }
     .drawer { position:fixed; inset:0 0 0 auto; width:min(380px,100vw); background:var(--surface); border-left:1px solid var(--gold); z-index:30; display:flex; flex-direction:column; padding:16px; }
     .hidden { display:none !important; }
@@ -164,18 +175,20 @@
           <button type="button" class="account-card" data-mode="primaria">
             <div class="account-top"><strong>👑 Primaria</strong><span class="tag">TU CUENTA</span></div>
             <ul class="account-perks">
-              <li>Jugás en tu perfil personal</li>
+              <li>Jugás dentro de tu cuenta personal</li>
               <li>No necesitás internet para abrir el juego</li>
             </ul>
-            <div class="account-price-footer"><div class="transfer-label">▣ PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div></div>
+            <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong><span>Lo comprás ahora y te llega al toque</span></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><strong id="card-p-now"></strong></div></div>
           </button>
           <button type="button" class="account-card" data-mode="secundaria">
-            <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag">MÁS ECONÓMICA</span></div>
+            <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag economy-tag">MÁS ECONÓMICA</span></div>
             <ul class="account-perks">
-              <li>Requiere conexión a internet</li>
-              <li>Juego completo igual que Primaria</li>
+              <li>Necesitás conexión a internet</li>
+              <li>Más económica, jugás desde nuestra cuenta</li>
             </ul>
-            <div class="account-price-footer"><div class="transfer-label">▣ PRECIO POR TRANSFERENCIA</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div></div>
+            <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong><span>Recibís los datos después de confirmar el pago</span></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><div class="price-line"><strong id="card-s-now"></strong></div></div>
           </button>
         </div>
       </div>
@@ -487,10 +500,8 @@
 
       pCard.disabled = !pr;
       sCard.disabled = !se;
-      document.getElementById("card-p-before").textContent = pr && pr.hasPromo ? fmt(pr.before) : "";
-      document.getElementById("card-p-now").textContent = pr ? `Transferencia ${fmt(pr.now)}` : "No disp.";
-      document.getElementById("card-s-before").textContent = se ? `3 cuotas ${fmt(se.before)}` : "";
-      document.getElementById("card-s-now").textContent = se ? `Transferencia ${fmt(se.now)}` : "No disp.";
+      document.getElementById("card-p-now").textContent = pr ? fmt(pr.now) : "No disp.";
+      document.getElementById("card-s-now").textContent = se ? fmt(se.now) : "No disp.";
       document.getElementById("pdp-primary-price").textContent = pr ? fmt(pr.now) : "No disponible";
       document.getElementById("pdp-secondary-price").textContent = se ? fmt(se.now) : "No disponible";
 
