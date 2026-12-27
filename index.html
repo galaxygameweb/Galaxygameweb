@@ -204,6 +204,11 @@
     .catalog-grid .card-price-row strong { color:#fff; font-size:clamp(13px,3.5vw,17px); white-space:nowrap; }
     @media(max-width:420px) { .catalog-tab { min-width:76px; padding:11px 13px; } #catalog-sort { max-width:122px; } .catalog-grid { gap:10px; } .catalog-grid .card-body { padding:10px 8px; } .catalog-console-icon { font-size:40px; } }
 
+
+    .console-pills { display:flex; gap:8px; padding:12px 16px 0; background:#09090d; }
+    .console-pill { flex:1; min-height:43px; border:1px solid #352a45; border-radius:12px; background:#17141e; color:#aaa2b5; font-size:11px; font-weight:850; cursor:pointer; }
+    .console-pill.active { border-color:#9c67f2; color:#fff; background:rgba(142,83,230,.2); box-shadow:0 0 0 2px rgba(142,83,230,.1); }
+
   </style>
 </head>
 <body>
@@ -237,6 +242,11 @@
     <div class="catalog-heading-copy"><span class="catalog-eyebrow">JUEGOS DIGITALES</span><h1 id="catalog-platform-title">Todos los juegos</h1><p id="catalog-platform-subtitle">Cuentas originales · Elegí tu consola</p></div>
     <div class="catalog-console-icon" aria-hidden="true">🎮</div>
   </section>
+  <div class="console-pills" id="platform-filters" aria-label="Elegir consola">
+    <button class="console-pill" data-platform="PS4" type="button">PlayStation 4</button>
+    <button class="console-pill" data-platform="PS5" type="button">PlayStation 5</button>
+    <button class="console-pill active" data-platform="ALL" type="button">Todos</button>
+  </div>
   <section class="controls catalog-controls">
     <input id="search-input" type="search" placeholder="⌕  Buscar tu próximo juego..." />
     <div class="catalog-toolbar">
@@ -831,7 +841,7 @@
       renderCart();
     };
 
-    document.querySelectorAll("#platform-filters .filter").forEach((b) => {
+    document.querySelectorAll("#platform-filters .console-pill").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#platform-filters .filter").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
