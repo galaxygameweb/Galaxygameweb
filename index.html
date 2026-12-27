@@ -508,6 +508,12 @@
       .review-layout { grid-template-columns:1fr 1fr; }
     }
 
+    /* Al abrir la ficha de un juego, ocultar la navegación completa para dar protagonismo al producto. */
+    body:has(#product-modal[open]) .topbar,
+    body:has(#product-modal[open]) .quick-links {
+      display:none !important;
+    }
+
     @media (min-width: 900px) {
       .topbar { display:flex; flex-wrap:nowrap; align-items:center; gap:22px; padding:12px max(24px,calc((100vw - 1240px)/2)); }
       .brand { flex:0 0 auto; }
