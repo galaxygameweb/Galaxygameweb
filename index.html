@@ -209,14 +209,61 @@
     .console-pill { flex:1; min-height:43px; border:1px solid #352a45; border-radius:12px; background:#17141e; color:#aaa2b5; font-size:11px; font-weight:850; cursor:pointer; }
     .console-pill.active { border-color:#9c67f2; color:#fff; background:rgba(142,83,230,.2); box-shadow:0 0 0 2px rgba(142,83,230,.1); }
 
+
+    /* Navegación completa y páginas internas */
+    .topbar { flex-wrap:wrap; gap:10px; }
+    .brand { color:#fff; text-decoration:none; font-size:18px; }
+    .topbar-actions { display:flex; align-items:center; gap:8px; }
+    .menu-toggle,.icon-action { min-height:40px; border:1px solid rgba(164,119,245,.35); border-radius:999px; background:#17131f; color:#eee; padding:8px 13px; cursor:pointer; font-weight:800; }
+    .icon-action { width:40px; padding:0; font-size:23px; }
+    .main-nav { order:3; flex:0 0 100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:8px 0 2px; }
+    .main-nav.hidden { display:none; }
+    .main-nav a,.quick-links a { color:#e9e2f3; text-decoration:none; border:1px solid rgba(164,119,245,.25); border-radius:11px; background:#17131f; padding:11px 9px; text-align:center; font-size:12px; font-weight:800; }
+    .main-nav a.active,.quick-links a:active { border-color:#a879ff; color:#c7a5ff; background:rgba(142,83,230,.15); }
+    .quick-links { display:flex; gap:8px; overflow-x:auto; padding:12px 16px 0; background:#0c0911; }
+    .quick-links a { flex:1 0 auto; min-width:60px; padding:9px 13px; }
+    .info-page { padding:26px 18px 38px; background:linear-gradient(150deg,#20112f,#0d0b12 70%); }
+    .info-page.hidden { display:none; }
+    .info-page h1 { color:#b68cff; font-size:clamp(30px,7vw,42px); margin:5px 0 8px; }
+    .info-page h2 { color:#fff; margin:25px 0 10px; }
+    .info-page p { color:#c4bdce; line-height:1.6; }
+    .info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0; }
+    .info-tile { background:#17131f; border:1px solid rgba(164,119,245,.25); border-radius:15px; padding:15px; }
+    .info-tile strong { display:block; color:#fff; margin-bottom:7px; }
+    .info-tile p { margin:0; font-size:13px; }
+    .info-cta { display:inline-block; text-decoration:none; color:#180f23; background:#b68cff; border-radius:12px; padding:13px 18px; font-weight:900; margin-top:10px; }
+    .site-footer { padding:28px 18px 35px; background:#08070c; border-top:1px solid rgba(164,119,245,.22); text-align:center; }
+    .footer-brand { color:#fff; font-weight:950; letter-spacing:2px; }
+    .footer-brand span { color:#b68cff; }
+    .site-footer p,.site-footer small { color:#898293; font-size:12px; }
+    .footer-links { display:flex; flex-wrap:wrap; justify-content:center; gap:9px 15px; margin:18px 0; }
+    .footer-links a { color:#c5b5df; text-decoration:none; font-size:12px; }
+    .footer-whatsapp { display:inline-block; padding:11px 16px; color:#fff; background:#168c54; border-radius:999px; text-decoration:none; font-weight:800; font-size:13px; }
+    @media(min-width:700px) { .main-nav { grid-template-columns:repeat(6,minmax(0,1fr)); } .quick-links { justify-content:center; } .quick-links a { flex:0 1 130px; } .info-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">GALAXY <span>GAME</span></div>
-    <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
+    <a class="brand" href="#inicio" aria-label="Galaxy Game inicio">GALAXY <span>GAME</span></a>
+    <div class="topbar-actions">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menú</span></button>
+      <button id="open-search" class="icon-action" type="button" aria-label="Buscar juegos">⌕</button>
+      <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
+    </div>
+    <nav id="main-nav" class="main-nav hidden" aria-label="Navegación principal">
+      <a href="#inicio" data-route="home">Inicio</a>
+      <a href="#ps4" data-route="ps4">Juegos PS4</a>
+      <a href="#ps5" data-route="ps5">Juegos PS5</a>
+      <a href="#ofertas" data-route="offers">Ofertas</a>
+      <a href="#ps-plus" data-route="plus">PS Plus</a>
+      <a href="#ayuda" data-route="help">Ayuda</a>
+    </nav>
   </header>
 
+  <div class="quick-links" aria-label="Accesos rápidos">
+    <a href="#ps4">PS4</a><a href="#ps5">PS5</a><a href="#ofertas">Ofertas</a><a href="#ps-plus">PS Plus</a><a href="#ayuda">Ayuda</a>
+  </div>
   <section class="hero">
     <span class="badge">✦ GALAXY GAME · TIENDA DIGITAL</span>
     <h1>Tu próximo juego empieza acá.</h1>
@@ -238,6 +285,7 @@
     <div class="trust-item"><strong>Con garantía</strong>Soporte incluido</div>
   </div>
 
+  <section id="info-page" class="info-page hidden" aria-live="polite"></section>
   <section class="catalog-heading" id="catalog-heading">
     <div class="catalog-heading-copy"><span class="catalog-eyebrow">JUEGOS DIGITALES</span><h1 id="catalog-platform-title">Todos los juegos</h1><p id="catalog-platform-subtitle">Cuentas originales · Elegí tu consola</p></div>
     <div class="catalog-console-icon" aria-hidden="true">🎮</div>
@@ -277,6 +325,13 @@
     <p style="margin:22px 0 0;color:#888;font-size:11px;text-align:center">Información y carátulas de videojuegos: IGDB.com</p>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-brand">GALAXY <span>GAME</span></div>
+    <p>Juegos digitales para PlayStation 4 y PlayStation 5.</p>
+    <div class="footer-links"><a href="#inicio">Inicio</a><a href="#ps4">PS4</a><a href="#ps5">PS5</a><a href="#ofertas">Ofertas</a><a href="#ps-plus">PS Plus</a><a href="#ayuda">Ayuda</a></div>
+    <a class="footer-whatsapp" href="https://wa.me/5492615440725" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    <small>© Galaxy Game · Todos los derechos reservados</small>
+  </footer>
   <dialog id="product-modal" class="modal">
     <div class="modal-card">
       <button class="close-btn" id="close-modal" type="button" aria-label="Cerrar">✕</button>
@@ -539,7 +594,8 @@
         const plats = Object.keys(g.variants || {});
         const hasPlatform = platformFilter === "ALL" || plats.includes(platformFilter);
         const matchesSearch = g.title.toLowerCase().includes(search.toLowerCase());
-        const hasOffer = plats.some(platform => Object.values(g.variants[platform] || {}).some(cost => Number(cost) > 0));
+        const lowest = plats.flatMap(platform => Object.values(g.variants[platform] || {}).map(cost => calc(Number(cost), g).now)).filter(Number.isFinite);
+        const hasOffer = lowest.length && Math.min(...lowest) < 15000;
         return hasPlatform && matchesSearch && (catalogFilter !== "OFFERS" || hasOffer);
       });
       const cheapest = (g) => {
@@ -841,6 +897,72 @@
       renderCart();
     };
 
+
+    const routeSections = ["hero","feature-banner","trust-strip","most-requested-carousel","under-15k-carousel","steps-section"];
+    function setRoute(route) {
+      const isHome = route === "home";
+      const isCatalog = ["ps4","ps5","offers"].includes(route);
+      const isInfo = ["plus","help"].includes(route);
+      routeSections.forEach(key => {
+        const el = key === "most-requested-carousel" || key === "under-15k-carousel" ? document.getElementById(key) : document.querySelector(key.startsWith("hero") || key==="feature-banner" || key==="trust-strip" ? "."+key : "."+key);
+        if (el) {
+          const section = el.classList && el.classList.contains("shelf") ? el : el;
+          section.style.display = isHome ? "" : "none";
+        }
+      });
+      document.querySelectorAll(".shelf").forEach(el => el.style.display = isHome ? "" : "none");
+      document.querySelector(".steps-section").style.display = isHome ? "" : "none";
+      document.getElementById("catalog-heading").style.display = isCatalog || isHome ? "" : "none";
+      document.getElementById("platform-filters").style.display = isCatalog || isHome ? "flex" : "none";
+      document.querySelector(".catalog-controls").style.display = isCatalog || isHome ? "" : "none";
+      document.getElementById("catalog-grid").style.display = isCatalog || isHome ? "grid" : "none";
+      document.getElementById("info-page").classList.toggle("hidden", !isInfo);
+      document.getElementById("info-page").innerHTML = "";
+      catalogFilter = route === "offers" ? "OFFERS" : "ALL";
+      platformFilter = route === "ps4" ? "PS4" : route === "ps5" ? "PS5" : "ALL";
+      document.querySelectorAll("#platform-filters .console-pill").forEach(b => b.classList.toggle("active", b.dataset.platform === platformFilter));
+      document.querySelectorAll("#catalog-tabs .catalog-tab").forEach(b => b.classList.toggle("active", b.dataset.catalogFilter === catalogFilter));
+      if (route === "ps4" || route === "ps5") {
+        document.getElementById("catalog-platform-title").textContent = route.toUpperCase();
+        document.getElementById("catalog-platform-subtitle").textContent = route === "ps4" ? "Cuentas digitales · Tu PlayStation 4" : "Cuentas digitales · Tu PlayStation 5";
+      }
+      if (route === "offers") {
+        document.getElementById("catalog-platform-title").textContent = "Ofertas";
+        document.getElementById("catalog-platform-subtitle").textContent = "Juegos seleccionados por precio · PS4 y PS5";
+      }
+      if (isInfo) {
+        const info = document.getElementById("info-page");
+        if (route === "plus") {
+          info.innerHTML = `<span class="catalog-eyebrow">MEMBRESÍAS PLAYSTATION</span><h1>PlayStation Plus</h1><p>Consultá por membresías PS Plus para tu consola. Te confirmamos disponibilidad, duración y precio actualizado antes de pagar.</p><div class="info-grid"><div class="info-tile"><strong>Essential</strong><p>Multijugador online y beneficios esenciales de PlayStation Plus.</p></div><div class="info-tile"><strong>Extra</strong><p>Todo lo de Essential y acceso al catálogo de juegos.</p></div><div class="info-tile"><strong>Deluxe</strong><p>Beneficios ampliados y catálogo de clásicos según disponibilidad.</p></div></div><a class="info-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20por%20PS%20Plus" target="_blank" rel="noopener">Consultar PS Plus por WhatsApp</a>`;
+        } else {
+          info.innerHTML = `<span class="catalog-eyebrow">ESTAMOS PARA AYUDARTE</span><h1>Ayuda y preguntas frecuentes</h1><div class="info-grid"><div class="info-tile"><strong>¿Cómo compro?</strong><p>Elegí un juego, seleccioná PS4 o PS5 y cuenta Primaria o Secundaria. Agregalo al carrito y elegí el medio de pago.</p></div><div class="info-tile"><strong>¿Cuál es la diferencia?</strong><p>Primaria: jugás desde tu usuario personal. Secundaria: jugás desde la cuenta entregada y necesitás conexión.</p></div><div class="info-tile"><strong>¿Cómo recibo?</strong><p>Después de confirmar el pago, coordinamos la entrega digital y te asistimos con la instalación.</p></div><div class="info-tile"><strong>¿Qué pagos aceptan?</strong><p>Transferencia y tarjeta mediante Mercado Pago, según las opciones habilitadas en el checkout.</p></div><div class="info-tile"><strong>¿Tengo garantía?</strong><p>Galaxy Game incluye garantía y soporte para ayudarte con la instalación y posventa.</p></div><div class="info-tile"><strong>¿Necesitás asistencia?</strong><p>Escribinos y te ayudamos a elegir el juego y la modalidad correcta.</p></div></div><a class="info-cta" href="https://wa.me/5492615440725" target="_blank" rel="noopener">Hablar con soporte</a>`;
+        }
+      }
+      document.querySelectorAll("[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === route));
+      renderCatalog();
+      document.getElementById("main-nav").classList.add("hidden");
+      document.getElementById("menu-toggle").setAttribute("aria-expanded","false");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function routeFromHash() {
+      const key = (location.hash || "#inicio").replace("#","");
+      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ofertas:"offers","ps-plus":"plus",ayuda:"help"};
+      setRoute(map[key] || "home");
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+      if (a.hash) setTimeout(routeFromHash,0);
+    }));
+    window.addEventListener("hashchange", routeFromHash);
+    document.getElementById("menu-toggle").onclick = () => {
+      const nav = document.getElementById("main-nav");
+      const open = nav.classList.toggle("hidden") === false;
+      document.getElementById("menu-toggle").setAttribute("aria-expanded",String(open));
+    };
+    document.getElementById("open-search").onclick = () => {
+      location.hash = "#ps4";
+      setTimeout(() => { const input=document.getElementById("search-input"); input.focus(); input.scrollIntoView({behavior:"smooth",block:"center"}); },80);
+    };
+
     document.querySelectorAll("#platform-filters .console-pill").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#platform-filters .console-pill").forEach((x) => x.classList.remove("active"));
@@ -875,6 +997,7 @@
     renderFeaturedCarousels();
     renderCatalog();
     renderCart();
+    routeFromHash();
 
     // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
     async function loadIgdbCovers() {
