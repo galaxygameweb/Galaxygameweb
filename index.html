@@ -2698,7 +2698,7 @@
         <hr style="border-color:rgba(212,175,55,.25);width:100%;margin:18px 0">
         <h3>Editar portadas de juegos</h3>
         <p class="checkout-muted">Elegí el juego, la consola y una imagen JPG, PNG o WEBP desde tu celular o computadora. La nueva portada se verá en toda la tienda.</p>
-        <div id="admin-covers-list"></div>
+        <input id="admin-covers-search" type="search" placeholder="Buscar juego por nombre..." aria-label="Buscar juego para cambiar su portada" style="width:100%;padding:12px;margin:8px 0 12px;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px;box-sizing:border-box"><div id="admin-covers-list"></div>
         <p id="admin-covers-message" class="checkout-message" aria-live="polite"></p>
         <hr style="border-color:rgba(153,105,255,.25);width:100%;margin:18px 0">
         <h3>Editar precios del catálogo</h3>
@@ -3700,7 +3700,9 @@
       const host=document.getElementById("admin-covers-list"),msg=document.getElementById("admin-covers-message");
       if(!host||!msg)return;
       host.replaceChildren();
-      GAMES.forEach(game=>{
+      const search=(document.getElementById("admin-covers-search")?.value||"").trim().toLocaleLowerCase("es");
+      const filteredGames=GAMES.filter(game=>!search||game.title.toLocaleLowerCase("es").includes(search));
+      filteredGames.forEach(game=>{
         const card=document.createElement("article");card.className="customer-order-card";card.style.margin="10px 0";
         const heading=document.createElement("strong");heading.textContent=game.title;
         const controls=document.createElement("div");controls.style.cssText="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:10px 0;align-items:end";
@@ -3735,8 +3737,9 @@
         });
         controls.append(platformLabel,fileLabel);card.append(heading,controls,preview,save);host.append(card);
       });
-      msg.textContent="Elegí una imagen por juego y consola. Formatos JPG, PNG o WEBP · Máximo 5 MB.";
+      msg.textContent=search ? (filteredGames.length ? "Resultados: "+filteredGames.length+" juego(s)." : "No se encontraron juegos con ese nombre.") : "Mostrando "+filteredGames.length+" juegos. Elegí una imagen por juego y consola. Formatos JPG, PNG o WEBP · Máximo 5 MB.";
     }
+    document.getElementById("admin-covers-search").addEventListener("input",refreshAdminCovers);
     document.getElementById("admin-price-search").addEventListener("input",refreshAdminPrices);
     document.getElementById("admin-refresh").addEventListener("click",refreshAdminOrders);
     document.getElementById("admin-panel").addEventListener("toggle",()=>{});
