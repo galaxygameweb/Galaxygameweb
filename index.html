@@ -935,6 +935,96 @@
       box-shadow:0 5px 18px rgba(147,51,234,.65),0 2px 7px #000b !important;
     }
     @media(max-width:560px) { .brand-eagle { width:34px; height:28px; } .promo-badge { padding:7px 9px !important; font-size:12px !important; min-width:58px; } }
+    /* Hero de producto: composición visual inspirada en la referencia enviada. */
+    dialog#product-modal .pdp-header#pdp-hero {
+      position:relative !important;
+      isolation:isolate !important;
+      display:grid !important;
+      grid-template-columns:minmax(0, 43%) minmax(0, 1fr) !important;
+      align-items:center !important;
+      gap:clamp(12px,2.2vw,24px) !important;
+      min-height:clamp(320px,38vw,470px) !important;
+      padding:clamp(14px,2.4vw,24px) !important;
+      overflow:hidden !important;
+      background:#111018 !important;
+      border-radius:18px !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero .pdp-video-backdrop {
+      position:absolute !important;
+      z-index:0 !important;
+      inset:0 !important;
+      display:block !important;
+      overflow:hidden !important;
+      pointer-events:none !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero .pdp-video-backdrop.hidden { display:none !important; }
+    dialog#product-modal .pdp-header#pdp-hero .pdp-video-backdrop iframe {
+      position:absolute !important;
+      left:50% !important; top:50% !important;
+      width:150% !important; height:180% !important;
+      transform:translate(-50%,-50%) !important;
+      border:0 !important; pointer-events:none !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero .pdp-video-shade {
+      position:absolute !important; inset:0 !important; z-index:1 !important;
+      background:linear-gradient(90deg,rgba(5,5,9,.18),rgba(5,5,9,.48) 43%,rgba(5,5,9,.72)),linear-gradient(0deg,rgba(5,5,9,.4),rgba(5,5,9,.08)) !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-cover {
+      position:relative !important; z-index:2 !important;
+      display:block !important; width:100% !important; height:auto !important;
+      max-height:430px !important; aspect-ratio:3 / 4 !important;
+      object-fit:contain !important; background:rgba(5,5,8,.2) !important;
+      border:1px solid rgba(180,130,255,.45) !important;
+      border-radius:14px !important; box-shadow:0 10px 32px #0009 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-info {
+      position:relative !important; z-index:2 !important;
+      min-width:0 !important; padding:clamp(10px,2vw,20px) !important;
+      border-radius:14px !important; background:rgba(8,8,13,.48) !important;
+      backdrop-filter:blur(3px) !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero #modal-title {
+      font-size:clamp(22px,3.2vw,36px) !important; line-height:1.08 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero #pdp-synopsis {
+      font-size:clamp(12px,1.6vw,17px) !important; line-height:1.45 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero .pdp-price-row strong {
+      font-size:clamp(16px,2vw,23px) !important;
+    }
+    @media screen and (max-width:700px) {
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero {
+        grid-template-columns:minmax(0, 45%) minmax(0, 1fr) !important;
+        min-height:270px !important; gap:10px !important;
+        padding:12px 22px 12px 12px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-cover {
+        width:100% !important; max-height:300px !important;
+        aspect-ratio:3 / 4 !important; object-fit:contain !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-info {
+        padding:9px !important; background:rgba(8,8,13,.58) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero .pdp-kicker {
+        font-size:9px !important; line-height:1.25 !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero #modal-title {
+        font-size:clamp(19px,5vw,25px) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero #pdp-synopsis {
+        font-size:clamp(11px,3vw,14px) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero .pdp-price-row {
+        font-size:9px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero .pdp-price-row strong {
+        font-size:clamp(13px,3.6vw,18px) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero .pdp-video-backdrop iframe {
+        width:190% !important; height:190% !important;
+      }
+    }
+
     /* Ajuste fiel a la referencia Epicodes: portada grande y ficha en dos columnas. */
     @media screen and (max-width: 700px) {
       dialog#product-modal.mobile-product-modal .pdp-header {
