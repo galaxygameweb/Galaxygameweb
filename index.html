@@ -751,6 +751,70 @@
       #product-modal .product-sticky-actions > div { flex:1 0 100% !important; }
       #product-modal .product-sticky-actions button { flex:1 1 0 !important; min-width:0 !important; white-space:normal !important; }
     }
+
+    /* Diseño móvil real para la ficha del juego: panel casi a pantalla completa y contenido compacto. */
+    @media screen and (max-width: 700px) {
+      dialog#product-modal.mobile-product-modal[open] {
+        position: fixed !important; inset: 5px !important; width: auto !important;
+        max-width: none !important; height: auto !important; max-height: none !important;
+        margin: 0 !important; padding: 0 !important; border: 0 !important;
+        border-radius: 14px !important; overflow: hidden !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] > .modal-card {
+        display: flex !important; flex-direction: column !important; width: 100% !important;
+        height: calc(100dvh - 10px) !important; max-height: calc(100dvh - 10px) !important;
+        padding: 10px !important; gap: 9px !important; border-radius: 14px !important;
+        overflow-x: hidden !important; overflow-y: auto !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header {
+        grid-template-columns: 76px minmax(0,1fr) !important; gap: 9px !important;
+        padding: 0 25px 0 0 !important; align-items: start !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-cover {
+        width: 76px !important; height: 102px !important; max-height: 102px !important; object-fit: cover !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-kicker { font-size: 8px !important; letter-spacing: .5px !important; }
+      dialog#product-modal.mobile-product-modal #modal-title { font-size: 15px !important; line-height: 1.15 !important; margin: 2px 0 4px !important; }
+      dialog#product-modal.mobile-product-modal #pdp-synopsis { font-size: 10px !important; line-height: 1.25 !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-list { margin-top: 5px !important; padding-top: 5px !important; gap: 3px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row { font-size: 8px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row strong { font-size: 11px !important; }
+      dialog#product-modal.mobile-product-modal .step-block { gap: 5px !important; }
+      dialog#product-modal.mobile-product-modal .step-title { font-size: 10px !important; margin: 0 0 5px !important; }
+      dialog#product-modal.mobile-product-modal .checkout-muted { font-size: 10px !important; line-height: 1.25 !important; }
+      dialog#product-modal.mobile-product-modal .console-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 6px !important; }
+      dialog#product-modal.mobile-product-modal .console-grid button { min-height: 36px !important; padding: 7px !important; font-size: 11px !important; }
+      dialog#product-modal.mobile-product-modal .account-cards { grid-template-columns: minmax(0,1fr) !important; gap: 7px !important; }
+      dialog#product-modal.mobile-product-modal .account-card { padding: 9px 9px 0 !important; gap: 6px !important; border-radius: 10px !important; }
+      dialog#product-modal.mobile-product-modal .account-top strong { font-size: 12px !important; }
+      dialog#product-modal.mobile-product-modal .account-top .tag { font-size: 8px !important; }
+      dialog#product-modal.mobile-product-modal .account-perks { margin: 0 !important; padding-left: 16px !important; font-size: 9px !important; line-height: 1.2 !important; }
+      dialog#product-modal.mobile-product-modal .delivery-strip { margin: 0 -9px !important; padding: 6px 9px !important; font-size: 9px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer { margin: 0 -9px !important; padding: 7px 9px !important; }
+      dialog#product-modal.mobile-product-modal .transfer-label,
+      dialog#product-modal.mobile-product-modal .installment-label { font-size: 8px !important; }
+      dialog#product-modal.mobile-product-modal .price-line strong,
+      dialog#product-modal.mobile-product-modal .account-price-footer > strong { font-size: 13px !important; }
+      dialog#product-modal.mobile-product-modal .installment-price { font-size: 10px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps,
+      dialog#product-modal.mobile-product-modal .pdp-guide-link,
+      dialog#product-modal.mobile-product-modal .pdp-trust-note,
+      dialog#product-modal.mobile-product-modal #pdp-related { display: none !important; }
+      dialog#product-modal.mobile-product-modal .product-sticky-actions {
+        position: sticky !important; bottom: -10px !important; display: flex !important;
+        flex-wrap: wrap !important; gap: 6px !important; margin: 0 -10px -10px !important;
+        padding: 8px 10px !important; background: #101014 !important;
+      }
+      dialog#product-modal.mobile-product-modal .product-sticky-actions > div { flex: 1 0 100% !important; }
+      dialog#product-modal.mobile-product-modal .product-sticky-actions small { font-size: 8px !important; }
+      dialog#product-modal.mobile-product-modal .product-sticky-actions strong { font-size: 14px !important; }
+      dialog#product-modal.mobile-product-modal .product-sticky-actions button {
+        flex: 1 1 0 !important; min-width: 0 !important; min-height: 38px !important;
+        padding: 8px 5px !important; font-size: 10px !important; white-space: normal !important;
+      }
+      dialog#product-modal.mobile-product-modal .close-btn { top: 6px !important; right: 6px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1408,6 +1472,7 @@
       renderRelatedGames(g);
 
       const modal = document.getElementById("product-modal");
+      modal.classList.toggle("mobile-product-modal", window.matchMedia("(max-width: 700px)").matches);
       if (!modal.open) modal.showModal();
     }function bindAccountCards() {
       document.querySelectorAll(".account-card").forEach((card) => {
