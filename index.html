@@ -1515,6 +1515,137 @@
       dialog#product-modal.mobile-product-modal .pdp-delivery-steps b { width:38px !important; height:38px !important; }
     }
 
+
+    /* Selector de cuenta compacto, siguiendo la referencia visual enviada. */
+    dialog#product-modal .account-cards {
+      grid-template-columns:minmax(0,1fr) !important;
+      gap:12px !important;
+    }
+    dialog#product-modal .account-card {
+      min-height:0 !important;
+      padding:15px 16px 0 20px !important;
+      border-radius:16px !important;
+      border:1px solid #393641 !important;
+      background:#191820 !important;
+      transition:border-color .18s ease, background .18s ease !important;
+    }
+    dialog#product-modal .account-card.selected {
+      border-color:#8f65d8 !important;
+      background:#1b1922 !important;
+      box-shadow:0 0 0 1px rgba(168,121,255,.12) !important;
+    }
+    dialog#product-modal .account-card:before {
+      top:18px !important; left:15px !important;
+      width:16px !important; height:16px !important;
+      border:2px solid #77717f !important;
+    }
+    dialog#product-modal .account-card.selected:before {
+      border:5px solid #a879ff !important;
+      background:#fff !important;
+    }
+    dialog#product-modal .account-top {
+      padding-left:24px !important;
+      margin:0 0 10px !important;
+      min-height:28px !important;
+    }
+    dialog#product-modal .account-top strong {
+      font-size:clamp(17px,2vw,20px) !important;
+      line-height:1.2 !important;
+    }
+    dialog#product-modal .account-top .tag {
+      font-size:9px !important;
+      line-height:1 !important;
+      padding:6px 10px !important;
+      letter-spacing:.65px !important;
+    }
+    dialog#product-modal .account-perks {
+      gap:6px !important;
+      margin:0 0 12px !important;
+      font-size:13px !important;
+      line-height:1.35 !important;
+    }
+    dialog#product-modal .account-perks li { gap:8px !important; }
+    dialog#product-modal .account-perks li:before { font-size:14px !important; }
+    dialog#product-modal .account-price-footer {
+      margin:0 -16px !important;
+      min-height:52px !important;
+      padding:9px 12px !important;
+      display:flex !important;
+      flex-direction:row !important;
+      flex-wrap:wrap !important;
+      align-items:center !important;
+      justify-content:center !important;
+      gap:5px 9px !important;
+      border-top:1px solid #393641 !important;
+      border-radius:0 0 15px 15px !important;
+      background:#25242b !important;
+    }
+    dialog#product-modal .account-price-footer .transfer-label:first-child { display:none !important; }
+    dialog#product-modal .account-price-footer .price-line {
+      display:inline-flex !important;
+      flex-wrap:nowrap !important;
+      align-items:center !important;
+      justify-content:center !important;
+      gap:8px !important;
+      width:auto !important;
+    }
+    dialog#product-modal .account-price-footer .price-line s {
+      font-size:12px !important; color:#8d8993 !important;
+    }
+    dialog#product-modal .account-price-footer .price-line strong {
+      font-size:20px !important; line-height:1 !important;
+      color:#a978ff !important;
+    }
+    dialog#product-modal .account-price-footer .discount-pill {
+      font-size:10px !important; padding:4px 7px !important;
+      border-radius:6px !important;
+    }
+    dialog#product-modal .account-price-footer .transfer-label:not(:first-child) {
+      width:100% !important; margin:2px 0 0 !important;
+      font-size:9px !important; letter-spacing:1px !important;
+      color:#aaa4b1 !important;
+    }
+    dialog#product-modal .account-price-footer > strong {
+      font-size:17px !important; line-height:1.1 !important;
+      color:#c7a5ff !important;
+    }
+    dialog#product-modal .account-price-footer .installment-label,
+    dialog#product-modal .account-price-footer .installment-price,
+    dialog#product-modal .delivery-strip { display:none !important; }
+    @media(max-width:700px) {
+      dialog#product-modal.mobile-product-modal .account-cards { gap:11px !important; }
+      dialog#product-modal.mobile-product-modal .account-card {
+        padding:13px 13px 0 17px !important;
+        border-radius:15px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-card:before {
+        top:16px !important; left:12px !important;
+        width:15px !important; height:15px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-top {
+        padding-left:22px !important; margin-bottom:9px !important;
+        min-height:25px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-top strong { font-size:18px !important; }
+      dialog#product-modal.mobile-product-modal .account-top .tag {
+        font-size:8px !important; padding:5px 8px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-perks {
+        font-size:12px !important; gap:5px !important;
+        line-height:1.3 !important; margin-bottom:10px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-price-footer {
+        margin:0 -13px !important; min-height:45px !important;
+        padding:8px 8px !important; gap:4px 7px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-price-footer .price-line { gap:7px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer .price-line s { font-size:11px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer .price-line strong { font-size:19px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer .discount-pill { font-size:9px !important; padding:4px 6px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer .transfer-label:not(:first-child) { font-size:8px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer > strong { font-size:16px !important; }
+    }
+
   </style>
 </head>
 <body>
