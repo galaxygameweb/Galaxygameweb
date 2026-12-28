@@ -2173,6 +2173,31 @@
       .catalog-grid .card-price-row small { font-size:8px !important; }
       .catalog-grid .card-cta { padding:9px 10px !important; font-size:10px !important; }
     }
+    /* Precios del catálogo: cada importe ocupa su propia línea y no se superpone. */
+    .catalog-grid .card-price-row {
+      display:grid !important;
+      grid-template-columns:minmax(0,1fr) auto !important;
+      grid-template-rows:auto auto auto !important;
+      align-items:center !important;
+      column-gap:8px !important;
+      row-gap:4px !important;
+      min-width:0 !important;
+    }
+    .catalog-grid .card-price-row > span { grid-column:1 !important; grid-row:1 !important; }
+    .catalog-grid .card-price-row > s { grid-column:2 !important; grid-row:1 !important; }
+    .catalog-grid .card-price-row > strong {
+      grid-column:1 !important; grid-row:2 !important;
+      justify-self:start !important; white-space:nowrap !important;
+    }
+    .catalog-grid .card-price-row > .price-transfer {
+      grid-column:1 / -1 !important; grid-row:3 !important;
+      justify-self:start !important; text-align:left !important;
+      white-space:normal !important; color:#75e3a8 !important;
+      font-size:10px !important; line-height:1.35 !important;
+      font-weight:800 !important;
+    }
+    .catalog-grid .card-price-row > small:not(.price-transfer) { display:none !important; }
+
     @media(prefers-reduced-motion:reduce) { .catalog-grid .card-cover-wrap > img { transition:none !important; } }
 
   
@@ -2931,8 +2956,7 @@
         card.className = "card";
         const rows = entries.map(([mode,cost]) => {
           const price = pricingFor(g,selectedPlatform,mode,cost);
-          const discount = Math.max(0, Math.round((1 - price.sale / price.before) * 100));
-          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><s>${price.before > price.sale ? fmt(price.before) : ""}</s><strong>${fmt(price.sale)}</strong><small>Transferencia: ${fmt(price.now)}</small></div>`;
+          return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><s>${price.before > price.sale ? fmt(price.before) : ""}</s><strong>${fmt(price.sale)}</strong><small class="price-transfer">Transferencia: ${fmt(price.now)}</small></div>`;
         }).join("");
         card.innerHTML = `<span class="promo-badge">${pct > 0 ? "-" + pct + "% OFF" : "PRECIO ESPECIAL"}</span><div class="card-cover-wrap"><img src="${getGameCover(g, selectedPlatform)}" alt="Portada de ${g.title} para ${selectedPlatform}" loading="lazy"><span class="card-platform-chip">${selectedPlatform}</span></div><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">JUEGO DIGITAL · ENTREGA INMEDIATA</div><div class="card-price-lines">${rows}</div><span class="card-cta">Ver juego <span aria-hidden="true">→</span></span></div>`;
         card.onclick = () => openModal(g);
