@@ -2149,38 +2149,40 @@
     @media(prefers-reduced-motion:reduce) { .catalog-grid .card-cover-wrap > img { transition:none !important; } }
 
   
-    /* El logotipo funciona como disparador del menú principal. */
-    .brand-logo { cursor:pointer !important; user-select:none !important; }
-    .brand-logo:focus-visible { outline:2px solid #b78aff !important; outline-offset:5px !important; border-radius:5px !important; }
-
-  
-    /* Menú desplegable controlado desde el propio logotipo. */
-    #main-nav:not(.hidden) { display:grid !important; position:absolute !important; top:100% !important; left:0 !important; right:0 !important; z-index:100 !important; padding:14px 18px 18px !important; background:rgba(12,9,18,.98) !important; border-bottom:1px solid #7046a6 !important; box-shadow:0 18px 35px #000b !important; }
-    .topbar { position:sticky !important; }
-    .brand-logo { position:relative !important; z-index:101 !important; }
-    @media(max-width:699px) { #main-nav:not(.hidden) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+    /* Menú nativo desplegable: funciona sin JavaScript. */
+    .brand-menu { position:relative; flex:0 0 auto; z-index:101; }
+    .brand-logo { display:inline-flex; cursor:pointer; list-style:none; user-select:none; }
+    .brand-logo::-webkit-details-marker { display:none; }
+    .brand-logo::marker { content:""; }
+    .brand-logo:focus-visible { outline:2px solid #b78aff; outline-offset:5px; border-radius:5px; }
+    .brand-menu > #main-nav { display:none; position:absolute; top:calc(100% + 22px); left:0; width:min(92vw,420px); z-index:110; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:14px; background:rgba(12,9,18,.98); border:1px solid #7046a6; border-radius:14px; box-shadow:0 18px 35px #000b; }
+    .brand-menu[open] > #main-nav { display:grid !important; }
+    .brand-menu > #main-nav a { min-width:0; }
+    @media(max-width:699px) { .brand-menu > #main-nav { width:min(92vw,360px); } }
 
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand brand-logo" href="#inicio" aria-label="Abrir menú de Galaxy Game" aria-expanded="false" aria-controls="main-nav" onclick="event.preventDefault(); const menu=document.getElementById('main-nav'); const opened=menu.classList.toggle('hidden')===false; this.setAttribute('aria-expanded',String(opened));">
-      <span class="brand-wordmark">GALAXY <b>GAME</b></span>
-    </a>
+    <details class="brand-menu">
+      <summary class="brand brand-logo" aria-label="Abrir menú de Galaxy Game">
+        <span class="brand-wordmark">GALAXY <b>GAME</b></span>
+      </summary>
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" data-route="home">Inicio</a>
+        <a href="#ps4" data-route="ps4">Juegos PS4</a>
+        <a href="#ps5" data-route="ps5">Juegos PS5</a>
+        <a href="#ps3" data-route="ps3">Packs PS3</a>
+        <a href="#ofertas" data-route="offers">Ofertas</a>
+        <a href="#ps-plus" data-route="plus">PS Plus</a>
+        <a href="#ayuda" data-route="help">Ayuda</a>
+      </nav>
+    </details>
     <div class="topbar-actions">
       <button id="open-search" class="icon-action" type="button" aria-label="Buscar juegos">⌕</button>
       <button id="customer-account" class="icon-action account-icon" type="button" aria-label="Mi cuenta" title="Mi cuenta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button>
       <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
     </div>
-    <nav id="main-nav" class="main-nav hidden" aria-label="Navegación principal">
-      <a href="#inicio" data-route="home">Inicio</a>
-      <a href="#ps4" data-route="ps4">Juegos PS4</a>
-      <a href="#ps5" data-route="ps5">Juegos PS5</a>
-      <a href="#ps3" data-route="ps3">Packs PS3</a>
-      <a href="#ofertas" data-route="offers">Ofertas</a>
-      <a href="#ps-plus" data-route="plus">PS Plus</a>
-      <a href="#ayuda" data-route="help">Ayuda</a>
-    </nav>
   </header>
 
   <section class="hero">
@@ -3049,17 +3051,14 @@
       if (a.hash) setTimeout(routeFromHash,0);
     }));
     window.addEventListener("hashchange", routeFromHash);
-    const brandMenu = document.querySelector(".brand-logo");
+    const brandMenu = document.querySelector(".brand-menu");
     const mainNav = document.getElementById("main-nav");
-    brandMenu.onclick = (event) => {
-      event.preventDefault();
-      const open = mainNav.classList.toggle("hidden") === false;
-      brandMenu.setAttribute("aria-expanded", String(open));
-    };
     mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      mainNav.classList.add("hidden");
-      brandMenu.setAttribute("aria-expanded", "false");
+      brandMenu.open = false;
     }));
+    document.addEventListener("click", event => {
+      if (brandMenu.open && !brandMenu.contains(event.target)) brandMenu.open = false;
+    });
     document.getElementById("open-search").onclick = () => {
       location.hash = "#ps4";
       setTimeout(() => { const input=document.getElementById("search-input"); input.focus(); input.scrollIntoView({behavior:"smooth",block:"center"}); },80);
