@@ -1978,6 +1978,39 @@
       .shelf-card:hover,.catalog-grid .card:hover { transform:none !important; }
     }
 
+  
+    /* Navegación y jerarquía de tienda inspiradas en el flujo de Epicodes. */
+    .topbar { min-height:68px !important; padding:10px clamp(14px,3vw,34px) !important; gap:18px !important; }
+    .brand-wordmark { font-size:19px !important; letter-spacing:1.7px !important; white-space:nowrap; }
+    .topbar-actions { gap:7px !important; }
+    .menu-toggle { display:none !important; }
+    .main-nav { order:0 !important; flex:1 1 auto !important; display:flex !important; align-items:center !important; justify-content:center !important; gap:5px !important; padding:0 !important; min-width:0; }
+    .main-nav.hidden { display:flex !important; }
+    .main-nav a { padding:10px 11px !important; border:0 !important; border-radius:8px !important; background:transparent !important; color:#d4ccdf !important; font-size:12px !important; white-space:nowrap; }
+    .main-nav a:hover,.main-nav a.active { color:#c5a3ff !important; background:rgba(168,121,255,.12) !important; }
+    .quick-links { justify-content:center !important; gap:9px !important; padding:10px 16px !important; border-bottom:1px solid rgba(168,121,255,.13); }
+    .quick-links a { flex:0 0 auto !important; min-width:72px !important; padding:8px 13px !important; border-radius:7px !important; background:#15111d !important; font-size:11px !important; }
+    .catalog-heading { max-width:1240px; margin:24px auto 0 !important; padding:20px 18px 12px !important; }
+    .catalog-heading h1 { font-size:clamp(26px,4vw,38px) !important; letter-spacing:-.9px !important; }
+    .catalog-heading p { color:#aaa0b7 !important; }
+    .catalog-controls { max-width:1240px; margin:0 auto !important; }
+    @media(max-width:850px) {
+      .topbar { flex-wrap:wrap !important; }
+      .menu-toggle { display:inline-flex !important; align-items:center; }
+      .main-nav { order:3 !important; flex:0 0 100% !important; display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:7px !important; padding:8px 0 2px !important; }
+      .main-nav.hidden { display:none !important; }
+      .main-nav a { background:#17131f !important; border:1px solid rgba(168,121,255,.2) !important; padding:10px 6px !important; text-align:center; }
+      .quick-links { justify-content:flex-start !important; }
+    }
+    @media(max-width:480px) {
+      .brand-wordmark { font-size:16px !important; }
+      .topbar { gap:8px !important; }
+      .topbar-actions { gap:5px !important; }
+      .menu-toggle { padding:7px 10px !important; font-size:11px !important; }
+      .icon-action { width:36px !important; min-width:36px !important; }
+      .cart-btn { padding:8px 10px !important; font-size:11px !important; }
+    }
+
   </style>
 </head>
 <body>
