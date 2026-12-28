@@ -1071,6 +1071,107 @@
       background: #0b0910;
       padding: 4px;
     }
+  
+    /* Ficha de producto Galaxy Game: estructura unificada para TODO el catálogo. */
+    dialog#product-modal { width:min(1120px,96vw) !important; max-width:96vw !important; }
+    dialog#product-modal .modal-card { gap:20px !important; }
+    dialog#product-modal .pdp-header#pdp-hero {
+      grid-template-columns:minmax(0,44%) minmax(0,1fr) !important;
+      min-height:clamp(340px,40vw,470px) !important;
+      padding:18px !important;
+      gap:clamp(14px,2vw,26px) !important;
+      border:1px solid rgba(169,112,255,.35) !important;
+      background:#09080e !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-cover {
+      width:100% !important; max-height:430px !important; aspect-ratio:3/4 !important;
+      object-fit:contain !important; padding:0 !important;
+      border:0 !important; border-radius:8px !important;
+      background:transparent !important; box-shadow:0 10px 30px #0008 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-info {
+      padding:14px !important; background:rgba(8,7,13,.34) !important;
+      border-radius:10px !important; backdrop-filter:blur(2px) !important;
+    }
+    dialog#product-modal .pdp-kicker { width:max-content !important; max-width:100% !important; }
+    dialog#product-modal .pdp-price-list { margin-top:20px !important; padding-top:15px !important; }
+    dialog#product-modal .step-title { letter-spacing:1.8px !important; font-size:15px !important; }
+    dialog#product-modal .console-grid {
+      grid-template-columns:1fr 1fr !important; gap:8px !important;
+      padding:5px !important; border-radius:16px !important; background:#1a1921 !important;
+    }
+    dialog#product-modal .console-btn {
+      min-height:68px !important; border-radius:13px !important; font-size:17px !important;
+      font-weight:850 !important; border:1px solid rgba(169,112,255,.2) !important;
+    }
+    dialog#product-modal .console-btn.active {
+      border:2px solid #b78aff !important; background:rgba(150,85,232,.18) !important;
+      box-shadow:0 0 0 3px rgba(169,112,255,.13) !important;
+    }
+    dialog#product-modal .account-cards { grid-template-columns:1fr !important; gap:14px !important; }
+    dialog#product-modal .account-card {
+      padding:18px 18px 0 !important; gap:12px !important;
+      border-radius:17px !important; background:#1b1b22 !important;
+      border:1px solid #3b3944 !important; overflow:hidden !important;
+    }
+    dialog#product-modal .account-card.selected {
+      border-color:#b78aff !important; background:rgba(150,85,232,.12) !important;
+      box-shadow:0 0 0 2px rgba(169,112,255,.13) !important;
+    }
+    dialog#product-modal .account-top strong { font-size:21px !important; }
+    dialog#product-modal .account-perks { font-size:15px !important; gap:8px !important; line-height:1.45 !important; }
+    dialog#product-modal .delivery-strip { display:none !important; }
+    dialog#product-modal .account-price-footer {
+      margin:0 -18px !important; padding:13px 18px 16px !important;
+      background:#26262e !important; border-radius:0 0 16px 16px !important;
+      text-align:center !important;
+    }
+    dialog#product-modal .account-price-footer .transfer-label:first-child { display:none !important; }
+    dialog#product-modal .price-line { display:flex !important; align-items:center !important; justify-content:center !important; gap:9px !important; }
+    dialog#product-modal .price-line s { font-size:15px !important; color:#888 !important; }
+    dialog#product-modal .price-line strong { font-size:23px !important; color:#c6a2ff !important; }
+    dialog#product-modal .discount-pill {
+      display:inline-flex !important; align-items:center !important; padding:4px 8px !important;
+      border-radius:6px !important; background:#ff963f !important; color:#1a1010 !important;
+      font-size:12px !important; font-weight:1000 !important;
+    }
+    dialog#product-modal .account-price-footer .transfer-label:not(:first-child) { margin-top:6px !important; }
+    dialog#product-modal .account-price-footer > strong { display:block !important; font-size:21px !important; margin:3px 0 6px !important; }
+    dialog#product-modal .installment-label { margin-top:7px !important; font-size:11px !important; }
+    dialog#product-modal .installment-price { font-size:14px !important; }
+    dialog#product-modal .pdp-delivery-steps { display:grid !important; }
+    @media(max-width:700px) {
+      dialog#product-modal { width:100vw !important; max-width:100vw !important; }
+      dialog#product-modal.mobile-product-modal .modal-card {
+        padding:12px !important; gap:14px !important;
+        height:calc(100dvh - 8px) !important; max-height:calc(100dvh - 8px) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero {
+        grid-template-columns:minmax(0,44%) minmax(0,1fr) !important;
+        min-height:300px !important; padding:12px !important; gap:10px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-cover {
+        max-height:330px !important; aspect-ratio:3/4 !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-info {
+        padding:8px !important; background:rgba(8,7,13,.55) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-kicker { font-size:9px !important; padding:6px 7px !important; }
+      dialog#product-modal.mobile-product-modal #modal-title { font-size:clamp(20px,5vw,27px) !important; }
+      dialog#product-modal.mobile-product-modal #pdp-synopsis { font-size:12px !important; line-height:1.35 !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-list { margin-top:10px !important; padding-top:9px !important; gap:7px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row { font-size:9px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row strong { font-size:clamp(14px,3.8vw,19px) !important; }
+      dialog#product-modal.mobile-product-modal .console-btn { min-height:64px !important; font-size:15px !important; }
+      dialog#product-modal.mobile-product-modal .account-card { padding:15px 15px 0 !important; gap:10px !important; }
+      dialog#product-modal.mobile-product-modal .account-top strong { font-size:19px !important; }
+      dialog#product-modal.mobile-product-modal .account-perks { font-size:14px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer { margin:0 -15px !important; padding:12px 12px 14px !important; }
+      dialog#product-modal.mobile-product-modal .price-line strong { font-size:21px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer > strong { font-size:19px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps { display:none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1248,7 +1349,7 @@
               <li>No necesitás internet para abrir el juego</li>
             </ul>
             <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong></div>
-            <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-p-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong><span class="discount-pill" id="card-p-discount"></span></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-p-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
           </button>
           <button type="button" class="account-card" data-mode="secundaria">
             <div class="account-top"><strong>⚡ Secundaria</strong><span class="tag economy-tag">MÁS ECONÓMICA</span></div>
@@ -1257,7 +1358,7 @@
               <li>Más económica, jugás desde nuestra cuenta</li>
             </ul>
             <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong></div>
-            <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-s-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
+            <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong><span class="discount-pill" id="card-s-discount"></span></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-s-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
           </button>
         </div>
       </div>
@@ -1725,6 +1826,8 @@
       document.getElementById("card-s-transfer").textContent = se ? fmt(se.now) : "No disp.";
       document.getElementById("card-p-before").textContent = pr && pr.before > pr.sale ? fmt(pr.before) : "";
       document.getElementById("card-s-before").textContent = se && se.before > se.sale ? fmt(se.before) : "";
+      document.getElementById("card-p-discount").textContent = pr && pr.before > pr.sale ? "-" + Math.round((1 - pr.sale / pr.before) * 100) + "%" : "";
+      document.getElementById("card-s-discount").textContent = se && se.before > se.sale ? "-" + Math.round((1 - se.sale / se.before) * 100) + "%" : "";
       updateStickyPrice();
       document.getElementById("card-p-installments").innerHTML = pr ? installmentLabel(pr.sale) : "No disponible";
       document.getElementById("card-s-installments").innerHTML = se ? installmentLabel(se.sale) : "No disponible";
