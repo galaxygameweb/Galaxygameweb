@@ -797,11 +797,17 @@
         overflow-x: hidden !important; overflow-y: auto !important;
       }
       dialog#product-modal.mobile-product-modal .pdp-header {
-        grid-template-columns: 76px minmax(0,1fr) !important; gap: 9px !important;
-        padding: 0 25px 0 0 !important; align-items: start !important;
+        grid-template-columns: minmax(0, 44%) minmax(0, 1fr) !important;
+        gap: 12px !important; padding: 12px 25px 12px 12px !important;
+        min-height: 0 !important; align-items: center !important;
       }
       dialog#product-modal.mobile-product-modal .pdp-cover {
-        width: 76px !important; height: 102px !important; max-height: 102px !important; object-fit: cover !important;
+        display: block !important; width: 100% !important; height: auto !important;
+        max-height: none !important; aspect-ratio: 3 / 4 !important;
+        object-fit: contain !important; border-radius: 10px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-info {
+        padding: 8px !important; overflow-wrap: anywhere !important;
       }
       dialog#product-modal.mobile-product-modal .pdp-kicker { font-size: 8px !important; letter-spacing: .5px !important; }
       dialog#product-modal.mobile-product-modal #modal-title { font-size: 15px !important; line-height: 1.15 !important; margin: 2px 0 4px !important; }
