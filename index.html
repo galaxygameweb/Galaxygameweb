@@ -2269,7 +2269,21 @@
       .drawer > .total-row { font-size:14px; }
       .drawer > .total-row strong { font-size:17px; }
     }
-\n  </style>
+\n  
+    .releases-page { max-width:1180px; margin:0 auto; padding:44px 18px 64px; }
+    .releases-page h1 { margin:10px 0 8px; font-size:clamp(28px,5vw,42px); }
+    .releases-intro { max-width:760px; color:#c4bbd0; line-height:1.6; margin:0 0 26px; }
+    .releases-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .release-card { position:relative; min-width:0; padding:20px; border:1px solid rgba(168,121,255,.3); border-radius:15px; background:linear-gradient(145deg,#191322,#0c0b11); box-shadow:0 8px 28px rgba(0,0,0,.18); }
+    .release-platform { display:inline-block; padding:5px 9px; border-radius:6px; background:rgba(168,121,255,.16); color:#c7a5ff; font-size:11px; font-weight:900; letter-spacing:1px; }
+    .release-date { float:right; padding-top:6px; color:#c5a3ff; font-size:11px; font-weight:800; letter-spacing:.5px; }
+    .release-card h2 { margin:18px 0 8px; color:#fff; font-size:19px; line-height:1.25; }
+    .release-card p { margin:0; color:#bcb4c7; font-size:13px; line-height:1.55; }
+    .releases-disclaimer { margin:22px 0; color:#9991a5; font-size:12px; line-height:1.5; }
+    @media(max-width:850px) { .releases-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:520px) { .releases-grid { grid-template-columns:1fr; gap:11px; } .release-card { padding:17px; } }
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -2284,6 +2298,7 @@
         <a href="#ps5" data-route="ps5">Juegos PS5</a>
         <a href="#ps3" data-route="ps3">Packs PS3</a>
         <a href="#ofertas" data-route="offers">Ofertas</a>
+        <a href="#estrenos" data-route="releases">Estrenos</a>
         <a href="#ps-plus" data-route="plus">PS Plus</a>
         <a href="#ayuda" data-route="help">Ayuda</a>
         <a href="#nosotros" data-route="about">Quiénes somos</a>
@@ -2320,6 +2335,24 @@
   </div>
 
   <section id="info-page" class="info-page hidden" aria-live="polite"></section>
+  <section id="releases-page" class="releases-page hidden" aria-labelledby="releases-title">
+    <span class="catalog-eyebrow">PRÓXIMOS LANZAMIENTOS · PLAYSTATION 5</span>
+    <h1 id="releases-title">Estrenos que se vienen</h1>
+    <p class="releases-intro">Enterate de los próximos juegos anunciados. Las fechas pueden cambiar y estos títulos todavía no forman parte del catálogo disponible para compra.</p>
+    <div class="releases-grid">
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">28 ENE 2027</span><h2>Until Dawn 2</h2><p>Una nueva historia de terror donde tus decisiones importan.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">04 FEB 2027</span><h2>Metro 2039</h2><p>Una nueva aventura de supervivencia en un mundo devastado.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">12 FEB 2027</span><h2>Tomb Raider: Legacy of Atlantis</h2><p>El regreso de Lara Croft en una nueva aventura.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">02 ABR 2027</span><h2>Spyro: A Realm Beyond</h2><p>Una nueva aventura del icónico dragón violeta.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">27 ABR 2027</span><h2>Injustice 3</h2><p>Combates entre héroes y villanos del universo DC.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">20 MAY 2027</span><h2>God of War: Laufey</h2><p>Una nueva historia ambientada en el universo de God of War.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">2027 · SIN FECHA</span><h2>Judas</h2><p>Una aventura narrativa de ciencia ficción.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">FINALES DE 2027</span><h2>Kingdom Hearts IV</h2><p>La próxima entrega de la saga Kingdom Hearts.</p></article>
+      <article class="release-card"><span class="release-platform">PS5</span><span class="release-date">OTOÑO 2027</span><h2>Resident Evil Veronica</h2><p>Una nueva versión de la historia de Claire Redfield.</p></article>
+    </div>
+    <p class="releases-disclaimer">Calendario orientativo basado en anuncios públicos al 28/12/2026. Las fechas y plataformas están sujetas a cambios.</p>
+    <a class="info-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20por%20los%20pr%C3%B3ximos%20estrenos%20de%20Galaxy%20Game." target="_blank" rel="noopener">Consultar por próximos estrenos</a>
+  </section>
   <section class="catalog-heading" id="catalog-heading">
     <div class="catalog-heading-copy"><span class="catalog-eyebrow">JUEGOS DIGITALES</span><h1 id="catalog-platform-title">Todos los juegos</h1><p id="catalog-platform-subtitle">Cuentas originales · Elegí tu consola</p></div>
     <div class="catalog-console-icon" aria-hidden="true">🎮</div>
@@ -3131,6 +3164,7 @@
     function setRoute(route) {
       const isHome = route === "home";
       const isCatalog = ["ps4","ps5","offers"].includes(route);
+      const isReleases = route === "releases";
       const isPs3 = route === "ps3";
       const isInfo = ["plus","help","about","warranty","policies"].includes(route);
       routeSections.forEach(key => {
@@ -3148,6 +3182,7 @@
       document.querySelector(".catalog-controls").style.display = isCatalog ? "" : "none";
       document.getElementById("catalog-grid").style.display = isCatalog ? "grid" : "none";
       document.getElementById("info-page").classList.toggle("hidden", !isInfo);
+      document.getElementById("releases-page").classList.toggle("hidden", !isReleases);
       document.getElementById("ps3-packs").classList.toggle("hidden", !(isPs3 || isHome));
       document.getElementById("info-page").innerHTML = "";
       catalogFilter = route === "offers" ? "OFFERS" : "ALL";
@@ -3183,7 +3218,7 @@
     }
     function routeFromHash() {
       const key = (location.hash || "#inicio").replace("#","");
-      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ps3:"ps3",ofertas:"offers","ps-plus":"plus",ayuda:"help",nosotros:"about",garantia:"warranty",politicas:"policies"};
+      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ps3:"ps3",ofertas:"offers",estrenos:"releases","ps-plus":"plus",ayuda:"help",nosotros:"about",garantia:"warranty",politicas:"policies"};
       setRoute(map[key] || "home");
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
