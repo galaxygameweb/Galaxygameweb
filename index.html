@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GALAXY GAME — Tienda Digital PlayStation</title>
   <style>
-    :root { --bg:#0b0b0d; --surface:#141418; --surface-2:#1d1d24; --gold:#d4af37; --gold-soft:rgba(212,175,55,.16); --text:#fff; --muted:#b5b5c0; --border:rgba(212,175,55,.28); }
+    :root { --bg:#0b0b0d; --surface:#141418; --surface-2:#1d1d24; --gold:#a879ff; --gold-soft:rgba(168,121,255,.16); --text:#fff; --muted:#b5b5c0; --border:rgba(168,121,255,.28); }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; }
     .topbar { position:sticky; top:0; z-index:10; display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:rgba(11,11,13,.94); border-bottom:1px solid var(--border); }
@@ -1828,6 +1828,104 @@
       dialog#product-modal.mobile-product-modal[open] .pdp-trust-note {
         display:block !important; visibility:visible !important;
       }
+    }
+
+
+    /* Renovación de portada principal: identidad violeta y jerarquía comercial. */
+    .topbar {
+      background:rgba(9,8,14,.96) !important;
+      border-bottom:1px solid rgba(168,121,255,.22) !important;
+      backdrop-filter:blur(16px) !important;
+    }
+    .brand-wordmark b,.brand span { color:#b58aff !important; }
+    .quick-links a { border-color:rgba(168,121,255,.22) !important; }
+    .hero {
+      max-width:1240px !important; margin:0 auto !important;
+      padding:34px 22px 18px !important; border:0 !important;
+    }
+    .hero .badge {
+      color:#c7a7ff !important; background:rgba(139,92,246,.13) !important;
+      border:1px solid rgba(168,121,255,.28) !important;
+      letter-spacing:1.1px !important;
+    }
+    .hero h1 {
+      max-width:760px !important; font-size:clamp(30px,5vw,48px) !important;
+      line-height:1.04 !important; letter-spacing:-1.4px !important;
+    }
+    .hero p { max-width:660px !important; font-size:15px !important; line-height:1.6 !important; }
+    .feature-banner {
+      max-width:1240px !important; min-height:390px !important;
+      margin:10px auto 28px !important; border-radius:22px !important;
+      border:1px solid rgba(168,121,255,.3) !important;
+      background:#100b19 !important; cursor:pointer !important;
+      box-shadow:0 22px 65px rgba(0,0,0,.4),0 0 35px rgba(111,62,175,.10) !important;
+    }
+    .feature-banner::before {
+      background:linear-gradient(90deg,rgba(8,6,13,.97) 0%,rgba(12,8,19,.82) 43%,rgba(12,8,19,.14) 100%),
+      linear-gradient(0deg,rgba(8,6,13,.6),transparent 60%) !important;
+    }
+    .feature-banner-art {
+      background-position:center 30% !important; opacity:.84 !important;
+      filter:saturate(1.08) contrast(1.04) !important;
+      transform:scale(1.015) !important;
+    }
+    .feature-banner-content {
+      min-height:390px !important; max-width:680px !important;
+      padding:clamp(24px,5vw,54px) !important; gap:13px !important;
+    }
+    .feature-kicker {
+      padding:7px 11px !important; border-radius:5px !important;
+      background:rgba(135,86,210,.2) !important;
+      border:1px solid rgba(183,143,255,.28) !important;
+      color:#c6a6ff !important; font-size:10px !important;
+    }
+    .feature-banner h2 {
+      color:#fff !important; font-size:clamp(32px,5vw,54px) !important;
+      line-height:1.02 !important; letter-spacing:-1.5px !important;
+      text-shadow:0 3px 25px #000 !important;
+    }
+    .feature-banner p { color:#e0d8eb !important; font-size:15px !important; }
+    .feature-price { color:#d0b4ff !important; font-size:clamp(27px,4vw,38px) !important; }
+    .feature-dots { margin-top:12px !important; }
+    .feature-dot { width:8px !important; height:8px !important; }
+    .feature-dot.active { background:#c09aff !important; }
+    .trust-strip {
+      max-width:1240px !important; margin:24px auto 38px !important;
+      border-color:rgba(168,121,255,.2) !important;
+      padding:22px 12px !important;
+    }
+    .trust-item { color:#aaa0b9 !important; }
+    .trust-item strong { color:#fff !important; }
+    h2,.section-kicker { color:#c19aff !important; }
+    .shelf h2 { font-size:20px !important; letter-spacing:-.3px !important; }
+    .shelf-card,.catalog-grid .card {
+      border-color:rgba(168,121,255,.2) !important;
+      box-shadow:0 8px 25px rgba(0,0,0,.18) !important;
+    }
+    .promo-badge { background:#a879ff !important; color:#100b19 !important; }
+    .primary-btn,.filter.active { background:#a879ff !important; color:#100b19 !important; }
+    @media(max-width:700px) {
+      .hero { padding:25px 16px 13px !important; }
+      .hero h1 { font-size:32px !important; }
+      .hero p { font-size:13px !important; }
+      .feature-banner {
+        min-height:330px !important; margin:8px 12px 22px !important;
+        border-radius:17px !important;
+      }
+      .feature-banner-content {
+        min-height:330px !important; padding:22px 18px !important;
+        gap:10px !important;
+      }
+      .feature-banner::before {
+        background:linear-gradient(90deg,rgba(8,6,13,.88),rgba(8,6,13,.25)),
+        linear-gradient(0deg,rgba(8,6,13,.8),transparent 85%) !important;
+      }
+      .feature-banner-art { background-position:58% center !important; opacity:.78 !important; }
+      .feature-banner h2 { font-size:34px !important; }
+      .feature-banner p { font-size:13px !important; max-width:290px !important; }
+      .trust-strip { margin:18px 12px 28px !important; gap:6px !important; }
+      .trust-item { font-size:8px !important; letter-spacing:.6px !important; }
+      .trust-item strong { font-size:12px !important; }
     }
 
   </style>
