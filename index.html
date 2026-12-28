@@ -154,6 +154,11 @@
     body { background:radial-gradient(ellipse at 50% 8%,#26113d 0%,#130b20 42%,#09090d 100%); }
     .topbar { background:rgba(8,8,12,.94); border-bottom:1px solid rgba(148,91,255,.22); backdrop-filter:blur(14px); }
     .brand span { color:#a879ff; }
+    .brand-logo { display:inline-flex; align-items:center; gap:10px; color:#d4af37; text-decoration:none; line-height:1; }
+    .brand-eagle { width:42px; height:34px; flex:0 0 auto; color:#d4af37; filter:drop-shadow(0 0 7px rgba(212,175,55,.18)); }
+    .brand-wordmark { color:#fff; font-size:16px; font-weight:900; letter-spacing:1.35px; white-space:nowrap; }
+    .brand-wordmark b { color:#d4af37; font-weight:900; }
+    @media(max-width:560px) { .brand-logo { gap:7px; } .brand-eagle { width:34px; height:28px; } .brand-wordmark { font-size:13px; letter-spacing:1px; } }
     .cart-btn,.filter { border-color:rgba(153,105,255,.32); }
     .filter.active { background:#8d52ed; color:white; }
     .hero { padding:24px 18px 18px; border:0; background:linear-gradient(110deg,rgba(77,37,120,.42),rgba(16,10,27,.05)); }
@@ -834,7 +839,14 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Galaxy Game inicio">GALAXY <span>GAME</span></a>
+    <a class="brand brand-logo" href="#inicio" aria-label="Galaxy Game inicio">
+      <svg class="brand-eagle" viewBox="0 0 96 72" role="img" aria-label="Águila dorada">
+        <path d="M48 8 41 23 13 12 27 31 5 29 31 43 43 39 48 57 53 39 65 43 91 29 69 31 83 12 55 23Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M41 23 48 31 55 23M31 43 44 46 48 57 52 46 65 43M48 31 44 40 48 44 52 40Z" fill="currentColor"/>
+        <path d="M44 46 48 65 52 46" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-wordmark">GALAXY <b>GAME</b></span>
+    </a>
     <div class="topbar-actions">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menú</span></button>
       <button id="open-search" class="icon-action" type="button" aria-label="Buscar juegos">⌕</button>
