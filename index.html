@@ -2292,7 +2292,39 @@
     @media(max-width:850px) { .releases-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:520px) { .releases-grid { grid-template-columns:1fr; gap:11px; } .release-card { padding:17px; min-height:175px; } .release-shelf-heading { align-items:start; } }
 
-\n    .release-price { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0 2px; border-top:1px solid rgba(168,121,255,.16); color:#bcb4c7; font-size:11px; } .release-price strong { color:#c8a9ff; font-size:13px; text-align:right; }\n    .release-card h3 { min-height:46px; } .release-card { min-height:225px; }\n    @media(min-width:900px) { .releases-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }\n  </style>
+\n    .release-price { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0 2px; border-top:1px solid rgba(168,121,255,.16); color:#bcb4c7; font-size:11px; } .release-price strong { color:#c8a9ff; font-size:13px; text-align:right; }\n    .release-card h3 { min-height:46px; } .release-card { min-height:225px; }\n    @media(min-width:900px) { .releases-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }\n
+    .releases-page{width:100%;max-width:1240px;margin:0 auto;padding:28px 22px 70px}
+    .releases-hero{position:relative;overflow:hidden;padding:clamp(26px,5vw,54px);margin:0 0 38px;border:1px solid rgba(168,121,255,.3);border-radius:22px;background:radial-gradient(ellipse at 85% 15%,rgba(139,77,255,.35),transparent 46%),linear-gradient(115deg,#171020 0%,#0c0b12 70%)}
+    .releases-hero:after{content:"";position:absolute;width:230px;height:230px;right:-70px;bottom:-130px;border:1px solid rgba(185,154,255,.2);border-radius:50%;box-shadow:0 0 0 28px rgba(168,121,255,.035),0 0 0 58px rgba(168,121,255,.025)}
+    .releases-hero h1{margin:12px 0 10px;font-size:clamp(34px,6vw,58px);line-height:1;letter-spacing:-1.7px}
+    .releases-hero h1 span{color:#b99aff}
+    .releases-intro{max-width:660px;color:#c4bbd0;line-height:1.65;margin:0;font-size:14px}
+    .releases-hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+    .releases-hero-tags span{padding:8px 12px;border:1px solid rgba(185,154,255,.28);border-radius:999px;background:rgba(168,121,255,.1);color:#e1d2ff;font-size:11px;font-weight:750}
+    .release-shelf{margin:36px 0 46px}
+    .release-shelf-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px;padding-bottom:13px;border-bottom:1px solid rgba(168,121,255,.25)}
+    .release-section-kicker{color:#b99aff;font-size:10px;font-weight:850;letter-spacing:1.5px}
+    .release-shelf-heading h2{margin:5px 0 0;color:#fff;font-size:clamp(22px,3vw,29px)}
+    .release-shelf-heading h2 span{color:#a879ff;font-size:.72em}
+    .release-shelf-mark{color:#b99aff;font-size:10px;font-weight:850;letter-spacing:1px;white-space:nowrap}
+    .release-track{display:flex;gap:16px;overflow-x:auto;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a879ff #17131f;-webkit-overflow-scrolling:touch}
+    .release-card{flex:0 0 208px;width:208px;min-width:0;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(168,121,255,.3);border-radius:15px;background:linear-gradient(180deg,#1b1427,#100e16 72%);box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;flex-direction:column}
+    .release-art{position:relative;aspect-ratio:3/4;overflow:hidden;background:linear-gradient(145deg,#30204b,#111018)}
+    .release-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+    .release-card:hover .release-art img{transform:scale(1.045)}
+    .release-art:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(9,8,13,.68));pointer-events:none}
+    .release-platform{position:absolute;z-index:2;top:10px;left:10px;padding:5px 8px;border-radius:5px;background:rgba(10,8,15,.82);border:1px solid rgba(194,164,255,.45);color:#e0d0ff;font-size:10px;font-weight:900;letter-spacing:.7px}
+    .release-date{position:absolute;z-index:2;right:9px;bottom:9px;color:#fff;font-size:10px;font-weight:850;text-shadow:0 2px 6px #000}
+    .release-card-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:12px}
+    .release-card h3{min-height:38px;margin:0;color:#fff;font-size:14px;line-height:1.3}
+    .release-status{margin:0;color:#aaa2b7;font-size:11px;line-height:1.4}
+    .release-cta{display:block;margin-top:auto;padding:10px 8px;border-radius:9px;background:#a879ff;color:#100b18;text-align:center;text-decoration:none;font-size:11px;font-weight:900}
+    .release-cta:hover{background:#c4a5ff}
+    .releases-disclaimer{margin:24px 0;color:#9991a5;font-size:11px;line-height:1.55}
+    @media(min-width:900px){.release-card{flex-basis:224px;width:224px}}
+    @media(max-width:600px){.releases-page{padding:20px 13px 55px}.releases-hero{padding:25px 19px;border-radius:16px;margin-bottom:30px}.release-shelf{margin:28px 0 36px}.release-track{gap:12px;margin-right:-13px;padding-right:13px}.release-card{flex-basis:174px;width:174px;border-radius:12px}.release-card-body{padding:10px}.release-card h3{font-size:13px}.release-shelf-heading{align-items:start}.release-shelf-mark{font-size:9px}}
+
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -2345,47 +2377,21 @@
 
   <section id="info-page" class="info-page hidden" aria-live="polite"></section>
   <section id="releases-page" class="releases-page hidden" aria-labelledby="releases-title">
-    <span class="catalog-eyebrow">NOVEDADES PLAYSTATION · PS5 Y PS4</span>
-    <h1 id="releases-title">Estrenos de PS5 y PS4: preventas y juegos nuevos</h1>
-    <p class="releases-intro">Descubrí los próximos lanzamientos y los juegos que llegaron recientemente a PlayStation. Consultá por disponibilidad, cuenta primaria o secundaria y precio actualizado.</p>
-
+    <div class="releases-hero">
+      <span class="catalog-eyebrow">GALAXY GAME · NOVEDADES PLAYSTATION</span>
+      <h1 id="releases-title">Estrenos <span>PS4 y PS5</span></h1>
+      <p class="releases-intro">Conocé los próximos lanzamientos y descubrí los juegos que acaban de llegar. Elegí tu próximo juego y consultá por cuenta primaria o secundaria.</p>
+      <div class="releases-hero-tags"><span>🎮 PS4 y PS5</span><span>✦ Preventas</span><span>↗ Novedades</span></div>
+    </div>
     <section class="release-shelf" aria-labelledby="release-preorders-title">
-      <div class="release-shelf-heading">
-        <div><span class="release-section-kicker">RESERVALOS ANTES DE SU LANZAMIENTO</span><h2 id="release-preorders-title">En preventa <span>(2)</span></h2></div>
-        <span class="release-shelf-mark">PRÓXIMAMENTE</span>
-      </div>
-      <div class="releases-grid">
-        <article class="release-card">
-          <div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">26 ENE 2027</span></div>
-          <h3>Forza Horizon 6</h3><p class="release-status">Lanzamiento · 26 de enero de 2027</p>
-          <div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div>
-          <a class="release-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20la%20preventa%20de%20Forza%20Horizon%206%20para%20PS5." target="_blank" rel="noopener">Consultar preventa <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="release-card">
-          <div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">20 MAY 2027</span></div>
-          <h3>God of War Laufey</h3><p class="release-status">Lanzamiento · 20 de mayo de 2027</p>
-          <div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div>
-          <a class="release-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20la%20preventa%20de%20God%20of%20War%20Laufey%20para%20PS5." target="_blank" rel="noopener">Consultar preventa <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
+      <div class="release-shelf-heading"><div><span class="release-section-kicker">RESERVALOS ANTES DE SU LANZAMIENTO</span><h2 id="release-preorders-title">Próximamente <span>(2)</span></h2></div><span class="release-shelf-mark">EN PREVENTA</span></div>
+      <div id="release-preorders-track" class="release-track" aria-label="Juegos en preventa"></div>
     </section>
-
     <section class="release-shelf" aria-labelledby="release-new-title">
-      <div class="release-shelf-heading">
-        <div><span class="release-section-kicker">LANZAMIENTOS RECIENTES</span><h2 id="release-new-title">Recién salidos <span>(7)</span></h2></div>
-        <span class="release-shelf-mark">NOVEDADES</span>
-      </div>
-      <div class="releases-grid">
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">10 DIC 2026</span></div><h3>Attack on Titan 3</h3><p class="release-status">Lanzado · 10 de diciembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20Attack%20on%20Titan%203%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">03 DIC 2026</span></div><h3>Rayman Legends Retold</h3><p class="release-status">Lanzado · 3 de diciembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20Rayman%20Legends%20Retold%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">19 NOV 2026</span></div><h3>Grand Theft Auto VI</h3><p class="release-status">Lanzado · 19 de noviembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20GTA%20VI%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">19 NOV 2026</span></div><h3>Grand Theft Auto VI: Ultimate Edition</h3><p class="release-status">Lanzado · 19 de noviembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20GTA%20VI%20Ultimate%20Edition%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">13 NOV 2026</span></div><h3>BOMBANANA!</h3><p class="release-status">Lanzado · 13 de noviembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20BOMBANANA%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">10 NOV 2026</span></div><h3>Shrek 2 Remastered</h3><p class="release-status">Lanzado · 10 de noviembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20Shrek%202%20Remastered%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-        <article class="release-card"><div class="release-card-top"><span class="release-platform">PS5</span><span class="release-date">03 NOV 2026</span></div><h3>Solo Leveling: ARISE OVERDRIVE</h3><p class="release-status">Lanzado · 3 de noviembre de 2026</p><div class="release-price"><span>Primaria y secundaria</span><strong>Consultar precio</strong></div><a class="release-cta" href="https://wa.me/5492615440725?text=Hola%2C%20quiero%20consultar%20Solo%20Leveling%20ARISE%20OVERDRIVE%20para%20PS5." target="_blank" rel="noopener">Consultar disponibilidad <span aria-hidden="true">↗</span></a></article>
-      </div>
+      <div class="release-shelf-heading"><div><span class="release-section-kicker">YA DISPONIBLES</span><h2 id="release-new-title">Recién estrenados <span>(7)</span></h2></div><span class="release-shelf-mark">ÚLTIMOS LANZAMIENTOS</span></div>
+      <div id="release-new-track" class="release-track" aria-label="Juegos recién estrenados"></div>
     </section>
-    <p class="releases-disclaimer">Los precios y la disponibilidad se confirman por WhatsApp antes de comprar. Los estrenos se muestran como novedades y no se agregan automáticamente al carrito hasta confirmar stock.</p>
+    <p class="releases-disclaimer">Las fechas y la disponibilidad pueden variar según la publicación oficial. Consultá por WhatsApp para confirmar precio y modalidad de cuenta antes de comprar.</p>
   </section>
   <section class="catalog-heading" id="catalog-heading">
     <div class="catalog-heading-copy"><span class="catalog-eyebrow">JUEGOS DIGITALES</span><h1 id="catalog-platform-title">Todos los juegos</h1><p id="catalog-platform-subtitle">Cuentas originales · Elegí tu consola</p></div>
@@ -3642,6 +3648,49 @@
     document.getElementById("admin-panel").addEventListener("toggle",()=>{});
     const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();refreshAdminCovers();}});
     adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
+
+
+    const GALAXY_RELEASES = {
+      preorders: [
+        {title:"Forza Horizon 6",platform:"PS5",date:"26 ENE 2027",status:"Lanzamiento previsto · 26 de enero de 2027"},
+        {title:"God of War Laufey",platform:"PS5",date:"20 MAY 2027",status:"Lanzamiento previsto · 20 de mayo de 2027"}
+      ],
+      new: [
+        {title:"Attack on Titan 3",platform:"PS5",date:"10 DIC 2026",status:"Lanzado · 10 de diciembre de 2026"},
+        {title:"Rayman Legends Retold",platform:"PS5",date:"03 DIC 2026",status:"Lanzado · 3 de diciembre de 2026"},
+        {title:"Grand Theft Auto VI",platform:"PS5",date:"19 NOV 2026",status:"Lanzado · 19 de noviembre de 2026"},
+        {title:"Grand Theft Auto VI: Ultimate Edition",platform:"PS5",date:"19 NOV 2026",status:"Edición especial · 19 de noviembre de 2026"},
+        {title:"BOMBANANA!",platform:"PS5",date:"13 NOV 2026",status:"Lanzado · 13 de noviembre de 2026"},
+        {title:"Shrek 2 Remastered",platform:"PS5",date:"10 NOV 2026",status:"Lanzado · 10 de noviembre de 2026"},
+        {title:"Solo Leveling: ARISE OVERDRIVE",platform:"PS5",date:"03 NOV 2026",status:"Lanzado · 3 de noviembre de 2026"}
+      ]
+    };
+    function releaseEscape(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function renderReleaseCards(items,hostId){
+      const host=document.getElementById(hostId);if(!host)return;
+      host.innerHTML=items.map(game=>{
+        const message=encodeURIComponent("Hola Galaxy Game, quiero consultar "+game.title+" para "+game.platform+". ¿Tienen cuenta primaria o secundaria?");
+        return '<article class="release-card" data-release-title="'+releaseEscape(game.title)+'"><div class="release-art"><span class="release-platform">'+releaseEscape(game.platform)+'</span><span class="release-date">'+releaseEscape(game.date)+'</span></div><div class="release-card-body"><h3>'+releaseEscape(game.title)+'</h3><p class="release-status">'+releaseEscape(game.status)+'</p><a class="release-cta" href="https://wa.me/5492615440725?text='+message+'" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article>';
+      }).join("");
+    }
+    async function loadReleaseCovers(){
+      const all=[...GALAXY_RELEASES.preorders,...GALAXY_RELEASES.new];
+      try{
+        const response=await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/igdb-covers",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({games:all.map(g=>g.title)})});
+        if(!response.ok)throw new Error("IGDB no disponible");
+        const data=await response.json();
+        const normalize=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+        const covers=new Map((data.games||[]).filter(x=>x.name&&x.cover).map(x=>[normalize(x.name),x.cover]));
+        document.querySelectorAll(".release-card").forEach(card=>{
+          const cover=covers.get(normalize(card.dataset.releaseTitle));if(!cover)return;
+          const img=document.createElement("img");img.src=cover;img.alt="Portada de "+card.dataset.releaseTitle;img.loading="lazy";img.onerror=()=>img.remove();
+          card.querySelector(".release-art").prepend(img);
+        });
+      }catch(e){console.warn("Galaxy Game: no se pudieron cargar las portadas de estrenos.",e);}
+    }
+    renderReleaseCards(GALAXY_RELEASES.preorders,"release-preorders-track");
+    renderReleaseCards(GALAXY_RELEASES.new,"release-new-track");
+    loadReleaseCovers();
 
     // Carga arte de cada juego desde IGDB: una misma portada para PS4 y PS5.
     async function loadIgdbCovers() {
