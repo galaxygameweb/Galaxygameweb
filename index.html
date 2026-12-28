@@ -2160,6 +2160,13 @@
     .brand-menu > #main-nav a { min-width:0; }
     @media(max-width:699px) { .brand-menu > #main-nav { width:min(92vw,360px); } }
 
+
+    /* Estado del desplegable: respetar siempre el atributo open de <details>,
+       incluso en escritorio, donde hay reglas antiguas para .main-nav. */
+    details.brand-menu:not([open]) > #main-nav { display:none !important; }
+    details.brand-menu[open] > #main-nav { display:grid !important; }
+    details.brand-menu { align-self:center; }
+    details.brand-menu > summary { -webkit-tap-highlight-color:transparent; }
   </style>
 </head>
 <body>
@@ -3038,8 +3045,7 @@
       }
       document.querySelectorAll("[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === route));
       renderCatalog();
-      document.getElementById("main-nav").classList.add("hidden");
-      document.getElementById("menu-toggle").setAttribute("aria-expanded","false");
+      // El menú se controla desde <details>; no ocultarlo al renderizar una ruta.
       window.scrollTo({top:0,behavior:"smooth"});
     }
     function routeFromHash() {
