@@ -280,6 +280,15 @@
     .info-tile { background:#17131f; border:1px solid rgba(164,119,245,.25); border-radius:15px; padding:15px; }
     .info-tile strong { display:block; color:#fff; margin-bottom:7px; }
     .info-tile p { margin:0; font-size:13px; }
+    .about-lead { font-size:17px; max-width:850px; }
+    .about-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:16px 0; }
+    .about-steps article { background:#17131f; border:1px solid rgba(164,119,245,.25); border-radius:15px; padding:16px; }
+    .about-steps b { color:#c5a5ff; }
+    .about-steps p,.about-contact p { margin:8px 0 0; font-size:13px; }
+    .about-contact { display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+    .about-email { color:#d4baff; font-weight:700; }
+    .about-legal { margin-top:28px; padding-top:16px; border-top:1px solid rgba(164,119,245,.2); font-size:12px; }
+    @media(max-width:600px) { .about-steps { grid-template-columns:1fr; } }
     .info-cta { display:inline-block; text-decoration:none; color:#180f23; background:#b68cff; border-radius:12px; padding:13px 18px; font-weight:900; margin-top:10px; }
     .site-footer { padding:28px 18px 35px; background:#08070c; border-top:1px solid rgba(164,119,245,.22); text-align:center; }
     .footer-brand { color:#fff; font-weight:950; letter-spacing:2px; }
@@ -2183,6 +2192,7 @@
         <a href="#ofertas" data-route="offers">Ofertas</a>
         <a href="#ps-plus" data-route="plus">PS Plus</a>
         <a href="#ayuda" data-route="help">Ayuda</a>
+        <a href="#nosotros" data-route="about">Quiénes somos</a>
       </nav>
     </details>
     <div class="topbar-actions">
@@ -3005,7 +3015,7 @@
       const isHome = route === "home";
       const isCatalog = ["ps4","ps5","offers"].includes(route);
       const isPs3 = route === "ps3";
-      const isInfo = ["plus","help"].includes(route);
+      const isInfo = ["plus","help","about"].includes(route);
       routeSections.forEach(key => {
         const el = key === "most-requested-carousel" || key === "under-15k-carousel" ? document.getElementById(key) : document.querySelector(key.startsWith("hero") || key==="feature-banner" || key==="trust-strip" ? "."+key : "."+key);
         if (el) {
@@ -3039,8 +3049,10 @@
         const info = document.getElementById("info-page");
         if (route === "plus") {
           info.innerHTML = `<span class="catalog-eyebrow">MEMBRESÍAS PLAYSTATION</span><h1>PS Plus <span style="color:#fff">— 3 niveles</span></h1><p>Elegí el plan que buscás. Consultanos por duración, disponibilidad y precio actualizado antes de pagar.</p><div class="plus-levels"><article class="plus-level"><div class="plus-art essential">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>PLAN BÁSICO</small><h3>PS Plus Essential</h3><p>Multijugador online y beneficios mensuales.</p><a href="https://wa.me/5492615440725?text=Quiero%20consultar%20PS%20Plus%20Essential" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article><article class="plus-level featured"><div class="plus-art extra">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>MÁS CONTENIDO</small><h3>PS Plus Extra</h3><p>Todo lo de Essential y acceso al catálogo de juegos.</p><a href="https://wa.me/5492615440725?text=Quiero%20consultar%20PS%20Plus%20Extra" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article><article class="plus-level"><div class="plus-art deluxe">✚<small>PLAYSTATION PLUS</small></div><div class="plus-copy"><small>PLAN COMPLETO</small><h3>PS Plus Deluxe</h3><p>Beneficios Extra y catálogo de clásicos seleccionados.</p><a href="https://wa.me/5492615440725?text=Quiero%20consultar%20PS%20Plus%20Deluxe" target="_blank" rel="noopener">Consultar disponibilidad ↗</a></div></article></div>`;
-        } else {
+        } else if (route === "help") {
           info.innerHTML = `<span class="catalog-eyebrow">ESTAMOS PARA AYUDARTE</span><h1>Ayuda y preguntas frecuentes</h1><div class="info-grid"><div class="info-tile"><strong>¿Cómo compro?</strong><p>Elegí un juego, seleccioná PS4 o PS5 y cuenta Primaria o Secundaria. Agregalo al carrito y elegí el medio de pago.</p></div><div class="info-tile"><strong>¿Cuál es la diferencia?</strong><p>Primaria: jugás desde tu usuario personal. Secundaria: jugás desde la cuenta entregada y necesitás conexión.</p></div><div class="info-tile"><strong>¿Cómo recibo?</strong><p>Después de confirmar el pago, coordinamos la entrega digital y te asistimos con la instalación.</p></div><div class="info-tile"><strong>¿Qué pagos aceptan?</strong><p>Transferencia y tarjeta mediante Mercado Pago, según las opciones habilitadas en el checkout.</p></div><div class="info-tile"><strong>¿Tengo garantía?</strong><p>Galaxy Game incluye garantía y soporte para ayudarte con la instalación y posventa.</p></div><div class="info-tile"><strong>¿Necesitás asistencia?</strong><p>Escribinos y te ayudamos a elegir el juego y la modalidad correcta.</p></div></div><a class="info-cta" href="https://wa.me/5492615440725" target="_blank" rel="noopener">Hablar con soporte</a>`;
+        } else {
+          info.innerHTML = `<span class="catalog-eyebrow">CONOCÉ NUESTRA TIENDA</span><h1>Quiénes somos</h1><p class="about-lead">En Galaxy Game hacemos que elegir tu próximo juego sea simple, claro y acompañado. Somos una tienda digital enfocada en juegos para PlayStation 4 y PlayStation 5, con distintas modalidades de cuenta para que puedas elegir la que mejor se adapte a vos.</p><div class="info-grid"><div class="info-tile"><strong>🎮 Juegos digitales</strong><p>Un catálogo de juegos para PS4 y PS5, con opciones de cuenta primaria y secundaria. La modalidad disponible se informa en cada producto.</p></div><div class="info-tile"><strong>⚡ Entrega inmediata</strong><p>Una vez confirmado el pago, coordinamos la entrega digital de tu compra y te indicamos cómo continuar.</p></div><div class="info-tile"><strong>🛡️ Garantía y acompañamiento</strong><p>Tu compra incluye garantía y soporte para ayudarte con la instalación y resolver consultas de posventa. Consultá las condiciones antes de comprar.</p></div></div><h2>Cómo trabajamos</h2><div class="about-steps"><article><b>01 · Elegís</b><p>Buscá tu juego, elegí PS4 o PS5 y revisá si preferís cuenta primaria o secundaria.</p></article><article><b>02 · Pagás</b><p>Agregá el producto al carrito y completá el checkout con uno de los medios de pago disponibles.</p></article><article><b>03 · Recibís</b><p>Confirmado el pago, te enviamos los datos e indicaciones para instalar y empezar a jugar.</p></article></div><h2>Estamos para ayudarte</h2><p>Si tenés dudas antes o después de comprar, podés comunicarte con nuestro equipo de soporte.</p><div class="about-contact"><a class="info-cta" href="https://wa.me/5492615440725" target="_blank" rel="noopener">WhatsApp · Soporte Galaxy Game</a><a class="about-email" href="mailto:galaxygame.soporte@gmail.com">galaxygame.soporte@gmail.com</a><p>Atención: todos los días de 10:00 a 22:00 hs.</p></div><p class="about-legal">Galaxy Game es una tienda independiente y no está afiliada, patrocinada ni respaldada por Sony Interactive Entertainment. PlayStation, PS4 y PS5 son marcas de sus respectivos propietarios.</p>`;
         }
       }
       document.querySelectorAll("[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === route));
@@ -3050,7 +3062,7 @@
     }
     function routeFromHash() {
       const key = (location.hash || "#inicio").replace("#","");
-      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ps3:"ps3",ofertas:"offers","ps-plus":"plus",ayuda:"help"};
+      const map = {inicio:"home",ps4:"ps4",ps5:"ps5",ps3:"ps3",ofertas:"offers","ps-plus":"plus",ayuda:"help",nosotros:"about"};
       setRoute(map[key] || "home");
     }
     document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", () => {
