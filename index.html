@@ -41,6 +41,10 @@
     .shelf-kicker { color:var(--muted); font-size:10px; }
     @media(min-width:768px) { .shelf-card { flex-basis:170px; width:170px; } }
     @media (min-width:768px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    .inquiry-card .card-cover-wrap { position:relative; }
+    .inquiry-card .card-cover-wrap img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
+    .inquiry-card .card-body { gap:9px; }
+    .inquiry-card .primary-btn { font-size:12px; padding:11px 8px; }
     .card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; }
     .shelf-card { position:relative; }
     .shelf-promo-badge { top:8px; left:8px; right:auto; transform:none; }
@@ -2825,7 +2829,16 @@
       { id:"assassins-creed-mirage", title:"Assassin's Creed Mirage", ps5Native:true, synopsis:"Juego digital para PlayStation. Consultá disponibilidad y detalles.", cover:"https://media.gamestop.com/i/gamestop/20000926-2e0ec255?fmt=auto&h=768&w=768", variants:{PS4:{primaria:12720,secundaria:8720},PS5:{primaria:12720,secundaria:8720}} },
       { id:"assetto-corsa-competizione", title:"Assetto Corsa Competizione", ps5Native:true, synopsis:"Juego digital para PlayStation. Consultá disponibilidad y detalles.", cover:"https://www.bigbang.ba/upload/catalog/product/984783/2bf0dd2484f66ae825d232769a61fdabe5c8bc7c_690172ee68d9c.jpg", variants:{PS4:{primaria:29800,secundaria:25300},PS5:{primaria:29800,secundaria:25300}} },
       { id:"blair-witch", title:"Blair Witch", ps5Native:true, synopsis:"Juego digital para PlayStation. Consultá disponibilidad y detalles.", cover:"https://media.gamestop.com/i/gamestop/11103238/Blair-Witch---PlayStation-4?fmt=auto&h=768&w=768", variants:{PS4:{primaria:5520,secundaria:3920},PS5:{primaria:5520,secundaria:3920}} },
-      { id:"borderlands-3", title:"Borderlands 3", ps5Native:true, synopsis:"Juego digital para PlayStation. Consultá disponibilidad y detalles.", cover:"https://ecommerce.datablitz.com.ph/cdn/shop/files/5026555427159_1024x.jpg?v=1728647724", variants:{PS4:{primaria:5520,secundaria:3920},PS5:{primaria:6720,secundaria:3920}} }
+      { id:"borderlands-3", title:"Borderlands 3", ps5Native:true, synopsis:"Juego digital para PlayStation. Consultá disponibilidad y detalles.", cover:"https://ecommerce.datablitz.com.ph/cdn/shop/files/5026555427159_1024x.jpg?v=1728647724", variants:{PS4:{primaria:5520,secundaria:3920},PS5:{primaria:6720,secundaria:3920}} },
+      { id:"solo-leveling-arise-overdrive", title:"Solo Leveling: ARISE OVERDRIVE", synopsis:"Acción y aventura basada en el universo de Solo Leveling.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"shrek-2-remastered", title:"Shrek 2 Remastered", synopsis:"Aventura y diversión en el universo de Shrek.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"bombanana", title:"BOMBANANA!", synopsis:"Acción arcade y desafíos explosivos.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"grand-theft-auto-vi", title:"Grand Theft Auto VI", synopsis:"Aventura de mundo abierto de Rockstar Games.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"gta-vi-ultimate-edition", title:"Grand Theft Auto VI: Ultimate Edition", synopsis:"Edición especial de Grand Theft Auto VI.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"rayman-legends-retold", title:"Rayman Legends Retold", synopsis:"Aventura de plataformas protagonizada por Rayman.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"attack-on-titan-3", title:"Attack on Titan 3", synopsis:"Acción inspirada en el universo de Attack on Titan.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"forza-horizon-6", title:"Forza Horizon 6", synopsis:"Experiencia de conducción y mundo abierto de Forza Horizon.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } },
+      { id:"god-of-war-laufey", title:"God of War Laufey", synopsis:"Próximo título listado en la sección de estrenos.", inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } }
     ];
     let platformFilter = "ALL", search = "", activeGame = null, activePlatform = null, activeMode = null;
     let cart = JSON.parse(localStorage.getItem("galaxy_cart") || "[]");
@@ -2877,10 +2890,11 @@
         const hasPlatform = platformFilter === "ALL" || plats.includes(platformFilter);
         const matchesSearch = g.title.toLowerCase().includes(search.toLowerCase());
         const lowest = plats.flatMap(platform => Object.entries(g.variants[platform] || {}).map(([mode,cost]) => pricingFor(g,platform,mode,cost).now)).filter(Number.isFinite);
-        const hasOffer = lowest.length && Math.min(...lowest) < 15000;
+        const hasOffer = !g.inquiryOnly && lowest.length && Math.min(...lowest) < 15000;
         return hasPlatform && matchesSearch && (catalogFilter !== "OFFERS" || hasOffer);
       });
       const cheapest = (g) => {
+        if (g.inquiryOnly) return Infinity;
         const platform = platformFilter === "ALL" ? null : platformFilter;
         const costs = Object.entries(g.variants || {}).filter(([p]) => !platform || p === platform).flatMap(([pl,m]) => Object.entries(m || {}).map(([mode,cost]) => pricingFor(g,pl,mode,cost).now));
         return costs.length ? Math.min(...costs) : Infinity;
@@ -2897,6 +2911,15 @@
       label.textContent = platformFilter === "ALL" ? "PS4 + PS5" : "Catálogo " + platformFilter;
       filtered.forEach((g) => {
         const plats = platformFilter === "ALL" ? Object.keys(g.variants || {}) : [platformFilter];
+        if (g.inquiryOnly) {
+          const platform = plats.includes("PS5") ? "PS5" : plats[0];
+          const card = document.createElement("article");
+          card.className = "card inquiry-card";
+          const message = encodeURIComponent("Hola Galaxy Game, quiero consultar disponibilidad de " + g.title + " para " + platform + ". ¿Tienen cuenta primaria o secundaria?");
+          card.innerHTML = `<span class="promo-badge">ESTRENO</span><div class="card-cover-wrap"><img src="${getGameCover(g, platform)}" alt="Portada de ${g.title} para ${platform}" loading="lazy"><span class="card-platform-chip">${platform}</span></div><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">JUEGO DIGITAL · CONSULTAR STOCK</div><a class="primary-btn" href="https://wa.me/5492615440725?text=${message}" target="_blank" rel="noopener">Consultar disponibilidad</a></div>`;
+          grid.appendChild(card);
+          return;
+        }
         const selectedPlatform = plats.includes(platformFilter) ? platformFilter : (plats.includes("PS5") ? "PS5" : plats[0]);
         const modes = g.variants[selectedPlatform] || {};
         const entries = Object.entries(modes).filter(([,cost]) => Number(cost) > 0);
