@@ -2324,6 +2324,33 @@
     @media(min-width:900px){.release-card{flex-basis:224px;width:224px}}
     @media(max-width:600px){.releases-page{padding:20px 13px 55px}.releases-hero{padding:25px 19px;border-radius:16px;margin-bottom:30px}.release-shelf{margin:28px 0 36px}.release-track{gap:12px;margin-right:-13px;padding-right:13px}.release-card{flex-basis:174px;width:174px;border-radius:12px}.release-card-body{padding:10px}.release-card h3{font-size:13px}.release-shelf-heading{align-items:start}.release-shelf-mark{font-size:9px}}
 
+
+    .release-featured{display:grid;grid-template-columns:minmax(220px,.85fr) 1.15fr;overflow:hidden;margin:0 0 42px;border:1px solid rgba(168,121,255,.38);border-radius:20px;background:radial-gradient(ellipse at 85% 15%,rgba(139,77,255,.28),transparent 48%),linear-gradient(120deg,#21152f,#0d0b12 75%);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+    .release-featured-art{position:relative;min-height:300px;background:linear-gradient(145deg,#382354,#111018);overflow:hidden}
+    .release-featured-art img{width:100%;height:100%;min-height:300px;position:absolute;inset:0;object-fit:cover}
+    .release-featured-art:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(9,8,13,.72))}
+    .release-featured-label{position:absolute;z-index:2;top:16px;left:16px;padding:8px 11px;border-radius:6px;background:#a879ff;color:#120d1b;font-size:10px;font-weight:950;letter-spacing:1px}
+    .release-featured-copy{align-self:center;padding:clamp(22px,4vw,42px)}
+    .release-featured-copy h2{margin:9px 0;font-size:clamp(28px,4vw,43px);line-height:1.08}
+    .release-featured-date{color:#c5bbd2;font-size:13px}
+    .release-countdown{display:flex;gap:10px;margin:22px 0}
+    .release-countdown div{min-width:64px;padding:12px 8px;border:1px solid rgba(185,154,255,.3);border-radius:10px;background:rgba(168,121,255,.1);text-align:center}
+    .release-countdown strong{display:block;color:#fff;font-size:clamp(25px,4vw,36px);font-variant-numeric:tabular-nums;line-height:1.1}
+    .release-countdown span{display:block;margin-top:5px;color:#c5a3ff;font-size:9px;font-weight:900;letter-spacing:1px}
+    .release-featured-cta{display:inline-flex;padding:12px 18px;border-radius:9px;background:#a879ff;color:#100b18;text-decoration:none;font-size:12px;font-weight:900}
+    .release-timeline{margin:0 0 44px;padding:23px 20px;border:1px solid rgba(168,121,255,.23);border-radius:17px;background:linear-gradient(135deg,rgba(31,22,44,.82),rgba(12,11,17,.9))}
+    .release-timeline-track{position:relative;display:flex;gap:0;overflow-x:auto;padding:24px 5px 13px;scrollbar-width:thin;scrollbar-color:#a879ff #17131f}
+    .release-timeline-track:before{content:"";position:absolute;left:15px;right:15px;top:39px;height:2px;background:linear-gradient(90deg,#7550aa,#b99aff,#7550aa)}
+    .release-timeline-item{position:relative;z-index:1;flex:0 0 116px;min-width:0;padding:0 7px;border:0;background:none;color:#fff;text-align:center;cursor:pointer}
+    .release-timeline-dot{display:block;width:13px;height:13px;margin:9px auto 12px;border:3px solid #c6a5ff;border-radius:50%;background:#171020;box-shadow:0 0 0 4px rgba(168,121,255,.12)}
+    .release-timeline-item.active .release-timeline-dot{background:#c5a3ff;box-shadow:0 0 0 6px rgba(168,121,255,.2),0 0 18px #a879ff}
+    .release-timeline-date{display:block;color:#c5a3ff;font-size:11px;font-weight:900}
+    .release-timeline-name{display:block;margin-top:5px;color:#e8e1f1;font-size:10px;line-height:1.3}
+    .release-timeline-state{display:block;margin-top:5px;color:#9991a5;font-size:9px}
+    .release-timeline-detail{min-height:40px;margin:10px 0 0;padding:12px 14px;border-radius:9px;background:rgba(168,121,255,.09);color:#d8c9eb;font-size:12px;line-height:1.5}
+    .release-timeline-hint{margin:9px 0 0;color:#8f879a;font-size:10px}
+    @media(max-width:650px){.release-featured{grid-template-columns:1fr}.release-featured-art{min-height:215px;aspect-ratio:16/9}.release-featured-art img{min-height:0}.release-featured-copy{padding:22px 17px}.release-countdown{gap:7px}.release-countdown div{flex:1;min-width:0;padding:11px 4px}.release-countdown strong{font-size:27px}.release-timeline{padding:18px 12px}.release-timeline-item{flex-basis:100px}}
+
   </style>
 </head>
 <body>
@@ -2380,9 +2407,29 @@
     <div class="releases-hero">
       <span class="catalog-eyebrow">GALAXY GAME · NOVEDADES PLAYSTATION</span>
       <h1 id="releases-title">Estrenos <span>PS4 y PS5</span></h1>
-      <p class="releases-intro">Conocé los próximos lanzamientos y descubrí los juegos que acaban de llegar. Elegí tu próximo juego y consultá por cuenta primaria o secundaria.</p>
+      <p class="releases-intro">Seguí los lanzamientos, descubrí las novedades y preparate para tu próximo juego.</p>
       <div class="releases-hero-tags"><span>🎮 PS4 y PS5</span><span>✦ Preventas</span><span>↗ Novedades</span></div>
     </div>
+    <section class="release-featured" aria-labelledby="release-featured-title">
+      <div class="release-featured-art"><img id="release-featured-cover" alt="Portada de Forza Horizon 6" loading="lazy"><span class="release-featured-label">PRÓXIMO GRAN ESTRENO</span></div>
+      <div class="release-featured-copy">
+        <span class="release-section-kicker">EL LANZAMIENTO MÁS ESPERADO</span>
+        <h2 id="release-featured-title">Forza Horizon 6</h2>
+        <p class="release-featured-date">Sale el martes 26 de enero de 2027 · PS5</p>
+        <div class="release-countdown" aria-live="off">
+          <div><strong id="release-countdown-days">--</strong><span>DÍAS</span></div>
+          <div><strong id="release-countdown-hours">--</strong><span>HORAS</span></div>
+          <div><strong id="release-countdown-minutes">--</strong><span>MIN</span></div>
+          <div><strong id="release-countdown-seconds">--</strong><span>SEG</span></div>
+        </div>
+        <a class="release-featured-cta" href="https://wa.me/5492615440725?text=Hola%20Galaxy%20Game%2C%20quiero%20consultar%20la%20preventa%20de%20Forza%20Horizon%206%20para%20PS5." target="_blank" rel="noopener">Consultar preventa ↗</a>
+      </div>
+    </section>
+    <section class="release-timeline" aria-labelledby="release-timeline-title">
+      <div class="release-shelf-heading"><div><span class="release-section-kicker">CALENDARIO DE LANZAMIENTOS</span><h2 id="release-timeline-title">Línea del tiempo</h2></div><span class="release-shelf-mark">TOCÁ UN JUEGO</span></div>
+      <div class="release-timeline-track" id="release-timeline-track"></div>
+      <p class="release-timeline-hint">Seleccioná un lanzamiento para ver su fecha y estado.</p>
+    </section>
     <section class="release-shelf" aria-labelledby="release-preorders-title">
       <div class="release-shelf-heading"><div><span class="release-section-kicker">RESERVALOS ANTES DE SU LANZAMIENTO</span><h2 id="release-preorders-title">Próximamente <span>(2)</span></h2></div><span class="release-shelf-mark">EN PREVENTA</span></div>
       <div id="release-preorders-track" class="release-track" aria-label="Juegos en preventa"></div>
@@ -3649,6 +3696,43 @@
     const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();refreshAdminCovers();}});
     adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
 
+
+
+    const RELEASE_TIMELINE = [
+      {title:"Solo Leveling: ARISE OVERDRIVE",date:"2026-11-03",label:"3 NOV",state:"Estrenado"},
+      {title:"Shrek 2 Remastered",date:"2026-11-10",label:"10 NOV",state:"Estrenado"},
+      {title:"BOMBANANA!",date:"2026-11-13",label:"13 NOV",state:"Estrenado"},
+      {title:"Grand Theft Auto VI",date:"2026-11-19",label:"19 NOV",state:"Estrenado"},
+      {title:"Grand Theft Auto VI: Ultimate Edition",date:"2026-11-19",label:"19 NOV",state:"Estrenado"},
+      {title:"Rayman Legends Retold",date:"2026-12-03",label:"3 DIC",state:"Estrenado"},
+      {title:"Attack on Titan 3",date:"2026-12-10",label:"10 DIC",state:"Estrenado"},
+      {title:"Forza Horizon 6",date:"2027-01-26",label:"26 ENE",state:"Próximamente"},
+      {title:"God of War Laufey",date:"2027-05-20",label:"20 MAY",state:"Próximamente"}
+    ];
+    function renderReleaseTimeline(){
+      const host=document.getElementById("release-timeline-track");if(!host)return;
+      host.innerHTML=RELEASE_TIMELINE.map((g,i)=>'<button type="button" class="release-timeline-item'+(i===7?' active':'')+'" data-release-timeline="'+i+'"><span class="release-timeline-date">'+g.label+'</span><span class="release-timeline-dot"></span><span class="release-timeline-name">'+releaseEscape(g.title)+'</span><span class="release-timeline-state">'+g.state+'</span></button>').join("");
+      const detail=document.createElement("p");detail.id="release-timeline-detail";detail.className="release-timeline-detail";detail.textContent="Forza Horizon 6 · 26 de enero de 2027 · Próximo gran estreno de PS5.";
+      host.parentElement.appendChild(detail);
+      host.addEventListener("click",event=>{
+        const button=event.target.closest("[data-release-timeline]");if(!button)return;
+        const item=RELEASE_TIMELINE[Number(button.dataset.releaseTimeline)];
+        host.querySelectorAll(".release-timeline-item").forEach(el=>el.classList.toggle("active",el===button));
+        detail.textContent=item.title+" · "+new Date(item.date+"T12:00:00").toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"})+" · "+item.state+".";
+      });
+    }
+    function updateReleaseCountdown(){
+      const target=new Date("2027-01-26T00:00:00-03:00").getTime();
+      let diff=Math.max(0,target-Date.now());
+      const days=Math.floor(diff/86400000);diff%=86400000;
+      const hours=Math.floor(diff/3600000);diff%=3600000;
+      const minutes=Math.floor(diff/60000);const seconds=Math.floor((diff%60000)/1000);
+      const values={ "release-countdown-days":days,"release-countdown-hours":hours,"release-countdown-minutes":minutes,"release-countdown-seconds":seconds };
+      Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,"0");});
+    }
+    renderReleaseTimeline();
+    updateReleaseCountdown();
+    setInterval(updateReleaseCountdown,1000);
 
     const GALAXY_RELEASES = {
       preorders: [
