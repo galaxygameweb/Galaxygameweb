@@ -2148,15 +2148,19 @@
     }
     @media(prefers-reduced-motion:reduce) { .catalog-grid .card-cover-wrap > img { transition:none !important; } }
 
+  
+    /* El logotipo funciona como disparador del menú principal. */
+    .brand-logo { cursor:pointer !important; user-select:none !important; }
+    .brand-logo:focus-visible { outline:2px solid #b78aff !important; outline-offset:5px !important; border-radius:5px !important; }
+
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand brand-logo" href="#inicio" aria-label="Galaxy Game inicio">
+    <a class="brand brand-logo" href="#inicio" aria-label="Abrir menú de Galaxy Game" aria-expanded="false" aria-controls="main-nav">
       <span class="brand-wordmark">GALAXY <b>GAME</b></span>
     </a>
     <div class="topbar-actions">
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ <span>Menú</span></button>
       <button id="open-search" class="icon-action" type="button" aria-label="Buscar juegos">⌕</button>
       <button id="customer-account" class="icon-action account-icon" type="button" aria-label="Mi cuenta" title="Mi cuenta"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg></button>
       <button id="open-cart" class="cart-btn" type="button">Carrito (<span id="cart-count">0</span>)</button>
@@ -3038,11 +3042,17 @@
       if (a.hash) setTimeout(routeFromHash,0);
     }));
     window.addEventListener("hashchange", routeFromHash);
-    document.getElementById("menu-toggle").onclick = () => {
-      const nav = document.getElementById("main-nav");
-      const open = nav.classList.toggle("hidden") === false;
-      document.getElementById("menu-toggle").setAttribute("aria-expanded",String(open));
+    const brandMenu = document.querySelector(".brand-logo");
+    const mainNav = document.getElementById("main-nav");
+    brandMenu.onclick = (event) => {
+      event.preventDefault();
+      const open = mainNav.classList.toggle("hidden") === false;
+      brandMenu.setAttribute("aria-expanded", String(open));
     };
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mainNav.classList.add("hidden");
+      brandMenu.setAttribute("aria-expanded", "false");
+    }));
     document.getElementById("open-search").onclick = () => {
       location.hash = "#ps4";
       setTimeout(() => { const input=document.getElementById("search-input"); input.focus(); input.scrollIntoView({behavior:"smooth",block:"center"}); },80);
