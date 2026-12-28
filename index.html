@@ -1383,7 +1383,8 @@
 
     let COVER_OVERRIDES = {};
     function getGameCover(g, platform) {
-      return COVER_OVERRIDES[g.id + "|" + platform] || (g.covers && g.covers[platform]) || g.cover;
+      // Una sola ilustración limpia por juego, igual para las opciones PS4 y PS5.
+      return g.cover || COVER_OVERRIDES[g.id + "|" + platform] || (g.covers && g.covers[platform]) || "";
     }
 
     let catalogFilter = "ALL";
@@ -2121,31 +2122,31 @@
     const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();refreshAdminCovers();}});
     adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
 
-    // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
+    // Carga arte de cada juego desde IGDB: una misma portada para PS4 y PS5.
     async function loadIgdbCovers() {
-      const pending = GAMES.filter(g => (g.cover || "").includes("placehold.co"));
-      if (!pending.length) return;
+      const gamesToLoad = GAMES.slice();
+      if (!gamesToLoad.length) return;
       try {
         const response = await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/igdb-covers", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ games: pending.map(g => g.title) })
+          body: JSON.stringify({ games: gamesToLoad.map(g => g.title) })
         });
         if (!response.ok) throw new Error("No se pudieron obtener las carátulas");
         const data = await response.json();
-        const normalize = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+        const normalize = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
         let changed = false;
-        for (const game of pending) {
+        for (const game of gamesToLoad) {
           const match = (data.games || []).find(item => normalize(item.name) === normalize(game.title) && item.cover);
           if (!match) continue;
           game.cover = match.cover;
-          const supported = (match.platforms || []).map(p => p.toLowerCase());
-          game.covers = game.covers || {};
-          if (supported.some(p => p.includes("playstation 4") || p === "ps4")) game.covers.PS4 = match.cover;
-          if (supported.some(p => p.includes("playstation 5") || p === "ps5")) game.covers.PS5 = match.cover;
           changed = true;
         }
-        if (changed) renderCatalog();
+        if (changed) {
+          renderCatalog();
+          renderFeaturedCarousels();
+          if (activeGame) renderModalContent(activeGame);
+        }
       } catch (error) {
         console.warn("Galaxy Game: no se pudieron actualizar algunas carátulas IGDB.", error);
       }
