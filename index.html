@@ -1172,6 +1172,166 @@
       dialog#product-modal.mobile-product-modal .pdp-delivery-steps { display:none !important; }
     }
 
+
+    /* Ficha técnica elegante y unificada: jerarquía clara, menos ruido visual. */
+    dialog#product-modal.modal { width:min(1080px,96vw) !important; max-width:1080px !important; }
+    dialog#product-modal .modal-card {
+      padding:clamp(16px,2.5vw,28px) !important; gap:22px !important;
+      border:1px solid rgba(183,138,255,.22) !important;
+      border-radius:22px !important; background:#0f0d15 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero {
+      grid-template-columns:minmax(0,39%) minmax(0,1fr) !important;
+      min-height:clamp(330px,38vw,440px) !important;
+      gap:clamp(16px,2.5vw,28px) !important; padding:20px !important;
+      border:1px solid rgba(183,138,255,.22) !important; border-radius:18px !important;
+      background:#100d17 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-cover {
+      width:100% !important; max-height:410px !important; aspect-ratio:3/4 !important;
+      object-fit:contain !important; border:0 !important; border-radius:12px !important;
+      box-shadow:0 12px 34px rgba(0,0,0,.42) !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-info {
+      padding:clamp(12px,2vw,22px) !important; border:1px solid rgba(255,255,255,.08) !important;
+      border-radius:14px !important; background:rgba(10,8,15,.62) !important;
+    }
+    dialog#product-modal .pdp-kicker {
+      border:0 !important; border-radius:5px !important; padding:5px 8px !important;
+      background:rgba(169,112,255,.15) !important; color:#c9a9ff !important;
+      font-size:10px !important; letter-spacing:1.2px !important;
+    }
+    dialog#product-modal #modal-title {
+      margin:12px 0 9px !important; color:#fff !important;
+      font-size:clamp(23px,3vw,34px) !important; line-height:1.08 !important;
+      letter-spacing:-.7px !important;
+    }
+    dialog#product-modal #pdp-synopsis {
+      color:#c5bfce !important; font-size:14px !important; line-height:1.55 !important;
+    }
+    dialog#product-modal .pdp-price-list {
+      margin-top:18px !important; padding-top:14px !important;
+      border-top:1px solid rgba(255,255,255,.13) !important; gap:9px !important;
+    }
+    dialog#product-modal .pdp-price-row {
+      color:#bcb4c8 !important; font-size:11px !important;
+      letter-spacing:1px !important;
+    }
+    dialog#product-modal .pdp-price-row strong {
+      color:#d0b5ff !important; font-size:clamp(17px,2vw,22px) !important;
+    }
+    dialog#product-modal .step-block { padding:0 !important; }
+    dialog#product-modal .step-title {
+      color:#c5a3ff !important; font-size:12px !important;
+      letter-spacing:1.5px !important; margin:0 0 11px !important;
+    }
+    dialog#product-modal .console-grid {
+      padding:4px !important; gap:8px !important; border:1px solid #30283b !important;
+      border-radius:13px !important; background:#15121c !important;
+    }
+    dialog#product-modal .console-btn {
+      min-height:54px !important; border-radius:10px !important;
+      background:transparent !important; color:#c9c2d4 !important;
+      font-size:14px !important; border:1px solid transparent !important;
+    }
+    dialog#product-modal .console-btn.active {
+      color:#fff !important; border:1px solid #a879ff !important;
+      background:rgba(150,85,232,.17) !important; box-shadow:none !important;
+    }
+    dialog#product-modal .account-cards {
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:12px !important;
+    }
+    dialog#product-modal .account-card {
+      padding:16px 16px 0 !important; gap:11px !important;
+      border:1px solid #332b40 !important; border-radius:14px !important;
+      background:#15121c !important; box-shadow:none !important;
+    }
+    dialog#product-modal .account-card.selected {
+      border-color:#a879ff !important; background:rgba(150,85,232,.10) !important;
+      box-shadow:0 0 0 1px rgba(168,121,255,.2) !important;
+    }
+    dialog#product-modal .account-top strong { color:#fff !important; font-size:18px !important; }
+    dialog#product-modal .account-perks {
+      color:#c8c1d1 !important; font-size:13px !important;
+      line-height:1.45 !important; gap:7px !important;
+    }
+    dialog#product-modal .account-price-footer {
+      margin:0 -16px !important; padding:13px 16px 15px !important;
+      background:#1d1927 !important; border-radius:0 0 13px 13px !important;
+    }
+    dialog#product-modal .price-line strong,
+    dialog#product-modal .account-price-footer > strong {
+      color:#d0b5ff !important; font-size:21px !important;
+    }
+    dialog#product-modal .pdp-delivery-steps {
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      padding:14px !important; gap:12px !important;
+      background:#14111b !important; border:1px solid #30283b !important;
+      border-radius:14px !important;
+    }
+    dialog#product-modal .pdp-delivery-steps b { color:#bd96ff !important; }
+    dialog#product-modal .pdp-delivery-steps strong { color:#f5f1fa !important; }
+    dialog#product-modal .pdp-delivery-steps small { color:#a9a1b4 !important; }
+    dialog#product-modal .product-sticky-actions {
+      padding-top:14px !important; border-top:1px solid rgba(255,255,255,.1) !important;
+      background:linear-gradient(180deg,rgba(15,13,21,0),#0f0d15 24%) !important;
+    }
+    dialog#product-modal .close-btn {
+      background:rgba(17,14,24,.88) !important; border:1px solid #514263 !important;
+    }
+    @media(max-width:700px) {
+      dialog#product-modal.mobile-product-modal[open] { inset:6px !important; }
+      dialog#product-modal.mobile-product-modal .modal-card {
+        height:calc(100dvh - 12px) !important; max-height:calc(100dvh - 12px) !important;
+        padding:12px !important; gap:13px !important; border-radius:16px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero {
+        grid-template-columns:minmax(0,42%) minmax(0,1fr) !important;
+        min-height:0 !important; padding:10px 26px 10px 10px !important; gap:10px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-cover {
+        width:100% !important; height:auto !important; max-height:300px !important;
+        aspect-ratio:3/4 !important; object-fit:contain !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-info {
+        padding:8px !important; background:rgba(10,8,15,.68) !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-kicker { font-size:8px !important; padding:4px 6px !important; }
+      dialog#product-modal.mobile-product-modal #modal-title {
+        font-size:clamp(17px,4.8vw,22px) !important; margin:5px 0 6px !important;
+      }
+      dialog#product-modal.mobile-product-modal #pdp-synopsis {
+        font-size:11px !important; line-height:1.35 !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-price-list {
+        margin-top:8px !important; padding-top:7px !important; gap:5px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-price-row { font-size:8px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row strong { font-size:13px !important; }
+      dialog#product-modal.mobile-product-modal .account-cards {
+        grid-template-columns:minmax(0,1fr) !important; gap:9px !important;
+      }
+      dialog#product-modal.mobile-product-modal .account-card { padding:12px 12px 0 !important; gap:8px !important; }
+      dialog#product-modal.mobile-product-modal .account-top strong { font-size:16px !important; }
+      dialog#product-modal.mobile-product-modal .account-perks { font-size:12px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer {
+        margin:0 -12px !important; padding:10px 12px 12px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps {
+        grid-template-columns:repeat(3,minmax(0,1fr)) !important; padding:9px !important; gap:5px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps>div { display:grid !important; grid-template-columns:1fr !important; gap:4px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps b { font-size:9px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps strong { font-size:10px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps small { grid-column:auto !important; font-size:8px !important; }
+      dialog#product-modal.mobile-product-modal .product-sticky-actions {
+        margin:0 -12px -12px !important; padding:10px 12px !important;
+      }
+    }
+    @media(min-width:701px) {
+      dialog#product-modal .modal-card { padding:26px !important; }
+    }
+
   </style>
 </head>
 <body>
