@@ -1332,6 +1332,189 @@
       dialog#product-modal .modal-card { padding:26px !important; }
     }
 
+
+    /* Reestructura la ficha tomando como referencia la composición de Epicodes. */
+    dialog#product-modal .modal-card { gap:18px !important; }
+    dialog#product-modal .pdp-header#pdp-hero {
+      position:relative !important; isolation:isolate !important; overflow:hidden !important;
+      display:grid !important; grid-template-columns:minmax(0,46%) minmax(0,54%) !important;
+      min-height:390px !important; padding:22px !important; gap:24px !important;
+      border:0 !important; border-radius:18px !important;
+      background:#09090d !important;
+    }
+    dialog#product-modal .pdp-video-backdrop {
+      position:absolute !important; inset:0 !important; z-index:-2 !important;
+      display:block !important; overflow:hidden !important;
+    }
+    dialog#product-modal .pdp-video-backdrop.hidden { display:none !important; }
+    dialog#product-modal .pdp-video-backdrop iframe {
+      position:absolute !important; top:50% !important; left:50% !important;
+      width:177.78% !important; height:177.78% !important;
+      min-width:100% !important; min-height:100% !important;
+      transform:translate(-50%,-50%) !important; pointer-events:none !important;
+    }
+    dialog#product-modal .pdp-video-shade {
+      position:absolute !important; inset:0 !important; z-index:1 !important;
+      background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.76)) !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-cover {
+      position:relative !important; z-index:2 !important;
+      display:block !important; width:100% !important; height:100% !important;
+      max-height:440px !important; aspect-ratio:3/4 !important;
+      object-fit:contain !important; object-position:center !important;
+      padding:0 !important; margin:auto !important;
+      border:0 !important; border-radius:10px !important;
+      background:transparent !important; box-shadow:0 12px 32px #0008 !important;
+    }
+    dialog#product-modal .pdp-header#pdp-hero > .pdp-info {
+      position:relative !important; z-index:2 !important;
+      align-self:center !important; padding:0 8px !important;
+      background:transparent !important; border:0 !important;
+      border-radius:0 !important; backdrop-filter:none !important;
+    }
+    dialog#product-modal .pdp-kicker {
+      display:inline-flex !important; width:auto !important;
+      background:rgba(105,55,165,.48) !important; color:#d1adff !important;
+      border:1px solid rgba(176,125,255,.28) !important;
+      letter-spacing:1px !important;
+    }
+    dialog#product-modal #modal-title {
+      font-size:clamp(25px,3.2vw,38px) !important;
+      font-weight:850 !important; margin:16px 0 12px !important;
+    }
+    dialog#product-modal #pdp-synopsis {
+      font-size:clamp(13px,1.5vw,17px) !important;
+      line-height:1.5 !important; color:#ded9e5 !important;
+    }
+    dialog#product-modal .pdp-price-list {
+      display:grid !important; gap:12px !important;
+      margin-top:26px !important; padding-top:18px !important;
+      border-top:1px solid rgba(255,255,255,.2) !important;
+    }
+    dialog#product-modal .pdp-price-row strong {
+      font-size:clamp(18px,2.2vw,25px) !important;
+      color:#c49aff !important;
+    }
+    dialog#product-modal .step-block:first-of-type {
+      display:flex !important; flex-direction:column !important; gap:12px !important;
+    }
+    dialog#product-modal .step-block:first-of-type .step-title { order:0 !important; }
+    dialog#product-modal .step-block:first-of-type #modal-platforms { order:1 !important; }
+    dialog#product-modal .step-block:first-of-type .checkout-muted { order:2 !important; margin:0 !important; }
+    dialog#product-modal .console-grid {
+      display:grid !important; grid-template-columns:1fr 1fr !important;
+      padding:4px !important; border-radius:14px !important;
+      background:#191820 !important; border:1px solid #34313d !important;
+    }
+    dialog#product-modal .console-btn {
+      min-height:62px !important; border-radius:11px !important;
+      border:1px solid transparent !important; background:transparent !important;
+      font-size:16px !important;
+    }
+    dialog#product-modal .console-btn.active {
+      border:1px solid #a879ff !important; background:#211a30 !important;
+      box-shadow:0 0 0 2px rgba(168,121,255,.15) !important;
+    }
+    dialog#product-modal .account-cards {
+      display:grid !important; grid-template-columns:1fr !important; gap:14px !important;
+    }
+    dialog#product-modal .account-card {
+      position:relative !important; display:block !important;
+      padding:20px 20px 0 24px !important; text-align:left !important;
+      border-radius:18px !important; border:1px solid #393641 !important;
+      background:#191820 !important; box-shadow:none !important;
+      overflow:hidden !important;
+    }
+    dialog#product-modal .account-card:before {
+      content:"" !important; position:absolute !important; top:22px !important; left:18px !important;
+      width:18px !important; height:18px !important; border-radius:50% !important;
+      border:2px solid #77717f !important; background:transparent !important;
+    }
+    dialog#product-modal .account-card.selected:before {
+      border:5px solid #a879ff !important; background:#fff !important;
+    }
+    dialog#product-modal .account-top {
+      display:flex !important; align-items:center !important; justify-content:space-between !important;
+      gap:10px !important; padding-left:28px !important; margin-bottom:14px !important;
+    }
+    dialog#product-modal .account-top strong { font-size:22px !important; }
+    dialog#product-modal .account-top .tag {
+      font-size:10px !important; letter-spacing:.8px !important;
+      padding:7px 12px !important; border-radius:999px !important;
+    }
+    dialog#product-modal .account-perks {
+      display:grid !important; gap:8px !important; margin:0 0 18px !important;
+      padding-left:0 !important; list-style:none !important; font-size:15px !important;
+    }
+    dialog#product-modal .account-perks li { display:flex !important; gap:10px !important; }
+    dialog#product-modal .account-perks li:before {
+      content:"✓" !important; color:#a879ff !important; font-weight:900 !important;
+    }
+    dialog#product-modal .account-price-footer {
+      margin:0 -20px !important; padding:13px 18px 15px !important;
+      display:flex !important; flex-wrap:wrap !important; align-items:center !important;
+      justify-content:center !important; gap:7px 10px !important;
+      border-top:1px solid #393641 !important; border-radius:0 0 17px 17px !important;
+      background:#25232b !important; text-align:center !important;
+    }
+    dialog#product-modal .account-price-footer .transfer-label:first-child { display:none !important; }
+    dialog#product-modal .account-price-footer .price-line { display:flex !important; align-items:center !important; gap:9px !important; }
+    dialog#product-modal .account-price-footer .price-line s { font-size:14px !important; }
+    dialog#product-modal .account-price-footer .price-line strong { font-size:23px !important; color:#c49aff !important; }
+    dialog#product-modal .account-price-footer .discount-pill { font-size:11px !important; }
+    dialog#product-modal .account-price-footer .transfer-label:not(:first-child) {
+      width:100% !important; margin:4px 0 0 !important; font-size:10px !important;
+    }
+    dialog#product-modal .account-price-footer > strong { font-size:21px !important; margin:0 !important; }
+    dialog#product-modal .account-price-footer .installment-label,
+    dialog#product-modal .account-price-footer .installment-price { display:none !important; }
+    dialog#product-modal .delivery-strip { display:none !important; }
+    dialog#product-modal .pdp-delivery-steps {
+      display:flex !important; flex-direction:column !important; gap:15px !important;
+      padding:8px 0 !important; background:transparent !important; border:0 !important;
+    }
+    dialog#product-modal .pdp-delivery-steps>div {
+      display:grid !important; grid-template-columns:54px 42px 1fr !important;
+      align-items:center !important; gap:12px !important;
+    }
+    dialog#product-modal .pdp-delivery-steps b {
+      width:48px !important; height:48px !important; display:grid !important;
+      place-items:center !important; border:1px solid #a879ff !important;
+      border-radius:50% !important; font-size:0 !important;
+    }
+    dialog#product-modal .pdp-delivery-steps b:before { content:"↗" !important; font-size:18px !important; }
+    dialog#product-modal .pdp-delivery-steps strong { font-size:16px !important; }
+    dialog#product-modal .pdp-delivery-steps small { font-size:13px !important; }
+    @media(max-width:700px) {
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero {
+        grid-template-columns:minmax(0,46%) minmax(0,54%) !important;
+        min-height:320px !important; padding:18px 14px !important; gap:12px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-cover {
+        height:100% !important; max-height:340px !important; width:100% !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-header#pdp-hero > .pdp-info { padding:0 3px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-kicker { font-size:9px !important; padding:5px 7px !important; }
+      dialog#product-modal.mobile-product-modal #modal-title { font-size:clamp(20px,5.5vw,28px) !important; margin:12px 0 8px !important; }
+      dialog#product-modal.mobile-product-modal #pdp-synopsis { font-size:12px !important; line-height:1.4 !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-list { margin-top:16px !important; padding-top:12px !important; gap:8px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row { font-size:9px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-price-row strong { font-size:16px !important; }
+      dialog#product-modal.mobile-product-modal .step-block:first-of-type { gap:10px !important; }
+      dialog#product-modal.mobile-product-modal .console-btn { min-height:56px !important; font-size:14px !important; }
+      dialog#product-modal.mobile-product-modal .account-card { padding:16px 16px 0 18px !important; }
+      dialog#product-modal.mobile-product-modal .account-card:before { top:18px !important; left:13px !important; width:15px !important; height:15px !important; }
+      dialog#product-modal.mobile-product-modal .account-top { padding-left:22px !important; margin-bottom:10px !important; }
+      dialog#product-modal.mobile-product-modal .account-top strong { font-size:19px !important; }
+      dialog#product-modal.mobile-product-modal .account-top .tag { font-size:8px !important; padding:5px 8px !important; }
+      dialog#product-modal.mobile-product-modal .account-perks { font-size:12px !important; gap:6px !important; margin-bottom:12px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer { margin:0 -16px !important; padding:10px 10px 12px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer .price-line strong { font-size:20px !important; }
+      dialog#product-modal.mobile-product-modal .account-price-footer > strong { font-size:18px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps>div { grid-template-columns:42px 35px 1fr !important; gap:8px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps b { width:38px !important; height:38px !important; }
+    }
+
   </style>
 </head>
 <body>
