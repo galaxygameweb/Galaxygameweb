@@ -2011,6 +2011,92 @@
       .cart-btn { padding:8px 10px !important; font-size:11px !important; }
     }
 
+  
+    /* Reconstrucción de ficha de producto: página amplia, editorial y con bloques completos. */
+    dialog#product-modal.modal {
+      width:min(1180px,96vw) !important; max-width:1180px !important;
+      max-height:94dvh !important; padding:0 !important; margin:auto !important;
+      border:1px solid rgba(168,121,255,.32) !important; border-radius:20px !important;
+      background:#09080e !important; box-shadow:0 30px 100px #000c !important;
+    }
+    #product-modal .modal-card {
+      width:100% !important; max-height:94dvh !important; overflow-y:auto !important;
+      padding:clamp(18px,3vw,34px) !important; gap:24px !important;
+      border-radius:20px !important; background:#09080e !important;
+    }
+    #product-modal .pdp-header {
+      min-height:430px !important; grid-template-columns:minmax(280px,39%) minmax(0,1fr) !important;
+      gap:clamp(24px,4vw,48px) !important; padding:clamp(22px,4vw,48px) !important;
+      border:1px solid #a879ff55 !important; border-radius:18px !important;
+      background:radial-gradient(ellipse at 15% 50%,#35204d 0,#15101e 48%,#0d0b12 100%) !important;
+    }
+    #product-modal .pdp-cover {
+      width:100% !important; max-height:490px !important; aspect-ratio:3/4 !important;
+      object-fit:contain !important; border:1px solid #ffffff20 !important;
+      border-radius:12px !important; background:#08070c !important;
+      box-shadow:0 22px 55px #0009 !important;
+    }
+    #product-modal .pdp-info { padding:10px 0 !important; background:transparent !important; backdrop-filter:none !important; }
+    #product-modal .pdp-kicker { color:#c5a5ff !important; border-color:#a879ff66 !important; background:#a879ff1c !important; }
+    #product-modal #modal-title { color:#fff !important; font-size:clamp(30px,4vw,48px) !important; line-height:1.04 !important; margin:16px 0 12px !important; }
+    #product-modal #pdp-synopsis { color:#d0c8da !important; font-size:15px !important; line-height:1.7 !important; max-width:650px !important; }
+    #product-modal .pdp-price-list { margin-top:24px !important; padding-top:18px !important; border-top:1px solid #ffffff24 !important; gap:13px !important; }
+    #product-modal .pdp-price-row { color:#c6b8d8 !important; font-size:12px !important; letter-spacing:1px !important; }
+    #product-modal .pdp-price-row strong { color:#fff !important; font-size:clamp(20px,2.5vw,28px) !important; }
+    #product-modal .pdp-details-panel,#product-modal .pdp-account-explainer {
+      padding:24px !important; border:1px solid #ffffff1c !important; border-radius:16px !important;
+      background:linear-gradient(145deg,#171320,#100e15) !important;
+    }
+    #product-modal .pdp-section-heading > span { color:#b994f3 !important; font-size:10px !important; font-weight:900 !important; letter-spacing:1.5px !important; }
+    #product-modal .pdp-section-heading h3 { margin:6px 0 18px !important; color:#fff !important; font-size:24px !important; }
+    #product-modal .pdp-spec-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:10px !important; }
+    #product-modal .pdp-spec { display:grid !important; gap:7px !important; padding:15px !important; border:1px solid #ffffff14 !important; border-radius:10px !important; background:#0c0a11 !important; }
+    #product-modal .pdp-spec small { color:#a99bb9 !important; font-size:10px !important; text-transform:uppercase !important; letter-spacing:.8px !important; }
+    #product-modal .pdp-spec strong { color:#f6f0ff !important; font-size:13px !important; line-height:1.4 !important; }
+    #product-modal .pdp-explainer-grid { display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; }
+    #product-modal .pdp-explainer-grid article { display:flex !important; gap:14px !important; padding:18px !important; border:1px solid #ffffff16 !important; border-radius:12px !important; background:#0c0a11 !important; }
+    #product-modal .pdp-explainer-icon { flex:0 0 38px !important; height:38px !important; display:grid !important; place-items:center !important; border-radius:9px !important; color:#160d22 !important; background:#b58aff !important; }
+    #product-modal .pdp-explainer-grid h4 { margin:0 0 7px !important; color:#fff !important; font-size:16px !important; }
+    #product-modal .pdp-explainer-grid p { margin:0 !important; color:#bdb3c9 !important; font-size:13px !important; line-height:1.6 !important; }
+    #product-modal .step-block { padding:22px !important; border:1px solid #ffffff1b !important; border-radius:15px !important; background:#121019 !important; }
+    #product-modal .step-title { color:#c5a5ff !important; font-size:13px !important; letter-spacing:1px !important; }
+    #product-modal .account-cards { gap:16px !important; }
+    #product-modal .account-card { border-color:#a879ff44 !important; border-radius:14px !important; background:#171320 !important; }
+    #product-modal .account-card.selected { border-color:#b58aff !important; box-shadow:0 0 0 2px #a879ff35 !important; }
+    #product-modal .pdp-how-it-works { padding:24px !important; border:1px solid #a879ff35 !important; border-radius:16px !important; background:#15101e !important; }
+    #product-modal #pdp-related { padding:8px 0 12px !important; }
+    #product-modal .pdp-related-heading h3 { color:#fff !important; font-size:22px !important; }
+    #product-modal .pdp-related-card { flex:0 0 170px !important; width:170px !important; padding:9px !important; border:1px solid #ffffff20 !important; border-radius:12px !important; background:#15121b !important; text-align:left !important; }
+    #product-modal .pdp-related-card img { width:100% !important; aspect-ratio:3/4 !important; object-fit:contain !important; background:#09080e !important; border-radius:7px !important; }
+    #product-modal .pdp-related-card strong { display:block !important; margin-top:8px !important; color:#fff !important; font-size:12px !important; }
+    #product-modal .pdp-related-card small { display:block !important; margin-top:4px !important; color:#b89be3 !important; font-size:10px !important; }
+    #product-modal .product-sticky-actions { position:sticky !important; bottom:-34px !important; z-index:5 !important; margin:0 -34px -34px !important; padding:16px 28px !important; border-top:1px solid #a879ff44 !important; background:#0b0911f5 !important; backdrop-filter:blur(14px) !important; }
+    @media(max-width:700px) {
+      dialog#product-modal.modal { width:100vw !important; max-width:none !important; height:100dvh !important; max-height:100dvh !important; border-radius:0 !important; }
+      #product-modal .modal-card { max-height:100dvh !important; padding:12px !important; gap:15px !important; border-radius:0 !important; }
+      #product-modal .pdp-header { min-height:0 !important; grid-template-columns:minmax(112px,36%) minmax(0,1fr) !important; gap:13px !important; padding:14px !important; border-radius:13px !important; }
+      #product-modal .pdp-cover { max-height:220px !important; border-radius:8px !important; }
+      #product-modal .pdp-info { padding:4px 0 !important; }
+      #product-modal .pdp-kicker { font-size:8px !important; padding:5px 6px !important; letter-spacing:.4px !important; }
+      #product-modal #modal-title { font-size:19px !important; margin:9px 0 !important; }
+      #product-modal #pdp-synopsis { font-size:11px !important; line-height:1.45 !important; }
+      #product-modal .pdp-price-list { margin-top:10px !important; padding-top:8px !important; gap:5px !important; }
+      #product-modal .pdp-price-row { font-size:8px !important; }
+      #product-modal .pdp-price-row strong { font-size:13px !important; }
+      #product-modal .pdp-details-panel,#product-modal .pdp-account-explainer,#product-modal .pdp-how-it-works,#product-modal .step-block { padding:14px !important; border-radius:12px !important; }
+      #product-modal .pdp-section-heading h3 { font-size:19px !important; margin-bottom:12px !important; }
+      #product-modal .pdp-spec-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
+      #product-modal .pdp-spec { padding:10px !important; }
+      #product-modal .pdp-spec strong { font-size:11px !important; }
+      #product-modal .pdp-explainer-grid { grid-template-columns:1fr !important; gap:8px !important; }
+      #product-modal .pdp-explainer-grid article { padding:12px !important; }
+      #product-modal .pdp-explainer-grid p { font-size:12px !important; }
+      #product-modal .account-cards { grid-template-columns:1fr !important; }
+      #product-modal .pdp-related-card { flex-basis:126px !important; width:126px !important; }
+      #product-modal .product-sticky-actions { bottom:-12px !important; margin:0 -12px -12px !important; padding:10px 12px !important; gap:7px !important; }
+      #product-modal .product-sticky-actions button { font-size:11px !important; padding:10px 9px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -2172,6 +2258,17 @@
           </div>
         </div>
       </div>
+      <section class="pdp-details-panel" aria-label="Ficha técnica del juego">
+        <div class="pdp-section-heading"><span>DETALLES DEL PRODUCTO</span><h3>Ficha técnica</h3></div>
+        <div class="pdp-spec-grid" id="pdp-spec-grid"></div>
+      </section>
+      <section class="pdp-account-explainer" aria-label="Tipos de cuenta">
+        <div class="pdp-section-heading"><span>ANTES DE COMPRAR</span><h3>Elegí cómo querés jugar</h3></div>
+        <div class="pdp-explainer-grid">
+          <article><b class="pdp-explainer-icon">01</b><div><h4>Cuenta primaria</h4><p>Activás la cuenta en tu consola y podés jugar desde tu usuario personal. Es la opción más cómoda para el uso habitual.</p></div></article>
+          <article><b class="pdp-explainer-icon">02</b><div><h4>Cuenta secundaria</h4><p>Accedés al juego desde el usuario de la cuenta entregada. Requiere conexión a internet y respetar las instrucciones de acceso.</p></div></article>
+        </div>
+      </section>
       <div class="step-block">
         <div class="step-title">01 · ELEGÍ CONSOLA</div>
         <p class="checkout-muted">Seleccioná la consola donde vas a usar la cuenta: PlayStation 4 o PlayStation 5.</p>
@@ -2610,6 +2707,27 @@
       }, 6000);
     }
 
+    function renderProductSpecs(game, platform) {
+      const host = document.getElementById("pdp-spec-grid");
+      if (!host) return;
+      const nativeVersion = !!game.variants?.[platform];
+      const specs = [
+        ["Plataforma", platform === "PS5" ? "PlayStation 5" : "PlayStation 4"],
+        ["Formato", "Digital"],
+        ["Entrega", "Inmediata tras validar el pago"],
+        ["Tipo de producto", "Juego para consola PlayStation"],
+        ["Versión", nativeVersion ? "Versión disponible para esta consola" : "Versión PS4 · retrocompatibilidad"],
+        ["Modalidad", "Cuenta primaria o secundaria"]
+      ];
+      host.replaceChildren();
+      specs.forEach(([label,value]) => {
+        const item=document.createElement("div");item.className="pdp-spec";
+        const key=document.createElement("small");key.textContent=label;
+        const val=document.createElement("strong");val.textContent=value;
+        item.append(key,val);host.append(item);
+      });
+    }
+
     function renderModalContent(g) {
       const plats = Object.keys(g.variants || {});
       const pWrap = document.getElementById("modal-platforms");
@@ -2637,6 +2755,7 @@
       const coverEl = document.getElementById("pdp-cover");
       coverEl.src = getGameCover(g, activePlatform);
       coverEl.alt = g.title + " " + activePlatform;
+      renderProductSpecs(g, activePlatform);
       const videoSection = document.getElementById("pdp-video-section");
       const videoFrame = document.getElementById("pdp-video");
       if (g.videoId) {
@@ -2695,7 +2814,8 @@
       document.getElementById("pdp-cover").src = getGameCover(g, activePlatform);
       document.getElementById("pdp-cover").alt = g.title + " " + activePlatform;
       document.getElementById("modal-title").textContent = g.title;
-      document.getElementById("pdp-synopsis").textContent = g.synopsis || "";
+      document.getElementById("pdp-synopsis").textContent = g.synopsis || "Elegí tu versión y tipo de cuenta para consultar el precio y completar tu compra.";
+      renderProductSpecs(g, activePlatform);
 
       renderModalContent(g);
       renderRelatedGames(g);
@@ -2763,10 +2883,16 @@
     }
     function renderRelatedGames(game) {
       const host=document.getElementById("pdp-related-list");host.replaceChildren();
-      GAMES.filter(g=>g.id!==game.id).slice(0,8).forEach(g=>{
+      const platform = activePlatform || Object.keys(game.variants || {})[0];
+      const samePlatform = GAMES.filter(g=>g.id!==game.id && g.variants && g.variants[platform]);
+      const otherPlatform = GAMES.filter(g=>g.id!==game.id && !(g.variants && g.variants[platform]));
+      [...samePlatform,...otherPlatform].slice(0,10).forEach(g=>{
         const card=document.createElement("button");card.type="button";card.className="pdp-related-card";
-        const img=document.createElement("img");img.src=getGameCover(g,Object.keys(g.variants||{})[0]);img.alt=g.title;img.loading="lazy";
-        const title=document.createElement("strong");title.textContent=g.title;card.append(img,title);card.onclick=()=>openModal(g);host.append(card);
+        const relatedPlatform = g.variants?.[platform] ? platform : Object.keys(g.variants||{})[0];
+        const img=document.createElement("img");img.src=getGameCover(g,relatedPlatform);img.alt=g.title+" "+relatedPlatform;img.loading="lazy";
+        const title=document.createElement("strong");title.textContent=g.title;
+        const meta=document.createElement("small");meta.textContent=relatedPlatform+" · Juego digital";
+        card.append(img,title,meta);card.onclick=()=>openModal(g);host.append(card);
       });
     }
     function addActiveGameToCart() {
