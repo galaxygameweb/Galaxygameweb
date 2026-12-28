@@ -2923,9 +2923,14 @@
     }
 
     function openModal(g) {
-      // Al abrir un juego, plegamos el menú para dejar más espacio al producto.
-      document.getElementById("main-nav").classList.add("hidden");
-      document.getElementById("menu-toggle").setAttribute("aria-expanded","false");
+      // Cerrar el menú desplegable actual sin depender de controles antiguos.
+      const brandMenuForProduct = document.querySelector(".brand-menu");
+      if (brandMenuForProduct) brandMenuForProduct.open = false;
+      const productDialog = document.getElementById("product-modal");
+      if (!productDialog || typeof productDialog.showModal !== "function") {
+        console.error("Galaxy Game: no se encontró el panel de producto.");
+        return;
+      }
       activeGame = g;
       activeMode = null;
       const plats = Object.keys(g.variants || {});
@@ -2940,10 +2945,11 @@
       renderModalContent(g);
       renderRelatedGames(g);
 
-      const modal = document.getElementById("product-modal");
-      modal.classList.toggle("mobile-product-modal", window.matchMedia("(max-width: 700px)").matches);
-      if (!modal.open) modal.showModal();
-    }function bindAccountCards() {
+      productDialog.classList.toggle("mobile-product-modal", window.matchMedia("(max-width: 700px)").matches);
+      if (!productDialog.open) productDialog.showModal();
+    }
+
+    function bindAccountCards() {
       document.querySelectorAll(".account-card").forEach((card) => {
         card.onclick = (e) => {
           e.preventDefault();
