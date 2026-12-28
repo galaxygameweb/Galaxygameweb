@@ -2127,19 +2127,27 @@
       const gamesToLoad = GAMES.slice();
       if (!gamesToLoad.length) return;
       try {
-        const response = await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/igdb-covers", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ games: gamesToLoad.map(g => g.title) })
-        });
-        if (!response.ok) throw new Error("No se pudieron obtener las carátulas");
-        const data = await response.json();
-        const normalize = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+        const normalize = value => String(value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+        const coverMap = new Map();
+        // IGDB endpoint accepts up to 100 titles per request; process the complete catalog in batches.
+        for (let i = 0; i < gamesToLoad.length; i += 100) {
+          const batch = gamesToLoad.slice(i, i + 100);
+          const response = await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/igdb-covers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ games: batch.map(g => g.title) })
+          });
+          if (!response.ok) throw new Error("No se pudieron obtener las portadas limpias");
+          const data = await response.json();
+          for (const item of (data.games || [])) {
+            if (item.name && item.cover) coverMap.set(normalize(item.name), item.cover);
+          }
+        }
         let changed = false;
         for (const game of gamesToLoad) {
-          const match = (data.games || []).find(item => normalize(item.name) === normalize(game.title) && item.cover);
-          if (!match) continue;
-          game.cover = match.cover;
+          const cleanArtwork = coverMap.get(normalize(game.title));
+          if (!cleanArtwork) continue;
+          game.cover = cleanArtwork;
           changed = true;
         }
         if (changed) {
@@ -2148,7 +2156,7 @@
           if (activeGame) renderModalContent(activeGame);
         }
       } catch (error) {
-        console.warn("Galaxy Game: no se pudieron actualizar algunas carátulas IGDB.", error);
+        console.warn("Galaxy Game: no se pudieron actualizar algunas portadas limpias de IGDB.", error);
       }
     }
     loadIgdbCovers();
