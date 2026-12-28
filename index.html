@@ -935,6 +935,46 @@
       box-shadow:0 5px 18px rgba(147,51,234,.65),0 2px 7px #000b !important;
     }
     @media(max-width:560px) { .brand-eagle { width:34px; height:28px; } .promo-badge { padding:7px 9px !important; font-size:12px !important; min-width:58px; } }
+    /* Ajuste fiel a la referencia Epicodes: portada grande y ficha en dos columnas. */
+    @media screen and (max-width: 700px) {
+      dialog#product-modal.mobile-product-modal .pdp-header {
+        display:grid !important;
+        grid-template-columns:minmax(0, 46%) minmax(0, 1fr) !important;
+        align-items:center !important;
+        gap:12px !important;
+        min-height:390px !important;
+        padding:14px 24px 14px 12px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-cover {
+        display:block !important;
+        width:100% !important;
+        height:auto !important;
+        max-height:390px !important;
+        aspect-ratio:3 / 4 !important;
+        object-fit:contain !important;
+        background:rgba(5,5,8,.65) !important;
+        border-radius:12px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-info {
+        padding:10px !important;
+        background:rgba(8,8,13,.62) !important;
+      }
+      dialog#product-modal.mobile-product-modal #modal-title {
+        font-size:clamp(20px,5vw,27px) !important;
+        line-height:1.08 !important;
+      }
+      dialog#product-modal.mobile-product-modal #pdp-synopsis {
+        font-size:clamp(12px,3vw,15px) !important;
+        line-height:1.4 !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-price-row {
+        font-size:10px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-price-row strong {
+        font-size:clamp(14px,3.5vw,19px) !important;
+      }
+    }
+
     /* Las portadas se muestran completas, sin recortar texto ni bordes de la caja. */
     .card > img, .shelf-card > img, .pdp-related-card img {
       object-fit: contain;
