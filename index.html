@@ -1764,6 +1764,72 @@
       dialog#product-modal.mobile-product-modal .pdp-related-heading a { font-size:9px !important; }
     }
 
+
+    /* FIX: mostrar los bloques inferiores también en móviles.
+       Reglas antiguas de la ficha los estaban ocultando con display:none. */
+    @media(max-width:700px) {
+      dialog#product-modal.mobile-product-modal[open] .pdp-how-it-works,
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps,
+      dialog#product-modal.mobile-product-modal[open] #pdp-related {
+        display:grid !important;
+        visibility:visible !important;
+        opacity:1 !important;
+        height:auto !important;
+        max-height:none !important;
+        overflow:visible !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps {
+        grid-template-columns:minmax(0,1fr) !important;
+        gap:17px !important;
+        padding:0 !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps>div {
+        display:grid !important;
+        grid-template-columns:44px 25px minmax(0,1fr) !important;
+        grid-template-rows:auto auto !important;
+        align-items:center !important;
+        min-height:48px !important;
+        column-gap:10px !important;
+        row-gap:2px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps b {
+        grid-column:1 !important; grid-row:1 / span 2 !important;
+        display:grid !important; width:40px !important; height:40px !important;
+        font-size:0 !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps .pdp-step-number {
+        display:block !important; grid-column:2 !important; grid-row:1 / span 2 !important;
+        font-size:10px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps strong {
+        display:block !important; grid-column:3 !important; grid-row:1 !important;
+        font-size:15px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-delivery-steps small {
+        display:block !important; grid-column:3 !important; grid-row:2 !important;
+        font-size:12px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] #pdp-related {
+        display:block !important;
+        padding:18px 0 12px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] #pdp-related-list {
+        display:flex !important;
+        visibility:visible !important;
+        overflow-x:auto !important;
+        overflow-y:hidden !important;
+        gap:10px !important;
+        padding:0 0 10px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] #pdp-related-list .pdp-related-card {
+        display:block !important; flex:0 0 126px !important; min-width:126px !important;
+      }
+      dialog#product-modal.mobile-product-modal[open] .pdp-guide-link,
+      dialog#product-modal.mobile-product-modal[open] .pdp-trust-note {
+        display:block !important; visibility:visible !important;
+      }
+    }
+
   </style>
 </head>
 <body>
