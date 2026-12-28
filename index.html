@@ -139,7 +139,10 @@
     .checkout-coupon-row { display:flex; gap:8px; } .checkout-coupon-row input { flex:1; min-width:0; } .checkout-coupon-row button { flex:0 0 auto; }
     .checkout-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .checkout-fields label,.checkout-coupon,.checkout-upload { display:grid; gap:6px; color:#ddd; font-size:13px; }
     .checkout-fields input,.checkout-coupon input { width:100%; padding:12px; border:1px solid #494452; border-radius:10px; background:#1b1a22; color:#fff; } .checkout-fields input:disabled { opacity:.65; }
-    .checkout-message { color:#e7c96b; font-size:13px; min-height:18px; } .checkout-review-items { display:grid; gap:10px; margin:14px 0; }
+    .checkout-message { color:#e7c96b; font-size:13px; min-height:18px; }
+    .checkout-trust-note { display:grid; gap:5px; margin:12px 0 16px; padding:13px 14px; border:1px solid rgba(153,105,255,.28); border-radius:12px; background:#17131f; }
+    .checkout-trust-note strong { color:#d0b4ff; font-size:13px; }
+    .checkout-trust-note span { color:#bdb5c8; font-size:12px; line-height:1.55; } .checkout-review-items { display:grid; gap:10px; margin:14px 0; }
     .checkout-review-row { display:grid; grid-template-columns:minmax(0,1fr) 80px 90px 90px; gap:8px; align-items:center; padding:12px; border:1px solid #393641; border-radius:12px; }
     .checkout-review-row select { min-width:0; width:100%; padding:8px; background:#211f29; color:#fff; border:1px solid #51475f; border-radius:8px; }
     .checkout-qty { display:flex; gap:6px; align-items:center; justify-content:end; } .checkout-qty button { width:28px; height:28px; border:1px solid #655b71; background:#26232e; color:#fff; border-radius:7px; }
@@ -2417,7 +2420,7 @@
     <button type="button" id="checkout-close" class="close-btn" aria-label="Cerrar">✕</button>
     <div class="checkout-head"><span class="pdp-kicker">GALAXY GAME · CHECKOUT</span><h2>Finalizá tu compra</h2><p id="checkout-step-label">Paso 1 de 3 · Tus datos</p></div>
     <div class="checkout-progress"><span id="checkout-progress-bar" style="width:33%"></span></div>
-    <section id="checkout-step-1" class="checkout-step"><h3>1. Tus datos</h3><p class="checkout-muted">Asociaremos tu pedido a Mi Cuenta para que puedas seguirlo y recibir la entrega.</p>
+    <section id="checkout-step-1" class="checkout-step"><h3>1. Tus datos</h3><p class="checkout-muted">Usaremos estos datos para identificar tu pedido, enviarte la información de entrega y contactarte si necesitamos confirmar algo.</p><div class="checkout-trust-note"><strong>🔒 Tus datos, protegidos</strong><span>Completá tus datos de contacto correctamente. Nunca te vamos a pedir la contraseña de tu cuenta personal ni los datos completos de tu tarjeta por WhatsApp.</span></div>
       <div id="checkout-auth-switch" class="checkout-auth-switch"><button type="button" data-authmode="signup" class="active">Crear cuenta</button><button type="button" data-authmode="login">Ya tengo cuenta</button></div>
       <div class="checkout-fields">
         <label>Nombre<input id="checkout-firstname" autocomplete="given-name" required maxlength="50" placeholder="Tu nombre"></label>
@@ -2427,10 +2430,10 @@
         <label id="checkout-password-wrap">Contraseña<input id="checkout-password" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo 8 caracteres"></label>
       </div><p id="checkout-auth-message" class="checkout-message" aria-live="polite"></p><button id="checkout-step1-next" type="button" class="primary-btn">Continuar a la revisión</button>
     </section>
-    <section id="checkout-step-2" class="checkout-step hidden"><h3>2. Revisá tu pedido</h3><div id="checkout-review-items" class="checkout-review-items"></div>
+    <section id="checkout-step-2" class="checkout-step hidden"><h3>2. Revisá tu pedido</h3><div class="checkout-trust-note"><strong>🎮 Confirmá los detalles antes de pagar</strong><span>Revisá el nombre de cada juego, la consola (PS4 o PS5), la modalidad primaria o secundaria, las cantidades y el total. Si algo no coincide, volvé al carrito antes de continuar.</span></div><div id="checkout-review-items" class="checkout-review-items"></div>
       <div class="checkout-coupon"><label for="checkout-coupon">Cupón de descuento</label><div class="checkout-coupon-row"><input id="checkout-coupon" maxlength="24" placeholder="Ingresá tu código"><button id="checkout-apply-coupon" type="button" class="cart-btn">Aplicar</button></div><p id="checkout-coupon-message" class="checkout-message"></p></div>
       <div class="checkout-destination"><strong>Destino de entrega</strong><span id="checkout-destination-email"></span><small>Entrega digital en Mi Cuenta y coordinación por WhatsApp.</small></div>
-      <div class="checkout-total"><span>Total por transferencia</span><strong id="checkout-review-total">$0</strong></div><div class="checkout-total"><span>Total con Mercado Pago</span><strong id="checkout-review-mp-total">$0</strong></div>
+      <div class="checkout-total"><span>Total por transferencia</span><strong id="checkout-review-total">$0</strong></div><div class="checkout-total"><span>Total con Mercado Pago</span><strong id="checkout-review-mp-total">$0</strong></div><p class="checkout-muted">Al elegir Mercado Pago, continuarás al entorno de pago de la plataforma. El pedido se procesa cuando Mercado Pago confirma la operación.</p>
       <p id="checkout-transfer-message" class="checkout-message" aria-live="polite"></p><div class="checkout-actions"><button type="button" id="checkout-back-1" class="cart-btn">Volver</button><button type="button" id="checkout-transfer-next" class="cart-btn">Pagar por transferencia</button><button type="button" id="checkout-mp-pay" class="primary-btn">Pagar con Mercado Pago</button></div>
     </section>
     <section id="checkout-step-3" class="checkout-step hidden"><h3>3. Pagá por transferencia</h3><p class="checkout-muted">Pedido <strong id="checkout-order-number"></strong> · Transferí el importe exacto.</p>
