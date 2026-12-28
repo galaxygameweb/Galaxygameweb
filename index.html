@@ -2153,11 +2153,18 @@
     .brand-logo { cursor:pointer !important; user-select:none !important; }
     .brand-logo:focus-visible { outline:2px solid #b78aff !important; outline-offset:5px !important; border-radius:5px !important; }
 
+  
+    /* Menú desplegable controlado desde el propio logotipo. */
+    #main-nav:not(.hidden) { display:grid !important; position:absolute !important; top:100% !important; left:0 !important; right:0 !important; z-index:100 !important; padding:14px 18px 18px !important; background:rgba(12,9,18,.98) !important; border-bottom:1px solid #7046a6 !important; box-shadow:0 18px 35px #000b !important; }
+    .topbar { position:sticky !important; }
+    .brand-logo { position:relative !important; z-index:101 !important; }
+    @media(max-width:699px) { #main-nav:not(.hidden) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand brand-logo" href="#inicio" aria-label="Abrir menú de Galaxy Game" aria-expanded="false" aria-controls="main-nav">
+    <a class="brand brand-logo" href="#inicio" aria-label="Abrir menú de Galaxy Game" aria-expanded="false" aria-controls="main-nav" onclick="event.preventDefault(); const menu=document.getElementById('main-nav'); const opened=menu.classList.toggle('hidden')===false; this.setAttribute('aria-expanded',String(opened));">
       <span class="brand-wordmark">GALAXY <b>GAME</b></span>
     </a>
     <div class="topbar-actions">
