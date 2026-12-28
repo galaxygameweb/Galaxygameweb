@@ -3770,6 +3770,9 @@
           const img=document.createElement("img");img.src=cover;img.alt="Portada de "+card.dataset.releaseTitle;img.loading="lazy";img.onerror=()=>img.remove();
           card.querySelector(".release-art").prepend(img);
         });
+        const featuredCover=document.getElementById("release-featured-cover");
+        const featuredUrl=covers.get(normalize("Forza Horizon 6"));
+        if(featuredCover&&featuredUrl){featuredCover.src=featuredUrl;featuredCover.onerror=()=>featuredCover.removeAttribute("src");}
       }catch(e){console.warn("Galaxy Game: no se pudieron cargar las portadas de estrenos.",e);}
     }
     renderReleaseCards(GALAXY_RELEASES.preorders,"release-preorders-track");
