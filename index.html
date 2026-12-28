@@ -676,7 +676,16 @@
     .ps3-heading { text-align:center; max-width:720px; margin:0 auto 28px; }
     .ps3-heading h1 { margin:10px 0; font-size:clamp(28px,5vw,42px); }
     .ps3-heading p,.ps3-pack-card p { color:#bdb5ca; line-height:1.55; }
-    .ps3-pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .ps3-pack-grid {
+      display:flex; gap:16px; overflow-x:auto; overflow-y:hidden;
+      padding:4px 3px 18px; scroll-snap-type:x mandatory;
+      scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+      scrollbar-width:thin; scrollbar-color:#a879ff #21162f;
+    }
+    .ps3-pack-grid::-webkit-scrollbar { height:6px; }
+    .ps3-pack-grid::-webkit-scrollbar-thumb { background:#a879ff; border-radius:99px; }
+    .ps3-pack-grid::-webkit-scrollbar-track { background:#21162f; border-radius:99px; }
+    .ps3-pack-grid .ps3-pack-card { flex:0 0 min(340px,82vw); scroll-snap-align:start; }
     .ps3-pack-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 20px 22px; border:1px solid rgba(170,125,255,.3); border-radius:20px; background:linear-gradient(160deg,#21162f,#111018 70%); box-shadow:0 16px 38px rgba(0,0,0,.24); }
     .ps3-pack-featured { border-color:#a879ff; box-shadow:0 0 0 1px rgba(168,121,255,.24),0 18px 45px rgba(91,48,150,.2); }
     .ps3-pack-tag { color:#c6a4ff; font-size:11px; font-weight:900; letter-spacing:1.5px; }
@@ -686,7 +695,13 @@
     .ps3-pack-card p { min-height:44px; font-size:13px; }
     .ps3-pack-cta { display:block; width:100%; margin-top:auto; padding:13px 16px; border:0; border-radius:12px; background:#a879ff; color:#120d1b; text-decoration:none; font:inherit; font-weight:900; text-align:center; cursor:pointer; }
     .ps3-transfer-note { margin:22px auto 0; text-align:center; color:#d4c5ee; font-size:13px; }
-    @media(max-width:680px) { .ps3-pack-grid { grid-template-columns:1fr; gap:12px; } .ps3-pack-card { padding:22px 18px; } .ps3-pack-count { font-size:48px; } .ps3-pack-card p { min-height:0; } }
+    @media(max-width:680px) {
+      .ps3-packs { padding:28px 12px 46px; }
+      .ps3-pack-grid { gap:12px; margin-right:-12px; padding-right:12px; }
+      .ps3-pack-grid .ps3-pack-card { flex-basis:84vw; max-width:340px; padding:22px 18px; }
+      .ps3-pack-count { font-size:48px; }
+      .ps3-pack-card p { min-height:0; }
+    }
 
     /* Override final para que el diálogo nunca exceda el viewport móvil. */
     @media screen and (max-width: 700px) {
@@ -864,7 +879,7 @@
   <section id="info-page" class="info-page hidden" aria-live="polite"></section>
   <section id="ps3-packs" class="ps3-packs hidden" aria-labelledby="ps3-title">
     <div class="ps3-heading"><span class="catalog-eyebrow">PROMOCIONES PLAYSTATION 3</span><h1 id="ps3-title">Packs de juegos PS3</h1><p>Elegí tu pack y pagalo online con Mercado Pago o por transferencia bancaria.</p></div>
-    <div class="ps3-pack-grid">
+    <div class="ps3-pack-grid" role="region" aria-label="Carrusel de packs de juegos de PS3" tabindex="0">
       <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK INICIAL</span><div class="ps3-pack-count">15 <small>JUEGOS</small></div><div class="ps3-pack-price">$15.000</div><p>Ideal para empezar tu colección.</p><button class="ps3-pack-cta" type="button" data-ps3-pack="15">Comprar ahora</button></article>
       <article class="ps3-pack-card ps3-pack-featured"><span class="ps3-pack-tag">MÁS ELEGIDO</span><div class="ps3-pack-count">30 <small>JUEGOS</small></div><div class="ps3-pack-price">$25.000</div><p>El equilibrio perfecto para ampliar tu colección.</p><button class="ps3-pack-cta" type="button" data-ps3-pack="30">Comprar ahora</button></article>
       <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK COMPLETO</span><div class="ps3-pack-count">50 <small>JUEGOS</small></div><div class="ps3-pack-price">$30.000</div><p>La mejor opción para llevarte muchos más.</p><button class="ps3-pack-cta" type="button" data-ps3-pack="50">Comprar ahora</button></article>
