@@ -2188,6 +2188,10 @@
     .faq-list summary::after { content:'+'; position:absolute; right:2px; top:13px; color:#b994f3; font-size:22px; }
     .faq-list details[open] summary::after { content:'−'; }
     .faq-list details p { margin:0; padding:0 0 16px; font-size:14px; }
+  
+    .reviews-summary { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 18px; padding:12px 14px; border:1px solid rgba(170,125,255,.2); border-radius:12px; background:#14111b; color:#c9c2d2; font-size:13px; }
+    .reviews-summary strong { color:#fff; font-size:20px; }
+    .reviews-summary .review-stars { margin:0; font-size:16px; }
   </style>
 </head>
 <body>
@@ -2305,7 +2309,8 @@
 
   <section class="reviews-section home-only" id="customer-reviews">
     <h2>Opiniones de nuestra comunidad</h2>
-    <p class="reviews-intro">Comprá con confianza. Los clientes registrados pueden compartir su experiencia con Galaxy Game.</p>
+    <p class="reviews-intro">Leé experiencias compartidas por usuarios con cuenta Galaxy Game. Las opiniones se publican tal como las envían sus autores y no representan necesariamente compras verificadas.</p>
+    <div id="reviews-summary" class="reviews-summary" aria-live="polite">Cargando puntuaciones...</div>
     <div class="review-layout">
       <div>
         <div id="reviews-list" class="review-list"><p class="review-note">Cargando opiniones...</p></div>
@@ -3257,13 +3262,24 @@
         .select("id,user_id,display_name,rating,comment,created_at")
         .order("created_at", { ascending: false }).limit(30);
       list.replaceChildren();
+      const summary = document.getElementById("reviews-summary");
       if (error) {
+        summary.textContent = "Las puntuaciones no están disponibles en este momento.";
         const p = document.createElement("p"); p.className = "review-note";
         p.textContent = "No pudimos cargar las reseñas en este momento."; list.appendChild(p); return;
       }
       if (!data?.length) {
+        summary.textContent = "Todavía no hay opiniones publicadas.";
         const p = document.createElement("p"); p.className = "review-note";
         p.textContent = "Todavía no hay reseñas. ¡Podés ser el primero en compartir tu experiencia!"; list.appendChild(p);
+      } else {
+        const average = data.reduce((sum, review) => sum + Number(review.rating || 0), 0) / data.length;
+        const score = document.createElement("strong"); score.textContent = average.toFixed(1).replace(".", ",") + " / 5";
+        const stars = document.createElement("span"); stars.className = "review-stars";
+        stars.textContent = "★".repeat(Math.round(average)) + "☆".repeat(5 - Math.round(average));
+        const count = document.createElement("span");
+        count.textContent = data.length === 1 ? "1 opinión publicada" : data.length + " opiniones publicadas";
+        summary.replaceChildren(score, stars, count);
       }
       data?.forEach(review => {
         const card = document.createElement("article"); card.className = "review-card";
