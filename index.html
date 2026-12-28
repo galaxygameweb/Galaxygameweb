@@ -53,6 +53,10 @@
     dialog::backdrop { background:rgba(0,0,0,.86); backdrop-filter:blur(5px); }
     .modal-card { position:relative; background:#101014; border:1px solid rgba(212,175,55,.45); border-radius:22px; padding:clamp(16px,3vw,28px); color:var(--text); display:grid; gap:22px; max-height:94vh; overflow:auto; box-shadow:0 24px 90px rgba(0,0,0,.6); }
     .close-btn { position:absolute; top:14px; right:14px; z-index:3; width:38px; height:38px; border-radius:50%; background:#24242b; color:var(--text); border:1px solid #41414b; font-size:20px; cursor:pointer; }
+    .pdp-video-section { display:grid; gap:9px; }
+    .pdp-video-frame { width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid rgba(145,86,255,.45); border-radius:14px; background:#08080c; }
+    .pdp-video-frame iframe { width:100%; height:100%; display:block; border:0; }
+    .pdp-video-note { margin:0; color:var(--muted); font-size:12px; line-height:1.4; }
     .pdp-header { display:grid; grid-template-columns:minmax(220px,42%) 1fr; gap:clamp(18px,3vw,34px); align-items:center; padding-right:28px; }
     .pdp-cover { width:100%; max-height:440px; aspect-ratio:3/4; object-fit:contain; background:#08080a; border-radius:16px; border:1px solid rgba(212,175,55,.3); }
     .pdp-kicker { display:inline-flex; align-items:center; gap:7px; width:max-content; max-width:100%; padding:7px 11px; border:1px solid rgba(212,175,55,.35); border-radius:7px; background:rgba(212,175,55,.1); color:var(--gold); font-size:12px; font-weight:800; letter-spacing:.7px; }
@@ -1087,6 +1091,11 @@
           </div>
         </div>
       </div>
+      <section id="pdp-video-section" class="pdp-video-section hidden" aria-label="Tráiler del juego">
+        <div class="step-title">TRÁILER OFICIAL / GAMEPLAY</div>
+        <div class="pdp-video-frame"><iframe id="pdp-video" title="Tráiler o gameplay del juego" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <p class="pdp-video-note">El video comienza sin sonido. Podés activar el audio desde el reproductor.</p>
+      </section>
       <div class="step-block">
         <div class="step-title">01 · ELEGÍ CONSOLA</div>
         <p class="checkout-muted">Seleccioná la consola donde vas a usar la cuenta: PlayStation 4 o PlayStation 5.</p>
@@ -1222,7 +1231,7 @@
 
     const GAMES = [
       { id:"fifa-27", title:"FIFA 27", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Fútbol con plantillas, modos actualizados y competencia online.", cover:"https://static.fnac-static.com/multimedia/Images/FR/MDM/c8/1e/c7/29826760/3756-1/tsp20260923144325/EA-SPORTS-FC-27-PS4.jpg", covers:{PS4:"https://static.fnac-static.com/multimedia/Images/FR/MDM/c8/1e/c7/29826760/3756-1/tsp20260923144325/EA-SPORTS-FC-27-PS4.jpg",PS5:"https://lacasadelplay.com.co/cdn/shop/files/fc25ps5.webp?v=1790368835"}, variants:{ PS4:{primaria:22320,secundaria:18320}, PS5:{primaria:23920,secundaria:18320} } },
-      { id:"gta-6", title:"GTA 6", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Mundo abierto de nueva generación con historia y modo online.", cover:"https://cdn.awsli.com.br/11/11317/produto/350457205/img_4025-lg9u698xko.webp", variants:{ PS5:{primaria:79920,secundaria:52000} } },
+      { id:"gta-6", title:"GTA 6", ps5Native:true, promoActive:true, promoPercent:30, synopsis:"Mundo abierto de nueva generación con historia y modo online.", cover:"https://cdn.awsli.com.br/11/11317/produto/350457205/img_4025-lg9u698xko.webp", videoId:"rz1B4B2yBZY", videoType:"Tráiler oficial", variants:{ PS5:{primaria:79920,secundaria:52000} } },
       { id:"gta-5", title:"GTA 5", ps5Native:true, promoActive:false, promoPercent:0, synopsis:"Acción, golpes y GTA Online en Los Santos.", cover:"https://i5-mx.walmartimages.com/samsmx/images/product-images/img_large/000214194l.jpg", variants:{ PS4:{primaria:21520,secundaria:17320}, PS5:{primaria:11120,secundaria:9440} } },
       { id:"rdr-2", title:"Red Dead Redemption 2", ps5Native:false, promoActive:false, promoPercent:0, synopsis:"Aventura épica del lejano oeste con historia y modo online.", cover:"https://i5.walmartimages.com/seo/Red-Dead-Redemption-2-Playstation-4-PS4-video-game_f19fa294-2751-4905-9d25-080df2a264bc.701e2530f9c11d768790883db5bd8615.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768", variants:{ PS4:{primaria:15920,secundaria:11120}, PS5:{primaria:11120,secundaria:6720} } },
       { id:"mk-11-ultimate", title:"Mortal Kombat 11 Ultimate", ps5Native:true, promoActive:false, promoPercent:0, synopsis:"Edición definitiva de combate con DLCs y personajes invitados.", cover:"https://i5.walmartimages.com/seo/Mortal-Kombat-11-Ultimate-PlayStation-4_eaebf705-c604-48ad-a395-e0c8341921f4.8de3a606a4473c951a355a68b2f07b70.jpeg", variants:{ PS4:{primaria:15920,secundaria:11120}, PS5:{primaria:6720,secundaria:4720} } },
@@ -1549,6 +1558,16 @@
       const coverEl = document.getElementById("pdp-cover");
       coverEl.src = getGameCover(g, activePlatform);
       coverEl.alt = g.title + " " + activePlatform;
+      const videoSection = document.getElementById("pdp-video-section");
+      const videoFrame = document.getElementById("pdp-video");
+      if (g.videoId) {
+        const nextVideoSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(g.videoId)}?autoplay=1&mute=1&playsinline=1&rel=0`;
+        if (videoFrame.src !== nextVideoSrc) videoFrame.src = nextVideoSrc;
+        videoSection.classList.remove("hidden");
+      } else {
+        videoFrame.removeAttribute("src");
+        videoSection.classList.add("hidden");
+      }
       const compatEl = document.getElementById("compat-note");
       const showCompat =
         activePlatform === "PS5" && (!g.variants.PS5 || g.ps5Native === false);
@@ -1811,6 +1830,10 @@
     };
 
     document.getElementById("close-modal").onclick = () => document.getElementById("product-modal").close();
+    document.getElementById("product-modal").addEventListener("close", () => {
+      const player = document.getElementById("pdp-video");
+      player.removeAttribute("src");
+    });
     document.getElementById("open-cart").onclick = () => document.getElementById("cart-drawer").classList.remove("hidden");
     document.getElementById("close-cart").onclick = () => document.getElementById("cart-drawer").classList.add("hidden");
 
