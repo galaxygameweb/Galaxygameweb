@@ -921,6 +921,12 @@
       box-shadow:0 5px 18px rgba(147,51,234,.65),0 2px 7px #000b !important;
     }
     @media(max-width:560px) { .brand-eagle { width:34px; height:28px; } .promo-badge { padding:7px 9px !important; font-size:12px !important; min-width:58px; } }
+    /* Las portadas se muestran completas, sin recortar texto ni bordes de la caja. */
+    .card > img, .shelf-card > img, .pdp-related-card img {
+      object-fit: contain;
+      background: #0b0910;
+      padding: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1383,8 +1389,12 @@
 
     let COVER_OVERRIDES = {};
     function getGameCover(g, platform) {
-      // Una sola ilustración limpia por juego, igual para las opciones PS4 y PS5.
-      return g.cover || COVER_OVERRIDES[g.id + "|" + platform] || (g.covers && g.covers[platform]) || "";
+      // Prioridad: portada cargada para esa consola, luego portada específica del catálogo,
+      // y finalmente una imagen genérica como respaldo.
+      return COVER_OVERRIDES[g.id + "|" + platform]
+        || (g.covers && g.covers[platform])
+        || g.cover
+        || "";
     }
 
     let catalogFilter = "ALL";
