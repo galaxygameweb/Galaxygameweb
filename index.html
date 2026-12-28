@@ -35,6 +35,8 @@
     @media(min-width:768px) { .shelf-card { flex-basis:170px; width:170px; } }
     @media (min-width:768px) { .grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
     .card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; }
+    .shelf-card { position:relative; }
+    .shelf-promo-badge { top:8px; left:8px; right:auto; transform:none; }
     .promo-badge { position:absolute; top:8px; left:8px; background:var(--gold); color:#0b0b0d; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; z-index:2; }
     .card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
     .card-body { padding:10px; display:grid; gap:4px; }
@@ -1061,7 +1063,7 @@
               <li>Jugás dentro de tu cuenta personal</li>
               <li>No necesitás internet para abrir el juego</li>
             </ul>
-            <div class="delivery-strip"><strong>✉ ENTREGA ASISTIDA</strong><span>Recibís los datos después de validar el pago</span></div>
+            <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong><span>Recibís los datos después de validar el pago</span></div>
             <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-p-before"></s><strong id="card-p-now"></strong></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-p-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-p-installments"></div></div>
           </button>
           <button type="button" class="account-card" data-mode="secundaria">
@@ -1070,7 +1072,7 @@
               <li>Necesitás conexión a internet</li>
               <li>Más económica, jugás desde nuestra cuenta</li>
             </ul>
-            <div class="delivery-strip"><strong>✉ ENTREGA ASISTIDA</strong><span>Recibís los datos después de validar el pago</span></div>
+            <div class="delivery-strip"><strong>✉ ENTREGA INMEDIATA</strong><span>Recibís los datos después de validar el pago</span></div>
             <div class="account-price-footer"><div class="transfer-label">PRECIO NORMAL</div><div class="price-line"><s id="card-s-before"></s><strong id="card-s-now"></strong></div><div class="transfer-label">PRECIO POR TRANSFERENCIA</div><strong id="card-s-transfer"></strong><div class="installment-label">CON TARJETA · 3 CUOTAS</div><div class="installment-price" id="card-s-installments"></div></div>
           </button>
         </div>
@@ -1390,7 +1392,7 @@
           const discount = Math.max(0, Math.round((1 - price.sale / price.before) * 100));
           return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><s>${price.before > price.sale ? fmt(price.before) : ""}</s><strong>${fmt(price.sale)}</strong><small>Transferencia: ${fmt(price.now)}</small></div>`;
         }).join("");
-        card.innerHTML = `${pct ? `<span class="promo-badge">-${pct}%</span>` : ""}<img src="${getGameCover(g, selectedPlatform)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${selectedPlatform} · JUEGO DIGITAL</div><div class="card-price-lines">${rows}</div></div>`;
+        card.innerHTML = `${`<span class="promo-badge">${pct > 0 ? "-" + pct + "%" : "OFERTA"}</span>`}<img src="${getGameCover(g, selectedPlatform)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${selectedPlatform} · JUEGO DIGITAL</div><div class="card-price-lines">${rows}</div></div>`;
         card.onclick = () => openModal(g);
         grid.appendChild(card);
       });
@@ -1420,7 +1422,9 @@
         card.className = "shelf-card";
         const variants = game.variants[offer.platform] || {};
         const priceRows = label === "Más pedido" ? ["primaria","secundaria"].filter(mode => variants[mode]).map(mode => `<span><em>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</em><strong>${fmt(pricingFor(game,offer.platform,mode,variants[mode]).now)}</strong></span>`).join("") : "";
-        card.innerHTML = `<img src="${getGameCover(game, offer.platform)}" alt="${game.title}" loading="lazy"><div class="shelf-card-body"><div class="shelf-card-title">${game.title}</div><div class="shelf-kicker">${label || "Desde"} · ${offer.platform}</div>${priceRows ? `<div class="shelf-price-lines">${priceRows}</div>` : `<div class="shelf-card-price">${fmt(offer.price)}</div>`}</div>`;
+        const shelfPrice = pricingFor(game, offer.platform, offer.mode, variants[offer.mode]);
+        const shelfDiscount = Math.max(0, Math.round((1 - shelfPrice.now / shelfPrice.before) * 100));
+        card.innerHTML = `<span class="promo-badge shelf-promo-badge">${shelfDiscount > 0 ? "-" + shelfDiscount + "%" : "OFERTA"}</span><img src="${getGameCover(game, offer.platform)}" alt="${game.title}" loading="lazy"><div class="shelf-card-body"><div class="shelf-card-title">${game.title}</div><div class="shelf-kicker">${label || "Desde"} · ${offer.platform}</div>${priceRows ? `<div class="shelf-price-lines">${priceRows}</div>` : `<div class="shelf-card-price">${fmt(offer.price)}</div>`}</div>`;
         card.addEventListener("click", () => openModal(game));
         track.appendChild(card);
       });
