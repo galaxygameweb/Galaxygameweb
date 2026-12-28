@@ -1179,6 +1179,11 @@
         <button type="button" id="admin-refresh" class="cart-btn">Actualizar pedidos</button>
         <div id="admin-orders-list"></div>
         <hr style="border-color:rgba(212,175,55,.25);width:100%;margin:18px 0">
+        <h3>Editar portadas de juegos</h3>
+        <p class="checkout-muted">Elegí el juego, la consola y una imagen JPG, PNG o WEBP desde tu celular o computadora. La nueva portada se verá en toda la tienda.</p>
+        <div id="admin-covers-list"></div>
+        <p id="admin-covers-message" class="checkout-message" aria-live="polite"></p>
+        <hr style="border-color:rgba(153,105,255,.25);width:100%;margin:18px 0">
         <h3>Editar precios del catálogo</h3>
         <p class="checkout-muted">Modificá cada variante. El precio anterior debe ser igual o mayor al nuevo, y el de transferencia igual o menor al nuevo.</p>
         <input id="admin-price-search" type="search" placeholder="Buscar juego por nombre..." style="width:100%;padding:12px;margin:8px 0;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px">
@@ -1363,8 +1368,9 @@
       return {before:base.before, sale:base.before, now:base.now};
     }
 
+    let COVER_OVERRIDES = {};
     function getGameCover(g, platform) {
-      return (g.covers && g.covers[platform]) || g.cover;
+      return COVER_OVERRIDES[g.id + "|" + platform] || (g.covers && g.covers[platform]) || g.cover;
     }
 
     let catalogFilter = "ALL";
@@ -1802,6 +1808,13 @@
       renderCatalog(); renderFeaturedCarousels(); if (activeGame) renderModalContent(activeGame); renderCart();
     }
     loadPublicPriceOverrides();
+    async function loadPublicCoverOverrides() {
+      const {data,error}=await reviewsSupabase.from("game_cover_overrides").select("game_id,platform,image_url");
+      if(error){console.warn("No se pudieron cargar las portadas personalizadas",error);return;}
+      COVER_OVERRIDES=Object.fromEntries((data||[]).map(row=>[row.game_id+"|"+row.platform,row.image_url]));
+      renderCatalog();renderFeaturedCarousels();if(activeGame)renderModalContent(activeGame);
+    }
+    loadPublicCoverOverrides();
     let currentCustomer = null;
     let authMode = "signup";
     const authDialogEl = document.getElementById("auth-dialog");
@@ -2048,10 +2061,51 @@
           card.append(title,fields,save);host.append(card);});msg.textContent=rows.length>30?"Mostrando 30 de "+rows.length+" variantes. Buscá el juego para encontrar las demás.":"Se muestran "+rows.length+" variantes.";
       }catch(e){msg.textContent=e.message||"No se pudieron cargar los precios.";}
     }
+    async function refreshAdminCovers() {
+      const host=document.getElementById("admin-covers-list"),msg=document.getElementById("admin-covers-message");
+      if(!host||!msg)return;
+      host.replaceChildren();
+      GAMES.forEach(game=>{
+        const card=document.createElement("article");card.className="customer-order-card";card.style.margin="10px 0";
+        const heading=document.createElement("strong");heading.textContent=game.title;
+        const controls=document.createElement("div");controls.style.cssText="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;margin:10px 0;align-items:end";
+        const platformLabel=document.createElement("label");platformLabel.textContent="Consola";platformLabel.style.cssText="display:grid;gap:6px;font-size:12px;color:#c9c4d2";
+        const platform=document.createElement("select");platform.style.cssText="width:100%;padding:11px;background:#211f29;color:white;border:1px solid #51475f;border-radius:8px";
+        Object.keys(game.variants||{}).forEach(p=>{const option=document.createElement("option");option.value=p;option.textContent=p;platform.append(option);});platformLabel.append(platform);
+        const fileLabel=document.createElement("label");fileLabel.textContent="Elegir portada";fileLabel.style.cssText="display:grid;gap:6px;font-size:12px;color:#c9c4d2";
+        const file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.style.cssText="width:100%;min-width:0;color:#ddd;font-size:11px";fileLabel.append(file);
+        const preview=document.createElement("img");preview.alt="Vista previa de portada";preview.style.cssText="display:block;width:92px;aspect-ratio:3/4;object-fit:cover;border-radius:9px;border:1px solid #51475f;margin:8px 0";
+        const updatePreview=()=>{preview.src=getGameCover(game,platform.value);};platform.addEventListener("change",updatePreview);updatePreview();
+        file.addEventListener("change",()=>{const chosen=file.files?.[0];if(chosen){if(preview.dataset.objectUrl)URL.revokeObjectURL(preview.dataset.objectUrl);preview.dataset.objectUrl=URL.createObjectURL(chosen);preview.src=preview.dataset.objectUrl;}else updatePreview();});
+        const save=document.createElement("button");save.type="button";save.className="primary-btn";save.textContent="Guardar portada";
+        save.addEventListener("click",async()=>{
+          const chosen=file.files?.[0];if(!chosen){msg.textContent="Elegí una imagen para "+game.title+".";return;}
+          if(!["image/jpeg","image/png","image/webp"].includes(chosen.type)||chosen.size>5*1024*1024){msg.textContent="La imagen debe ser JPG, PNG o WEBP y pesar hasta 5 MB.";return;}
+          save.disabled=true;save.textContent="Subiendo portada...";msg.textContent="Subiendo "+game.title+"...";
+          try{
+            const {data:{session}}=await reviewsSupabase.auth.getSession();
+            if(!session?.access_token)throw new Error("Iniciá sesión como administrador.");
+            const extension=chosen.type==="image/png"?"png":chosen.type==="image/webp"?"webp":"jpg";
+            const path=game.id+"/"+platform.value.toLowerCase()+"/"+Date.now()+"."+extension;
+            const {error:uploadError}=await reviewsSupabase.storage.from("galaxy-game-covers").upload(path,chosen,{contentType:chosen.type,upsert:false});
+            if(uploadError)throw uploadError;
+            const {data:{publicUrl}}=reviewsSupabase.storage.from("galaxy-game-covers").getPublicUrl(path);
+            const {error:saveError}=await reviewsSupabase.from("game_cover_overrides").upsert({game_id:game.id,platform:platform.value,image_url:publicUrl,updated_at:new Date().toISOString()},{onConflict:"game_id,platform"});
+            if(saveError)throw saveError;
+            COVER_OVERRIDES[game.id+"|"+platform.value]=publicUrl;
+            updatePreview();renderCatalog();renderFeaturedCarousels();if(activeGame)renderModalContent(activeGame);
+            file.value="";msg.textContent="¡Portada de "+game.title+" ("+platform.value+") actualizada en toda la tienda!";
+          }catch(error){msg.textContent=error.message||"No se pudo guardar la portada.";}
+          finally{save.disabled=false;save.textContent="Guardar portada";}
+        });
+        controls.append(platformLabel,fileLabel);card.append(heading,controls,preview,save);host.append(card);
+      });
+      msg.textContent="Elegí una imagen por juego y consola. Formatos JPG, PNG o WEBP · Máximo 5 MB.";
+    }
     document.getElementById("admin-price-search").addEventListener("input",refreshAdminPrices);
     document.getElementById("admin-refresh").addEventListener("click",refreshAdminOrders);
     document.getElementById("admin-panel").addEventListener("toggle",()=>{});
-    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();}});
+    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();refreshAdminCovers();}});
     adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
 
     // Carga de carátulas oficiales desde IGDB para juegos que aún tienen imagen provisoria.
