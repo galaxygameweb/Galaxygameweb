@@ -2097,6 +2097,28 @@
       #product-modal .product-sticky-actions button { font-size:11px !important; padding:10px 9px !important; }
     }
 
+  
+    /* Página principal: más espacio para las portadas y mejor jerarquía visual. */
+    .feature-banner { max-width:1240px !important; margin:18px auto 24px !important; min-height:390px !important; border:1px solid rgba(168,121,255,.28) !important; box-shadow:0 22px 60px #0008,0 0 35px rgba(119,65,190,.12) !important; }
+    .feature-banner-content { min-height:390px !important; padding:clamp(26px,5vw,58px) !important; }
+    .feature-banner h2 { max-width:620px !important; font-size:clamp(32px,5vw,54px) !important; line-height:1.04 !important; letter-spacing:-1.4px !important; }
+    .feature-banner p { max-width:440px !important; font-size:15px !important; line-height:1.55 !important; }
+    .feature-price { font-size:clamp(20px,2.5vw,27px) !important; font-weight:900 !important; }
+    .trust-strip { max-width:1180px !important; margin:20px auto 32px !important; }
+    .catalog-heading { border-radius:16px 16px 0 0 !important; }
+    .catalog-controls { border-radius:0 0 16px 16px !important; }
+    .catalog-grid .card > img { padding:0 !important; }
+    .shelf-card img { padding:0 !important; }
+    @media(max-width:700px) {
+      .feature-banner { min-height:300px !important; margin:10px 12px 20px !important; }
+      .feature-banner-content { min-height:300px !important; padding:22px 18px !important; }
+      .feature-banner h2 { font-size:clamp(28px,8vw,38px) !important; }
+      .feature-banner p { font-size:12px !important; max-width:280px !important; }
+      .trust-strip { margin:16px 12px 25px !important; }
+      .catalog-heading { margin:18px 12px 0 !important; }
+      .catalog-controls { margin:0 12px !important; }
+    }
+
   </style>
 </head>
 <body>
