@@ -662,9 +662,9 @@
   <section id="ps3-packs" class="ps3-packs hidden" aria-labelledby="ps3-title">
     <div class="ps3-heading"><span class="catalog-eyebrow">PROMOCIONES PLAYSTATION 3</span><h1 id="ps3-title">Packs de juegos PS3</h1><p>Elegí tu pack y pagalo online con Mercado Pago o por transferencia bancaria.</p></div>
     <div class="ps3-pack-grid">
-      <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK INICIAL</span><div class="ps3-pack-count">15 <small>JUEGOS</small></div><div class="ps3-pack-price">$15.000</div><p>Ideal para empezar tu colección.</p><button class="ps3-pack-cta" type="button" data-buy-ps3-pack="15">Comprar ahora</button></article>
-      <article class="ps3-pack-card ps3-pack-featured"><span class="ps3-pack-tag">MÁS ELEGIDO</span><div class="ps3-pack-count">30 <small>JUEGOS</small></div><div class="ps3-pack-price">$25.000</div><p>El equilibrio perfecto para ampliar tu colección.</p><button class="ps3-pack-cta" type="button" data-buy-ps3-pack="30">Comprar ahora</button></article>
-      <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK COMPLETO</span><div class="ps3-pack-count">50 <small>JUEGOS</small></div><div class="ps3-pack-price">$30.000</div><p>La mejor opción para llevarte muchos más.</p><button class="ps3-pack-cta" type="button" data-buy-ps3-pack="50">Comprar ahora</button></article>
+      <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK INICIAL</span><div class="ps3-pack-count">15 <small>JUEGOS</small></div><div class="ps3-pack-price">$15.000</div><p>Ideal para empezar tu colección.</p><button class="ps3-pack-cta" type="button" onclick="buyPs3Pack(15)">Comprar ahora</button></article>
+      <article class="ps3-pack-card ps3-pack-featured"><span class="ps3-pack-tag">MÁS ELEGIDO</span><div class="ps3-pack-count">30 <small>JUEGOS</small></div><div class="ps3-pack-price">$25.000</div><p>El equilibrio perfecto para ampliar tu colección.</p><button class="ps3-pack-cta" type="button" onclick="buyPs3Pack(30)">Comprar ahora</button></article>
+      <article class="ps3-pack-card"><span class="ps3-pack-tag">PACK COMPLETO</span><div class="ps3-pack-count">50 <small>JUEGOS</small></div><div class="ps3-pack-price">$30.000</div><p>La mejor opción para llevarte muchos más.</p><button class="ps3-pack-cta" type="button" onclick="buyPs3Pack(50)">Comprar ahora</button></article>
     </div>
     <p class="ps3-transfer-note">Elegí tu pack y pagalo desde el checkout: transferencia bancaria o Mercado Pago con tarjeta.</p>
   </section>
@@ -1344,7 +1344,7 @@
       cart.push({id:activeGame.id,title:activeGame.title,platform:activePlatform,mode:activeMode,price,regularPrice:pricing.sale,quantity:1});
       document.getElementById("product-modal").close();renderCart();return true;
     }
-    document.querySelectorAll("[data-buy-ps3-pack]").forEach(button=>button.addEventListener("click",()=>{const count=Number(button.dataset.buyPs3Pack);const prices={15:15000,30:25000,50:30000};const price=prices[count];if(!price)return;cart.push({id:"ps3-pack-"+count, title:"Pack de "+count+" juegos PS3", platform:"PS3", mode:"pack", price, regularPrice:roundUpTo90(price/TRANSFER_DISCOUNT_FACTOR), quantity:1});renderCart();openCheckout();}));
+    function buyPs3Pack(count){const prices={15:15000,30:25000,50:30000};const price=prices[Number(count)];if(!price)return;cart.push({id:"ps3-pack-"+count,title:"Pack de "+count+" juegos PS3",platform:"PS3",mode:"pack",price,regularPrice:roundUpTo90(price/TRANSFER_DISCOUNT_FACTOR),quantity:1});renderCart();openCheckout();}
     document.getElementById("add-to-cart-btn").onclick=()=>{addActiveGameToCart();};
     document.getElementById("buy-now-btn").onclick=()=>{if(addActiveGameToCart())openCheckout();};
 
