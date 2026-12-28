@@ -1646,6 +1646,124 @@
       dialog#product-modal.mobile-product-modal .account-price-footer > strong { font-size:16px !important; }
     }
 
+
+    /* Secciones inferiores de la ficha: proceso de entrega y carrusel de recomendados. */
+    dialog#product-modal .pdp-how-it-works { display:grid !important; gap:16px !important; padding-top:8px !important; }
+    dialog#product-modal .pdp-section-eyebrow {
+      margin:0 !important; color:#aaa5b2 !important; font-size:12px !important;
+      font-weight:500 !important; letter-spacing:2px !important;
+    }
+    dialog#product-modal .pdp-delivery-steps {
+      display:grid !important; grid-template-columns:1fr !important;
+      gap:15px !important; padding:0 !important; border:0 !important;
+      border-radius:0 !important; background:transparent !important;
+    }
+    dialog#product-modal .pdp-delivery-steps>div {
+      position:relative !important; display:grid !important;
+      grid-template-columns:54px 32px minmax(0,1fr) !important;
+      grid-template-rows:auto auto !important; align-items:center !important;
+      column-gap:12px !important; row-gap:3px !important; min-height:56px !important;
+    }
+    dialog#product-modal .pdp-delivery-steps>div:not(:last-child):after {
+      content:"" !important; position:absolute !important;
+      left:26px !important; top:54px !important; height:19px !important;
+      border-left:2px dashed #51475f !important;
+    }
+    dialog#product-modal .pdp-delivery-steps b {
+      grid-column:1 !important; grid-row:1 / span 2 !important;
+      width:48px !important; height:48px !important; margin:0 !important;
+      display:grid !important; place-items:center !important;
+      border:1.5px solid #9e72ed !important; border-radius:50% !important;
+      color:#bd9aff !important; background:#100d17 !important;
+      font-size:0 !important;
+    }
+    dialog#product-modal .pdp-delivery-steps>div:nth-child(1) b:before { content:"▤" !important; font-size:21px !important; }
+    dialog#product-modal .pdp-delivery-steps>div:nth-child(2) b:before { content:"♢" !important; font-size:25px !important; }
+    dialog#product-modal .pdp-delivery-steps>div:nth-child(3) b:before { content:"✉" !important; font-size:20px !important; color:#f59b36 !important; }
+    dialog#product-modal .pdp-delivery-steps .pdp-step-number {
+      grid-column:2 !important; grid-row:1 / span 2 !important;
+      color:#77717f !important; font-size:11px !important; letter-spacing:1px !important;
+    }
+    dialog#product-modal .pdp-delivery-steps strong {
+      grid-column:3 !important; grid-row:1 !important;
+      font-size:16px !important; color:#f5f2f8 !important;
+    }
+    dialog#product-modal .pdp-delivery-steps small {
+      grid-column:3 !important; grid-row:2 !important;
+      font-size:13px !important; line-height:1.4 !important; color:#aaa5b2 !important;
+    }
+    dialog#product-modal .pdp-guide-link {
+      display:inline-block !important; width:max-content !important;
+      color:#a77bfa !important; font-size:13px !important;
+      text-decoration:none !important;
+    }
+    dialog#product-modal .pdp-trust-note {
+      padding-top:3px !important; color:#8e8996 !important;
+      font-size:10px !important; line-height:1.5 !important;
+    }
+    dialog#product-modal .pdp-related {
+      padding-top:22px !important; border-top:0 !important;
+    }
+    dialog#product-modal .pdp-related-heading {
+      display:flex !important; align-items:center !important;
+      justify-content:space-between !important; gap:12px !important;
+      margin-bottom:12px !important;
+    }
+    dialog#product-modal .pdp-related-heading h3 {
+      margin:0 !important; color:#aaa5b2 !important;
+      font-size:12px !important; font-weight:500 !important;
+      letter-spacing:2px !important;
+    }
+    dialog#product-modal .pdp-related-heading a {
+      color:#a77bfa !important; font-size:11px !important;
+      font-weight:800 !important; letter-spacing:1px !important;
+      text-decoration:none !important; white-space:nowrap !important;
+    }
+    dialog#product-modal .pdp-related-list {
+      display:flex !important; gap:12px !important;
+      overflow-x:auto !important; overflow-y:hidden !important;
+      padding:0 0 9px !important; scroll-snap-type:x mandatory !important;
+      scrollbar-width:thin !important; -webkit-overflow-scrolling:touch !important;
+    }
+    dialog#product-modal .pdp-related-card {
+      flex:0 0 150px !important; min-width:150px !important;
+      display:block !important; padding:0 !important;
+      border:1px solid #383440 !important; border-radius:12px !important;
+      background:#191720 !important; color:#fff !important;
+      text-align:left !important; scroll-snap-align:start !important;
+    }
+    dialog#product-modal .pdp-related-card img {
+      display:block !important; width:100% !important;
+      aspect-ratio:3/4 !important; object-fit:contain !important;
+      padding:0 !important; background:#0b0910 !important;
+    }
+    dialog#product-modal .pdp-related-card strong {
+      display:block !important; min-height:45px !important;
+      padding:9px !important; color:#f4f0f8 !important;
+      font-size:12px !important; line-height:1.35 !important;
+    }
+    @media(max-width:700px) {
+      dialog#product-modal.mobile-product-modal .pdp-how-it-works { gap:14px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps { gap:15px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps>div {
+        grid-template-columns:48px 27px minmax(0,1fr) !important;
+        column-gap:10px !important; min-height:52px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps b {
+        width:42px !important; height:42px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps>div:not(:last-child):after {
+        left:20px !important; top:48px !important; height:20px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps strong { font-size:15px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-delivery-steps small { font-size:12px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-related-card {
+        flex-basis:125px !important; min-width:125px !important;
+      }
+      dialog#product-modal.mobile-product-modal .pdp-related-heading h3 { font-size:10px !important; }
+      dialog#product-modal.mobile-product-modal .pdp-related-heading a { font-size:9px !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1836,10 +1954,13 @@
           </button>
         </div>
       </div>
-      <div class="pdp-delivery-steps"><div><b>01</b><strong>Elegís</strong><small>Juego, consola y cuenta</small></div><div><b>02</b><strong>Pagás</strong><small>Transferís y subís el comprobante</small></div><div><b>03</b><strong>Recibís</strong><small>Validamos y cargamos tu acceso</small></div></div>
-      <a class="pdp-guide-link" href="#ayuda">Ver guía de instalación y ayuda</a>
-      <p class="pdp-trust-note">Garantía incluida · Soporte de Galaxy Game · Seguimiento desde Mi Cuenta</p>
-      <section id="pdp-related" class="pdp-related"><h3>Juegos relacionados</h3><div id="pdp-related-list" class="pdp-related-list"></div></section>
+      <section class="pdp-how-it-works" aria-label="Cómo te llega">
+        <h3 class="pdp-section-eyebrow">CÓMO TE LLEGA</h3>
+        <div class="pdp-delivery-steps"><div><b>01</b><span class="pdp-step-number">01</span><strong>Pagás</strong><small>Transferencia o Mercado Pago</small></div><div><b>02</b><span class="pdp-step-number">02</span><strong>Validamos</strong><small>Subís el comprobante y verificamos tu compra</small></div><div><b>03</b><span class="pdp-step-number">03</span><strong>Recibís</strong><small>Te enviamos la cuenta y el instructivo por mail</small></div></div>
+        <a class="pdp-guide-link" href="#ayuda">¿Necesitás ayuda? Guía de instalación →</a>
+        <p class="pdp-trust-note">Garantía incluida · Entrega inmediata · Soporte de Galaxy Game</p>
+      </section>
+      <section id="pdp-related" class="pdp-related"><div class="pdp-related-heading"><h3>TE PUEDE INTERESAR</h3><a href="#ps4">VER CATÁLOGO →</a></div><div id="pdp-related-list" class="pdp-related-list" aria-label="Carrusel de juegos recomendados"></div></section>
       <div class="product-sticky-actions"><div><small>PRECIO TRANSFERENCIA</small><strong id="product-sticky-price">Elegí tu cuenta</strong></div><button id="add-to-cart-btn" class="cart-btn" type="button" disabled>Agregar</button><button id="buy-now-btn" class="primary-btn" type="button" disabled>Comprar ahora</button></div>
     </div>
   </dialog>
