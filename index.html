@@ -2119,6 +2119,35 @@
       .catalog-controls { margin:0 12px !important; }
     }
 
+  
+    /* Tarjetas de catálogo: portada, ahorro y acción con jerarquía clara. */
+    .catalog-grid .card { position:relative !important; overflow:hidden !important; cursor:pointer !important; }
+    .catalog-grid .card-cover-wrap { position:relative !important; overflow:hidden !important; background:#0a0810 !important; }
+    .catalog-grid .card-cover-wrap > img { display:block !important; width:100% !important; aspect-ratio:3/4 !important; object-fit:contain !important; padding:0 !important; transition:transform .25s ease !important; }
+    .catalog-grid .card:hover .card-cover-wrap > img { transform:scale(1.035) !important; }
+    .catalog-grid .promo-badge { top:11px !important; left:11px !important; right:auto !important; z-index:2 !important; transform:none !important; border:1px solid #e0caff !important; border-radius:7px !important; background:#b78aff !important; color:#170d25 !important; padding:7px 9px !important; font-size:10px !important; font-weight:950 !important; letter-spacing:.45px !important; box-shadow:0 5px 18px #0009 !important; }
+    .catalog-grid .card-platform-chip { position:absolute !important; right:10px !important; bottom:10px !important; padding:6px 9px !important; border:1px solid #ffffff40 !important; border-radius:7px !important; background:#09070dcc !important; color:#fff !important; font-size:10px !important; font-weight:900 !important; letter-spacing:.7px !important; backdrop-filter:blur(8px) !important; }
+    .catalog-grid .card-body { display:flex !important; flex-direction:column !important; align-items:stretch !important; flex:1 1 auto !important; gap:9px !important; padding:13px 12px 12px !important; }
+    .catalog-grid .card-title { min-height:36px !important; font-size:14px !important; font-weight:900 !important; line-height:1.3 !important; }
+    .catalog-grid .card-meta { color:#bda6db !important; font-size:9px !important; font-weight:800 !important; letter-spacing:.55px !important; }
+    .catalog-grid .card-price-lines { display:grid !important; gap:9px !important; margin-top:2px !important; padding-top:10px !important; border-top:1px solid #ffffff1b !important; }
+    .catalog-grid .card-price-row { display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; align-items:center !important; gap:4px 8px !important; }
+    .catalog-grid .card-price-row span { grid-column:1 !important; grid-row:1 !important; color:#c7a9f4 !important; font-size:9px !important; font-weight:950 !important; letter-spacing:.6px !important; }
+    .catalog-grid .card-price-row s { grid-column:2 !important; grid-row:1 !important; color:#8c8298 !important; font-size:9px !important; }
+    .catalog-grid .card-price-row strong { grid-column:1 !important; grid-row:2 !important; color:#fff !important; font-size:clamp(14px,3.8vw,17px) !important; font-weight:950 !important; }
+    .catalog-grid .card-price-row small { grid-column:2 !important; grid-row:2 !important; color:#75e3a8 !important; font-size:9px !important; font-weight:850 !important; text-align:right !important; }
+    .catalog-grid .card-cta { display:flex !important; justify-content:space-between !important; align-items:center !important; margin-top:auto !important; padding:10px 12px !important; border:1px solid #b58aff !important; border-radius:9px !important; background:linear-gradient(110deg,#a879ff,#c5a3ff) !important; color:#160d22 !important; font-size:11px !important; font-weight:950 !important; letter-spacing:.3px !important; }
+    .catalog-grid .card:hover .card-cta { box-shadow:0 5px 18px #a879ff45 !important; }
+    @media(max-width:420px) {
+      .catalog-grid .promo-badge { top:7px !important; left:7px !important; padding:5px 6px !important; font-size:8px !important; }
+      .catalog-grid .card-body { padding:10px 8px !important; gap:7px !important; }
+      .catalog-grid .card-title { font-size:12px !important; min-height:31px !important; }
+      .catalog-grid .card-price-row strong { font-size:13px !important; }
+      .catalog-grid .card-price-row small { font-size:8px !important; }
+      .catalog-grid .card-cta { padding:9px 10px !important; font-size:10px !important; }
+    }
+    @media(prefers-reduced-motion:reduce) { .catalog-grid .card-cover-wrap > img { transition:none !important; } }
+
   </style>
 </head>
 <body>
@@ -2638,7 +2667,7 @@
           const discount = Math.max(0, Math.round((1 - price.sale / price.before) * 100));
           return `<div class="card-price-row"><span>${mode === "primaria" ? "PRIMARIA" : "SECUNDARIA"}</span><small>${discount ? "-" + discount + "%" : ""}</small><s>${price.before > price.sale ? fmt(price.before) : ""}</s><strong>${fmt(price.sale)}</strong><small>Transferencia: ${fmt(price.now)}</small></div>`;
         }).join("");
-        card.innerHTML = `${`<span class="promo-badge">${pct > 0 ? "-" + pct + "%" : "OFERTA"}</span>`}<img src="${getGameCover(g, selectedPlatform)}" alt="${g.title}" loading="lazy"><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">${selectedPlatform} · JUEGO DIGITAL</div><div class="card-price-lines">${rows}</div></div>`;
+        card.innerHTML = `<span class="promo-badge">${pct > 0 ? "-" + pct + "% OFF" : "PRECIO ESPECIAL"}</span><div class="card-cover-wrap"><img src="${getGameCover(g, selectedPlatform)}" alt="Portada de ${g.title} para ${selectedPlatform}" loading="lazy"><span class="card-platform-chip">${selectedPlatform}</span></div><div class="card-body"><div class="card-title">${g.title}</div><div class="card-meta">JUEGO DIGITAL · ENTREGA INMEDIATA</div><div class="card-price-lines">${rows}</div><span class="card-cta">Ver juego <span aria-hidden="true">→</span></span></div>`;
         card.onclick = () => openModal(g);
         grid.appendChild(card);
       });
