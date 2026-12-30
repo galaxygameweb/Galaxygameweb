@@ -2947,6 +2947,12 @@
         const hasOffer = !g.inquiryOnly && lowest.length && Math.min(...lowest) < 15000;
         return hasPlatform && matchesSearch && (catalogFilter !== "OFFERS" || hasOffer);
       });
+      // Recuperación defensiva: si el estado de filtros llega corrupto o vacío,
+      // nunca dejar la tienda principal sin productos cuando el catálogo sí tiene datos.
+      if (!filtered.length && GAMES.length && catalogFilter === "ALL" && !String(search || "").trim()) {
+        filtered = GAMES.filter(g => g && g.variants && Object.keys(g.variants).length > 0);
+        platformFilter = "ALL";
+      }
       const cheapest = (g) => {
         if (g.inquiryOnly) return Infinity;
         const platform = platformFilter === "ALL" ? null : platformFilter;
