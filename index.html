@@ -2884,10 +2884,26 @@
       { id:"god-of-war-laufey", title:"God of War Laufey", synopsis:"Próximo título listado en la sección de estrenos.", cover:"https://images.pushsquare.com/5fd295fb2dab8/god-of-war-laufey-cover.cover_large.jpg", covers:{PS5:"https://images.pushsquare.com/5fd295fb2dab8/god-of-war-laufey-cover.cover_large.jpg"}, inquiryOnly:true, variants:{ PS5:{primaria:0,secundaria:0} } }
     ];
     let platformFilter = "ALL", search = "", activeGame = null, activePlatform = null, activeMode = null;
-    let cart = JSON.parse(localStorage.getItem("galaxy_cart") || "[]");
+    // La tienda no debe bloquearse si el navegador conserva datos locales dañados
+    // o restringe el acceso a localStorage (común en algunos navegadores móviles).
+    function safeStoreGet(key) { try { return window.localStorage.getItem(key); } catch (error) { console.warn("Galaxy Game: almacenamiento no disponible", error); return null; } }
+    function safeStoreSet(key, value) { try { window.localStorage.setItem(key, value); } catch (error) { console.warn("Galaxy Game: no se pudo guardar en el navegador", error); } }
+    let storedCart = [];
+    try {
+      const rawCart = safeStoreGet("galaxy_cart");
+      const parsedCart = rawCart ? JSON.parse(rawCart) : [];
+      storedCart = Array.isArray(parsedCart) ? parsedCart : [];
+    } catch (error) {
+      console.warn("Galaxy Game: carrito local dañado; se inicia vacío.", error);
+      safeStoreSet("galaxy_cart", "[]");
+    }
+    let cart = storedCart;
     const GALAXY_ANALYTICS_URL = "https://iiktfxxqnfszozckskot.supabase.co/functions/v1/galaxy-analytics";
-    let galaxySessionId = localStorage.getItem("galaxy_analytics_session");
-    if (!galaxySessionId) { galaxySessionId = (crypto.randomUUID ? crypto.randomUUID() : "gg-"+Date.now()+"-"+Math.random().toString(36).slice(2)); localStorage.setItem("galaxy_analytics_session",galaxySessionId); }
+    let galaxySessionId = safeStoreGet("galaxy_analytics_session");
+    if (!galaxySessionId) {
+      galaxySessionId = (window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : "gg-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+      safeStoreSet("galaxy_analytics_session", galaxySessionId);
+    }
     function trackStoreEvent(event_name, extra={}) {
       fetch(GALAXY_ANALYTICS_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"event",event_name,session_id:galaxySessionId,...extra}),keepalive:true}).catch(()=>{});
     }
