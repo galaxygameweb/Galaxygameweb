@@ -3298,7 +3298,8 @@
       const cost=activeGame.variants[activePlatform]?.[activeMode];if(!cost)return false;
       const pricing=pricingFor(activeGame,activePlatform,activeMode,cost);
       const price=roundUpTo90(pricing.now);
-      cart.push({id:activeGame.id,title:activeGame.title,platform:activePlatform,mode:activeMode,price,regularPrice:pricing.sale,quantity:1});\n      trackStoreEvent("add_to_cart",{game_id:activeGame.id,game_title:activeGame.title,platform:activePlatform,account_mode:activeMode,value_ars:price});
+      cart.push({id:activeGame.id,title:activeGame.title,platform:activePlatform,mode:activeMode,price,regularPrice:pricing.sale,quantity:1});
+      trackStoreEvent("add_to_cart",{game_id:activeGame.id,game_title:activeGame.title,platform:activePlatform,account_mode:activeMode,value_ars:price});
       document.getElementById("product-modal").close();renderCart();return true;
     }
     function buyPs3Pack(count){const prices={15:15000,30:25000,50:30000};const price=prices[Number(count)];if(!price)return false;cart.push({id:"ps3-pack-"+count,title:"Pack de "+count+" juegos PS3",platform:"PS3",mode:"pack",price,regularPrice:roundUpTo90(price/TRANSFER_DISCOUNT_FACTOR),quantity:1});renderCart();return true;}
