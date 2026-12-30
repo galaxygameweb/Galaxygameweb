@@ -2992,6 +2992,16 @@
         grid.appendChild(card);
       });
     }
+    // Render inicial independiente del resto de la inicialización de la tienda.
+    // Así el catálogo aparece aunque falle posteriormente algún módulo secundario.
+    try {
+      renderCatalog();
+    } catch (catalogError) {
+      console.error("Galaxy Game: error al dibujar el catálogo", catalogError);
+      const catalogGrid = document.getElementById("catalog-grid");
+      if (catalogGrid) catalogGrid.innerHTML = '<p style="grid-column:1/-1;padding:24px;text-align:center;color:#fff">Estamos cargando el catálogo. Actualizá la página en unos segundos.</p>';
+    }
+
     const MOST_REQUESTED_IDS = [
       "fc-26", "gta-5", "rdr-2", "mk-11-ultimate", "minecraft",
       "god-of-war", "spider-man-2", "gow-ragnarok", "hogwarts-legacy",
