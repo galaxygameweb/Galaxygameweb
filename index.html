@@ -2694,6 +2694,24 @@
         <h3>Administración Galaxy Game</h3>
         <p class="checkout-muted">Panel privado para administrar pedidos, entregas y precios del catálogo.</p>
         <button type="button" id="admin-refresh" class="cart-btn">Actualizar pedidos</button>
+        <hr style="border-color:rgba(168,121,255,.3);width:100%;margin:18px 0">
+        <h3>Estadísticas de la tienda · últimos 30 días</h3>
+        <p class="checkout-muted">Recorrido de clientes, conversión y carritos. Los datos se actualizan al presionar el botón.</p>
+        <button type="button" id="admin-analytics-refresh" class="cart-btn">Actualizar estadísticas</button>
+        <p id="admin-analytics-message" class="checkout-message" aria-live="polite">Todavía no se cargaron las estadísticas.</p>
+        <div id="admin-analytics-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:12px 0">
+          <article class="customer-order-card"><small>Visitas</small><h2 id="analytics-visits">—</h2></article>
+          <article class="customer-order-card"><small>Visitantes únicos</small><h2 id="analytics-unique">—</h2></article>
+          <article class="customer-order-card"><small>Vistas de juegos</small><h2 id="analytics-views">—</h2></article>
+          <article class="customer-order-card"><small>Agregados al carrito</small><h2 id="analytics-adds">—</h2></article>
+          <article class="customer-order-card"><small>Checkout iniciados</small><h2 id="analytics-checkouts">—</h2></article>
+          <article class="customer-order-card"><small>Compras registradas</small><h2 id="analytics-purchases">—</h2></article>
+          <article class="customer-order-card"><small>Ingresos registrados</small><h2 id="analytics-revenue">—</h2></article>
+          <article class="customer-order-card"><small>Carritos guardados</small><h2 id="analytics-abandoned">—</h2></article>
+          <article class="customer-order-card"><small>Valor en carritos no recuperados</small><h2 id="analytics-abandoned-value">—</h2></article>
+          <article class="customer-order-card"><small>Recordatorios enviados</small><h2 id="analytics-reminders">—</h2></article>
+        </div>
+        <div class="customer-order-card"><strong>Juegos más vistos</strong><ol id="analytics-top-games"><li>—</li></ol></div>
         <div id="admin-orders-list"></div>
         <hr style="border-color:rgba(212,175,55,.25);width:100%;margin:18px 0">
         <h3>Editar portadas de juegos</h3>
@@ -3666,6 +3684,37 @@
       if (error || !data?.success) throw error || new Error(data?.error || "No se pudo completar la acción.");
       return data;
     }
+    async function refreshAdminAnalytics() {
+      const message=document.getElementById("admin-analytics-message");
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      message.textContent="Cargando estadísticas...";
+      try {
+        const {data:{session}}=await reviewsSupabase.auth.getSession();
+        if(!session?.access_token)throw new Error("Iniciá sesión como administrador.");
+        const response=await fetch("https://iiktfxxqnfszozckskot.supabase.co/functions/v1/galaxy-analytics",{
+          method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},
+          body:JSON.stringify({action:"summary"})
+        });
+        const data=await response.json();
+        if(!response.ok||!data.success)throw new Error(data.error||"No se pudieron cargar las estadísticas.");
+        const money=n=>"$"+Number(n||0).toLocaleString("es-AR");
+        set("analytics-visits",Number(data.visits||0).toLocaleString("es-AR"));
+        set("analytics-unique",Number(data.unique_visitors||0).toLocaleString("es-AR"));
+        set("analytics-views",Number(data.product_views||0).toLocaleString("es-AR"));
+        set("analytics-adds",Number(data.add_to_cart||0).toLocaleString("es-AR"));
+        set("analytics-checkouts",Number(data.begin_checkout||0).toLocaleString("es-AR"));
+        set("analytics-purchases",Number(data.purchases||0).toLocaleString("es-AR"));
+        set("analytics-revenue",money(data.revenue_ars));
+        set("analytics-abandoned",Number(data.abandoned_carts||0).toLocaleString("es-AR"));
+        set("analytics-abandoned-value",money(data.abandoned_value_ars));
+        set("analytics-reminders",Number(data.reminders_sent||0).toLocaleString("es-AR"));
+        const list=document.getElementById("analytics-top-games");list.replaceChildren();
+        (data.top_games||[]).forEach(([name,count])=>{const li=document.createElement("li");li.textContent=name+" · "+count+" vistas";list.append(li);});
+        if(!list.children.length){const li=document.createElement("li");li.textContent="Todavía no hay vistas registradas.";list.append(li);}
+        message.textContent="Estadísticas actualizadas. Período: últimos 30 días.";
+      } catch(error){message.textContent=error.message||"No se pudieron cargar las estadísticas.";}
+    }
+    document.getElementById("admin-analytics-refresh").addEventListener("click",refreshAdminAnalytics);
     async function refreshAdminOrders() {
       const host=document.getElementById("admin-orders-list"),msg=document.getElementById("admin-message");
       host.replaceChildren();msg.textContent="Cargando pedidos...";
@@ -3754,7 +3803,7 @@
     document.getElementById("admin-price-search").addEventListener("input",refreshAdminPrices);
     document.getElementById("admin-refresh").addEventListener("click",refreshAdminOrders);
     document.getElementById("admin-panel").addEventListener("toggle",()=>{});
-    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();refreshAdminCovers();}});
+    const adminVisibilityObserver=new MutationObserver(()=>{if(!document.getElementById("admin-panel").classList.contains("hidden")&&currentCustomer?.email_confirmed_at){refreshAdminOrders();refreshAdminPrices();refreshAdminCovers();refreshAdminAnalytics();}});
     adminVisibilityObserver.observe(document.getElementById("admin-panel"),{attributes:true,attributeFilter:["class"]});
 
 
